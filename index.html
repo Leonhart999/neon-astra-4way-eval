@@ -535,7 +535,7 @@
       <div class="header-top">
         <div>
           <h1>四模型跨阵营匿名盲评报告</h1>
-          <p class="subtitle">web端 neon high · neon task · Astra 6.2 ultra · Astra 6.3 xhigh ｜ 10 道高难度异构题 × 20 位评委（Gemini ×10 / Astra 6.2 ×6 / Sol 6.2 ×4）</p>
+          <p class="subtitle">web端 neon high · neon task · Astra 6.2 ultra · Astra 6.3 xhigh ｜ 10 道高难度异构题 × 20 位评委（Gemini 系 ×10 / GPT 系 ×10：Astra 6.2 ×6 + Sol 6.2 ×4）</p>
         </div>
         <div class="header-links">
           <a class="btn" href="https://github.com/Leonhart999/neon-astra-4way-eval" target="_blank" rel="noopener">GitHub 仓库</a>
@@ -544,11 +544,11 @@
       </div>
 
       <div class="mode-bar" id="modeBar">
-        <button class="mode-btn active" data-mode="all">全部 20 评委（200 票）</button>
-        <button class="mode-btn" data-mode="equal">三阵营等权（各 1/3）</button>
-        <button class="mode-btn" data-mode="sol">独立第三方 Sol 6.2（4 评委）</button>
+        <button class="mode-btn active" data-mode="all">全部 20 评委（1:1 对等）</button>
         <button class="mode-btn" data-mode="gemini">Gemini 系（10 评委）</button>
-        <button class="mode-btn" data-mode="astra">Astra 6.2 系（6 评委）</button>
+        <button class="mode-btn" data-mode="gpt">GPT 系合计（10 评委）</button>
+        <button class="mode-btn" data-mode="astra">GPT · Astra 6.2（6 评委）</button>
+        <button class="mode-btn" data-mode="sol">GPT · Sol 6.2（4 评委）</button>
       </div>
       <div class="mode-note" id="modeNote"></div>
     </header>
@@ -590,8 +590,8 @@
     <!-- Bias & 6-Group Breakdown -->
     <section class="panel">
       <div class="panel-head">
-        <h2 class="panel-title">三大评委阵营偏好与 6 组细表明细</h2>
-        <span class="panel-sub">展示各阵营盲评首票占比（按有效非并列票计）及 6 个细分组均分</span>
+        <h2 class="panel-title">两大评委阵营偏好与 6 组细表明细</h2>
+        <span class="panel-sub">展示 Gemini 系（10 评委）与 GPT 系（10 评委，含 Astra 6.2 ×6 与 Sol 6.2 ×4）首票占比及 6 个细分组均分</span>
       </div>
       <div id="campBiasSvg" style="margin-bottom:18px;overflow-x:auto;"></div>
       <div class="table-wrap" id="groupTableMount"></div>
@@ -663,11 +663,11 @@
     };
 
     const MODE_DESCRIPTIONS = {
-      all: "当前视角：全部 20 位评委汇总（共 200 票，含 T7 1 票并列；Borda 按 4/3/2/1 计分）。",
-      equal: "当前视角：三大阵营等权平均（Gemini ×10、Astra 6.2 ×6、Sol 6.2 ×4 各占 1/3 权重，消除评委人数不对称）。",
-      sol: "当前视角：独立第三方 Sol 6.2 阵营（4 位评委，39 有效非并列票 + T7 1 票并列，无自家模型利益冲突）。",
+      all: "当前视角：全部 20 位评委汇总（Gemini 系 ×10 + GPT 系 ×10 天然 1:1 对等，共 200 票，含 T7 1 票并列；Borda 按 4/3/2/1 计分）。",
       gemini: "当前视角：Gemini 系评委（neon ×3、neon-task ×3、helium-high ×2、helium-task ×2，共 10 位评委 / 100 票）。",
-      astra: "当前视角：Astra 6.2 评委（astra-6.2-1 至 astra-6.2-6，共 6 位评委 / 60 票）。"
+      gpt: "当前视角：GPT 系评委合计（Astra 6.2 ×6 + Sol 6.2 ×4，共 10 位评委 / 99 有效非并列票 + T7 1 票并列）。",
+      astra: "当前视角：GPT 系 · Astra 6.2 评委（astra-6.2-1 至 astra-6.2-6，共 6 位评委 / 60 票）。",
+      sol: "当前视角：GPT 系 · Sol 6.2 评委（sol-6.2-1 至 sol-6.2-4，共 4 位评委 / 39 有效非并列票 + T7 1 票并列）。"
     };
 
     let DATA = null;
@@ -685,9 +685,16 @@
       return "gemini";
     }
 
+    function matchMode(jid, mode) {
+      if (mode === "all") return true;
+      const c = campOf(jid);
+      if (mode === "gpt") return c === "astra" || c === "sol";
+      return c === mode;
+    }
+
     function campLabel(c) {
-      if (c === "sol") return "Sol 6.2";
-      if (c === "astra") return "Astra 6.2";
+      if (c === "sol") return "GPT 系 · Sol 6.2";
+      if (c === "astra") return "GPT 系 · Astra 6.2";
       return "Gemini 系";
     }
 
@@ -699,29 +706,6 @@
         overall[m.key] = { avg: 0, first: 0, firstRate: 0, borda: 0, tasksWon: 0, totalVotes: 0 };
       });
 
-      if (mode === "equal") {
-        const subViews = ["gemini", "astra", "sol"].map(c => computeView(c));
-        tids.forEach(tid => {
-          perTask[tid] = { models: {}, winner: "" };
-          let bestM = "", bestS = -1;
-          MODELS.forEach(m => {
-            const avg = subViews.reduce((acc, v) => acc + v.perTask[tid].models[m.key].avg, 0) / 3;
-            const rate = subViews.reduce((acc, v) => acc + v.perTask[tid].models[m.key].firstRate, 0) / 3;
-            perTask[tid].models[m.key] = { avg, first: null, firstRate: rate };
-            if (avg > bestS) { bestS = avg; bestM = m.key; }
-          });
-          perTask[tid].winner = bestM;
-          overall[bestM].tasksWon += 1;
-        });
-        MODELS.forEach(m => {
-          overall[m.key].avg = subViews.reduce((acc, v) => acc + v.overall[m.key].avg, 0) / 3;
-          overall[m.key].firstRate = subViews.reduce((acc, v) => acc + v.overall[m.key].firstRate, 0) / 3;
-          overall[m.key].borda = null;
-          overall[m.key].first = null;
-        });
-        return { perTask, overall, isEqual: true };
-      }
-
       let nonTieTotal = 0;
       tids.forEach(tid => {
         const jdMap = DATA.per_task[tid].judge_details;
@@ -730,8 +714,7 @@
         let taskNonTie = 0;
 
         Object.entries(jdMap).forEach(([jid, jd]) => {
-          const c = campOf(jid);
-          if (mode !== "all" && c !== mode) return;
+          if (!matchMode(jid, mode)) return;
           MODELS.forEach(m => {
             sums[m.key] += jd.scores[m.key];
             cnts[m.key] += 1;
@@ -796,7 +779,7 @@
               <div>首票：${fvText}</div>
               <div>夺冠：<strong>${st.tasksWon} / 10 题</strong></div>
               <div>Borda：${bordaText}</div>
-              <div>阵营：${m.key.startsWith("neon") ? "Gemini 系" : "Astra 系"}</div>
+              <div>阵营：${m.key.startsWith("neon") ? "Gemini 系" : "GPT 系"}</div>
             </div>
           </div>`;
       }).join("");
@@ -926,16 +909,16 @@
     }
 
     function renderBiasAndGroups() {
-      // Static SVG embed for the 3-camp bias chart + live 6-group table
-      document.getElementById("campBiasSvg").innerHTML = `<img src="charts/judge-camp-bias.svg" alt="三大评委阵营偏好与独立第三方交叉验证" style="width:100%;max-width:960px;height:auto;display:block;margin:0 auto;border-radius:10px;" />`;
+      // Static SVG embed for the 2-camp bias chart + live 6-group table
+      document.getElementById("campBiasSvg").innerHTML = `<img src="charts/judge-camp-bias.svg" alt="两大评委阵营偏好与 GPT 系内部拆解" style="width:100%;max-width:960px;height:auto;display:block;margin:0 auto;border-radius:10px;" />`;
 
       const groupOrder = [
         ["neon", "neon（3 评委 · Gemini 系）"],
         ["neon-task", "neon-task（3 评委 · Gemini 系）"],
         ["helium-high", "helium-high（2 评委 · Gemini 系）"],
         ["helium-task", "helium-task（2 评委 · Gemini 系）"],
-        ["astra-6.2", "astra-6.2（6 评委 · Astra 系）"],
-        ["sol-6.2", "sol-6.2（4 评委 · 独立第三方）"]
+        ["astra-6.2", "astra-6.2（6 评委 · GPT 系）"],
+        ["sol-6.2", "sol-6.2（4 评委 · GPT 系）"]
       ];
       const rows = groupOrder.map(([gk, glabel]) => {
         const g = DATA.by_judge_group[gk];
@@ -1040,9 +1023,10 @@
               <div class="raw-links">${rawLinks}</div>
               <div class="camp-filter-row" data-tid="${t.id}">
                 <button class="camp-pill active" data-camp="all">全部 20 评委</button>
-                <button class="camp-pill" data-camp="sol">独立第三方 Sol 6.2 (4)</button>
-                <button class="camp-pill" data-camp="astra">Astra 6.2 (6)</button>
                 <button class="camp-pill" data-camp="gemini">Gemini 系 (10)</button>
+                <button class="camp-pill" data-camp="gpt">GPT 系合计 (10)</button>
+                <button class="camp-pill" data-camp="astra">GPT · Astra 6.2 (6)</button>
+                <button class="camp-pill" data-camp="sol">GPT · Sol 6.2 (4)</button>
               </div>
               <div class="judge-grid" id="judges-${t.id}"></div>
             </div>
@@ -1066,7 +1050,7 @@
     function renderJudgeCards(tid, campFilter) {
       const jdMap = DATA.per_task[tid].judge_details;
       const entries = Object.entries(jdMap)
-        .filter(([jid]) => campFilter === "all" || campOf(jid) === campFilter)
+        .filter(([jid]) => matchMode(jid, campFilter))
         .sort(([a], [b]) => a.localeCompare(b));
 
       document.getElementById(`judges-${tid}`).innerHTML = entries.map(([jid, jd]) => {

@@ -78,7 +78,7 @@ def generate_overall_summary(data: dict) -> str:
 
     # Header
     lines.append(f'  <text x="32" y="42" fill="{TEXT}" font-size="20" font-weight="700">四模型综合战绩总览（20 评委 × 10 题 = 200 票）</text>')
-    lines.append(f'  <text x="32" y="65" fill="{MUTED}" font-size="12.5">四选一匿名盲评 · 3 大阵营（Gemini ×10 / Astra 6.2 ×6 / Sol 6.2 ×4） · T7 含 1 票并列</text>')
+    lines.append(f'  <text x="32" y="65" fill="{MUTED}" font-size="12.5">四选一匿名盲评 · 两大阵营 1:1 对等（Gemini 系 ×10 / GPT 系 ×10：Astra 6.2 ×6 + Sol 6.2 ×4） · T7 含 1 票并列</text>')
 
     # Legend top-right
     lx = 520
@@ -259,65 +259,40 @@ def generate_radar_profile(data: dict) -> str:
 
 def generate_judge_camp_bias(data: dict) -> str:
     w, h = 960, 500
-    lines = svg_header(w, h, "三大评委阵营偏好与独立第三方交叉验证")
+    lines = svg_header(w, h, "两大评委阵营偏好与 GPT 系内部拆解")
     per_task = data["per_task"]
 
-    def camp_of(jid: str) -> str:
-        if jid.startswith("astra"):
-            return "astra"
-        if jid.startswith("sol"):
-            return "sol"
-        return "gemini"
+    buckets = [
+        ("Gemini 系评委", "10 评委 · 100 票", lambda j: not j.startswith(("astra", "sol"))),
+        ("GPT 系评委（合计）", "10 评委 · 99 有效票", lambda j: j.startswith(("astra", "sol"))),
+        ("GPT 系 · Astra 6.2", "6 评委 · 60 票", lambda j: j.startswith("astra")),
+        ("GPT 系 · Sol 6.2", "4 评委 · 39 有效票", lambda j: j.startswith("sol")),
+    ]
 
-    camps = ["gemini", "astra", "sol"]
-    camp_stats = {
-        c: {m: {"sum": 0.0, "n": 0, "first": 0} for m, _, _ in MODELS}
-        for c in camps
-    }
-    camp_nontie = {c: 0 for c in camps}
-
-    for tid, tinfo in per_task.items():
-        for jid, jd in tinfo["judge_details"].items():
-            c = camp_of(jid)
-            wm = jd["winner_model"]
-            if wm in camp_stats[c]:
-                camp_stats[c][wm]["first"] += 1
-                camp_nontie[c] += 1
-            for m, _, _ in MODELS:
-                camp_stats[c][m]["sum"] += jd["scores"][m]
-                camp_stats[c][m]["n"] += 1
-
-    # Build 4 perspectives: gemini, astra, sol, equal-weight
     perspectives = []
-    camp_titles = {
-        "gemini": ("Gemini 系评委", "10 评委 · 100 票"),
-        "astra": ("Astra 6.2 评委", "6 评委 · 60 票"),
-        "sol": ("独立第三方 Sol 6.2", "4 评委 · 39 有效票"),
-    }
-    for c in camps:
-        t, sub = camp_titles[c]
+    for title, sub, pred in buckets:
+        stats = {m: {"sum": 0.0, "n": 0, "first": 0} for m, _, _ in MODELS}
+        nontie = 0
+        for _, tinfo in per_task.items():
+            for jid, jd in tinfo["judge_details"].items():
+                if not pred(jid):
+                    continue
+                wm = jd["winner_model"]
+                if wm in stats:
+                    stats[wm]["first"] += 1
+                    nontie += 1
+                for m, _, _ in MODELS:
+                    stats[m]["sum"] += jd["scores"][m]
+                    stats[m]["n"] += 1
         perspectives.append({
-            "title": t,
+            "title": title,
             "sub": sub,
-            "rates": {m: (camp_stats[c][m]["first"] / camp_nontie[c] * 100.0) for m, _, _ in MODELS},
-            "avgs": {m: (camp_stats[c][m]["sum"] / camp_stats[c][m]["n"]) for m, _, _ in MODELS},
+            "rates": {m: (stats[m]["first"] / nontie * 100.0) for m, _, _ in MODELS},
+            "avgs": {m: (stats[m]["sum"] / stats[m]["n"]) for m, _, _ in MODELS},
         })
 
-    # Equal weight (1/3 each)
-    eq_rates = {}
-    eq_avgs = {}
-    for m, _, _ in MODELS:
-        eq_rates[m] = sum(p["rates"][m] for p in perspectives) / 3.0
-        eq_avgs[m] = sum(p["avgs"][m] for p in perspectives) / 3.0
-    perspectives.append({
-        "title": "三阵营等权（各 1/3）",
-        "sub": "消除阵营人数差异",
-        "rates": eq_rates,
-        "avgs": eq_avgs,
-    })
-
-    lines.append(f'  <text x="32" y="40" fill="{TEXT}" font-size="20" font-weight="700">三大评委阵营偏好与独立第三方（Sol 6.2）交叉验证</text>')
-    lines.append(f'  <text x="32" y="62" fill="{MUTED}" font-size="12.5">柱高 = 阵营内盲评首票占比（%）；底部数字 = 阵营内 10 题均分。Gemini / Astra 均存在自家偏好，独立第三方与三阵营等权收敛一致。</text>')
+    lines.append(f'  <text x="32" y="40" fill="{TEXT}" font-size="20" font-weight="700">两大评委阵营偏好（Gemini ×10 vs GPT ×10）与 GPT 系内部拆解</text>')
+    lines.append(f'  <text x="32" y="62" fill="{MUTED}" font-size="12.5">柱高 = 组内盲评首票占比（%）；底部数字 = 组内 10 题均分。两阵营 1:1 对等，且 GPT 系内 Astra 6.2 与 Sol 6.2 偏好分化明显。</text>')
 
     # Legend
     lx = 32
