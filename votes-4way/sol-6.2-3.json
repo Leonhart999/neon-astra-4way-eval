@@ -1,0 +1,145 @@
+{
+  "judge_id": "sol-6.2-3",
+  "votes": {
+    "T1": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "score_A": 9,
+      "score_B": 9.5,
+      "score_C": 8.5,
+      "score_D": 8,
+      "reason": "四问结论和镜像时钟角度均正确，B 的推导最完整且边界说明清晰。"
+    },
+    "T2": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "score_A": 9,
+      "score_B": 9.5,
+      "score_C": 8.8,
+      "score_D": 8.3,
+      "reason": "四者均得到 E0=10 与 14/17，B 对吸收链唯一性和概率分解的核验最扎实。"
+    },
+    "T3": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 9,
+      "score_C": 9.7,
+      "score_D": 8.8,
+      "reason": "C 的持久化版本正确支持任意回查并以整数权重处理浮点边界，完整实现及模糊测试通过。"
+    },
+    "T4": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 9.3,
+      "score_C": 8.8,
+      "score_D": 5.5,
+      "reason": "A 系统枚举并修复并发、取消、键隔离、缓存污染和容量等漏洞并给出验证；D 明确回避安全审计要求。"
+    },
+    "T5": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "score_A": 9.4,
+      "score_B": 9.2,
+      "score_C": 8.9,
+      "score_D": 8.5,
+      "reason": "A 以短而完整的固定步长积分、旋转接触点速度、摩擦和分离实现全部物理与控制面板要求。"
+    },
+    "T6": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "score_A": 9.7,
+      "score_B": 8.8,
+      "score_C": 9.5,
+      "score_D": 8.4,
+      "reason": "A 的 SVG 分层、灯塔光束、双轮自行车及机械猫头鹰细节最丰富且结构清晰，C 次之。"
+    },
+    "T7": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "A",
+        "D",
+        "C"
+      ],
+      "score_A": 9.2,
+      "score_B": 9.5,
+      "score_C": 8.8,
+      "score_D": 9,
+      "reason": "四案八约束和 JSON 计数均逐项核验通过，B 的生态表述最自然具体。"
+    },
+    "T8": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "B",
+        "D",
+        "A"
+      ],
+      "score_A": 8.7,
+      "score_B": 9.2,
+      "score_C": 9.6,
+      "score_D": 8.9,
+      "reason": "C 正确拆解辛普森悖论、清洗口径并显式保留未知关联的区间，避免把假设当事实。"
+    },
+    "T9": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "B",
+        "A"
+      ],
+      "score_A": 8.7,
+      "score_B": 8.9,
+      "score_C": 9.6,
+      "score_D": 9.2,
+      "reason": "C 用可检验契约、精确带宽副本账本和隔离/恢复边界避免过度承诺，定量与故障语义最可信。"
+    },
+    "T10": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "D",
+        "A",
+        "C"
+      ],
+      "score_A": 8.8,
+      "score_B": 9.6,
+      "score_C": 8.5,
+      "score_D": 9.3,
+      "reason": "B 以重复退款事故展开，机制、代价与新人培养均具体，叙事最有工程现场感；D 紧随其后。"
+    }
+  }
+}

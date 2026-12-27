@@ -1,0 +1,145 @@
+{
+  "judge_id": "astra-6.2-5",
+  "votes": {
+    "T1": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "score_A": 9.5,
+      "score_B": 9.3,
+      "score_C": 8,
+      "score_D": 7.8,
+      "reason": "A and B correctly handle inertial motion, free-fall effective gravity, mirror time 8:45, and slack tether; A is slightly more explicit about underdetermination and transients."
+    },
+    "T2": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "A",
+        "B",
+        "C"
+      ],
+      "score_A": 9.5,
+      "score_B": 9.2,
+      "score_C": 8.7,
+      "score_D": 9.8,
+      "reason": "All converge on 14/17, but D gives the cleanest first-step equations and independent boundary verification; C's excursion argument is less direct."
+    },
+    "T3": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "A",
+        "C",
+        "B"
+      ],
+      "score_A": 9,
+      "score_B": 7.8,
+      "score_C": 8.7,
+      "score_D": 9.5,
+      "reason": "D supplies robust integer-weight AVL invariants, expiration amortization, validation and adversarial tests; A/C are largely sound but less complete, while B's complexity justification is weaker."
+    },
+    "T4": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "A",
+        "B"
+      ],
+      "score_A": 7.5,
+      "score_B": 6.8,
+      "score_C": 9.3,
+      "score_D": 8.8,
+      "reason": "C most comprehensively identifies concurrency, canonicalization, mutable-cache, clock and rate-limit hazards with actionable fixes; D is strong but less complete."
+    },
+    "T5": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "C",
+        "A",
+        "B"
+      ],
+      "score_A": 7.8,
+      "score_B": 7.2,
+      "score_C": 8.8,
+      "score_D": 9.2,
+      "reason": "D best preserves exact accounting and distinguishes revenue, retention and channel-mix effects while avoiding unsupported causal claims; C is useful but overstates some conclusions."
+    },
+    "T6": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "A",
+        "B"
+      ],
+      "score_A": 7.5,
+      "score_B": 7,
+      "score_C": 9.4,
+      "score_D": 8.8,
+      "reason": "C has the most faithful SVG geometry, layering and explicit coordinate treatment; D is close, while A/B leave more geometry or layering ambiguities."
+    },
+    "T7": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "C",
+        "A",
+        "B"
+      ],
+      "score_A": 8.2,
+      "score_B": 7.6,
+      "score_C": 8.9,
+      "score_D": 9.6,
+      "reason": "D directly enumerates all eight constraints and reconciles the JSON totals with the underlying counts; C is mostly correct but less transparent on statistical provenance."
+    },
+    "T8": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "A",
+        "B"
+      ],
+      "score_A": 7.6,
+      "score_B": 7.2,
+      "score_C": 9.2,
+      "score_D": 8.7,
+      "reason": "C gives the most complete boundary-safe algorithm and test coverage; D is technically strong but has a few overconfident worst-case claims."
+    },
+    "T9": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "B",
+        "A"
+      ],
+      "score_A": 7.8,
+      "score_B": 8.8,
+      "score_C": 9.5,
+      "score_D": 8.4,
+      "reason": "C is the only design that rigorously isolates hot keys, preserves single-owner state semantics, handles fencing/replay/outbox uncertainty, and quantifies realistic bottlenecks; D is solid but less explicit."
+    },
+    "T10": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ],
+      "score_A": 8.5,
+      "score_B": 9.3,
+      "score_C": 8.8,
+      "score_D": 9.7,
+      "reason": "D is the strongest natural column with a concrete incident, three mechanisms, operational tradeoffs and no banned phrases; B is vivid and specific but its mechanism set is less explicit."
+    }
+  }
+}

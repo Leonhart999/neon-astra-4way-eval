@@ -1,0 +1,4572 @@
+{
+  "per_task": {
+    "T1": {
+      "mapping": {
+        "A": "astra-6.2-ultra",
+        "B": "astra-6.3-xhigh",
+        "C": "neon-task",
+        "D": "neon-high"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 10,
+          "borda": 52.0,
+          "scores": [
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            7.8,
+            8.0,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            7.5,
+            8.5,
+            8.0,
+            8.5
+          ],
+          "avg_score": 8.87
+        },
+        "neon-task": {
+          "first_votes": 0,
+          "borda": 48.0,
+          "scores": [
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            8.0,
+            8.5,
+            8.5,
+            8.5,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            8.5,
+            8.0,
+            8.5,
+            8.8
+          ],
+          "avg_score": 8.77
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 7,
+          "borda": 57.0,
+          "scores": [
+            10.0,
+            10.0,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            8.0,
+            8.0,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            9.5,
+            9.0,
+            9.0,
+            9.3
+          ],
+          "avg_score": 8.94
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 3,
+          "borda": 43.0,
+          "scores": [
+            9.5,
+            9.5,
+            9.5,
+            9.0,
+            9.3,
+            9.0,
+            7.5,
+            7.5,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            9.0,
+            9.5,
+            9.5,
+            9.5
+          ],
+          "avg_score": 8.62
+        }
+      },
+      "ties": 0,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 10.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 9.0,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四份均得8:45及自由落体零张力，A最清楚地区分几何绷直与已有正张力，D却把临界零张力称为严格定义。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 10.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 9.0,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "A既给出镜像8:45和两处零张力，也把失重理想解与压力重排时不可唯一预测的轨迹分开；D却在忽略弹性的条件下诉诸弹性回缩。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 9.0,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "A/B完整严谨且结论正确，C略简，D细节与推导较少。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 9.0,
+            "neon-task": 9.0,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四案结论基本一致且物理推演正确，A 对自由落体瞬态与绷直零张力边界交代最完整。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 9.3,
+            "neon-task": 8.0,
+            "neon-high": 7.8
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "A and B correctly handle inertial motion, free-fall effective gravity, mirror time 8:45, and slack tether; A is slightly more explicit about underdetermination and transients."
+        },
+        "astra-6.2-6": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 9.0,
+            "neon-task": 8.5,
+            "neon-high": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "A给出四问完整且物理、镜像时钟推导严谨，明确区分理想化与瞬态边界。"
+        },
+        "helium-high-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 7.5,
+            "neon-task": 8.5,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四者均指出“密封/无盖”矛盾且四大物理结论（不变、0且理想静止、8:45、0 N）全部正确；D（9.5）推演最严谨完备，Q1区分临界拉直与大气压对吃水/拉力的微扰，Q2涵盖T>0细线回缩与弹性回弹及表面张力爬壁，Q3以三维反射向量同时覆盖竖直吊挂与水平吸顶（含视线交点与机械联动唯一锁定k=0证明）且无符号错误；C（8.5）具备三维坐标系、AM/PM说明、细线回缩及Q4干扰项拆解，但Q3误称竖直悬挂唯一确定、未证无刻度旋转唯一性且Q2“合外力为0”措辞略宽并弱化了防“下沉”误区辨析；A（8.0）行文最凝练精准，指出AM/PM、9:45与m(g+2)陷阱及飞顶/沉底双误区，但缺三维空间证明、水平吸顶讨论及T>0弹性回缩分析；B（7.5）结论准确且附汇总表易读，但漏提12小时制AM/PM二义性、对无刻度约束一笔带过、Q2未提细线弹性回缩且Q4未点破a=2干扰项。"
+        },
+        "helium-high-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 7.5,
+            "neon-task": 8.5,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四者均准确指出“密封/无盖”矛盾并答对全部四问（不变、0 N且不沉底、8:45、0 N）；D 最全面严谨，除三维反射建模外还同时严格推导了竖直吊挂与水平吸顶两种安装情形（含视线交镜高度验证），并用齿轮联动证明了无数字刻度旋转下 k=0 唯一解与朝 -y 的反例，同时区分了临界绷直/预拉紧弹性回缩与真实微重力瞬态；C 也完成了三维反射建模、弹性回缩与干扰项剖析，但略有过言地称题干唯一确定竖直悬挂，且“浮力立即归零”表述略松、未检验无数字旋转唯一性；A 凝练准确无过言，在 Q2 压力波瞬态与 Q4 含空气浮力的支持力公式上更精确，但 Q3 直接假设左右翻转而缺三维推演，也未显式展开预拉紧弹性回缩；B 推导规范、汇总清晰并算出 N=11.8m N，但在 Q3 缺三维空间推导与上午/下午说明，且对“无数字刻度”的论证略显简略。"
+        },
+        "helium-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-task": 9.0,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四份方案核心结论均完全正确（矛盾指出、不变、0N且理想静止、8:45、0N），均严谨区分了“刚好绷直”的临界零张力与预拉状态；D 最为出彩，在 Q3 中用三维坐标系同时推演了竖直吊挂与水平吸顶两种安装方式，并借助机械齿轮联动严格证明了“无数字刻度”不会产生多解；C 空间建系清晰且补充了绳弹性回缩、气压微变与干扰项剖析；A 物理表述精炼准确；B 推导完整规范但 Q3 仅做平面镜像处理，空间论证与次级效应深度略逊。"
+        },
+        "helium-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-task": 9.0,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四方案核心结论与物理常识陷阱全部答对，均正确指出“密封/无盖”矛盾并给出不变、0 N且相对静止、8:45、0 N；D 最为严谨完备，独有竖直吊挂与水平吸顶两种安装方式的正确三维反射推演，并严格证明无数字刻度下齿轮联动唯一锁定 8:45；C 同样给出三维坐标系推演并兼顾细线弹性回缩与微重力修正；A 行文凝练准确但 Q3 仅做平面角度对称；B 结论正确且结构清晰，但推演相对模板化且缺少三维几何与弹性回缩分析。"
+        },
+        "neon-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-task": 9.0,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四份方案均正确识别题设矛盾并答对全部四问，其中D凭借第2问对弹性回缩与表面张力的完整分层、以及第3问兼顾竖直吊挂与水平吸顶的3D建模并借助齿轮联动严格证明无数字刻度下唯一解脱颖而出；C在第2问次级修正与第3问3D坐标推演上扎实严密居次；A表述凝练准确且无逻辑瑕疵；B结构工整但第3问遗漏12小时制上下午不可分且对无数字刻度的理由略显草率。"
+        },
+        "neon-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-task": 9.0,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四份方案在矛盾识别与四问核心结论上均完全正确，D凭借第3问严谨的三维坐标反射建模、竖直吊挂/水平吸顶双情形验证及无数字刻度唯一性证明，加上第1/2/4问对临界张力、弹性回缩与表面张力的完整剖析拔得头筹；C同样给出三维坐标系严谨推导和充分的微重力次级修正，仅缺吸顶与刻度唯一性讨论居次；A物理洞察精准凝练但第3问停留在二维对称套用；B结构工整但深度最浅，对无数字刻度与三维镜面关系的论证略显简略。"
+        },
+        "neon-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-task": 9.0,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四份解答核心结论均完全正确，D凭借第3问的三维坐标系建模、竖直吊挂与水平吸顶双情形分析以及利用齿轮联动严格证明无刻度不产生旋转多解拔得头筹，第2问对理想模型、弹性回缩与表面张力的分层也最透彻；C同样具备三维反射建模与精细次级效应分析但未展开吸顶与无刻度唯一性证明，位列第二；A物理审辨精准凝练且覆盖了上下午不可区分与空气浮力等细节，略胜于论证偏常规且对无刻度问题一带而过的B。"
+        },
+        "neon-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-task": 9.0,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四者全部四问结论正确且指出了“密封与无盖”矛盾，但D在物理与空间几何深度上断层领先（独有天花板竖直吊挂与水平吸顶双情形三维推演及无数字刻度齿轮联动唯一性证明，且Q2完整涵盖弹性回缩与敞口表面张力）；C的三维坐标系建模与微重力次级修正同样严谨扎实位列第二；A推演精炼且洞察准确但缺少三维朝向建模与弹性回缩分析；B工整无误但物理深度最浅，未讨论无数字刻度多解性且遗漏12小时制无法区分上下午的细节。"
+        },
+        "neon-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-task": 9.0,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四者全部正确识别题设矛盾并给出四问准确结论，但D在严谨度上明显领先，独有地用三维坐标系完整推导了天花板时钟竖直吊挂与水平吸顶两种安装情形并结合机械联动证明了无数字刻度的解唯一性；C同样采用三维坐标建模且兼顾次级物理修正次之；A推导精炼扎实但第3问未做三维视角建模；B工整清晰但深度相对基础。"
+        },
+        "neon-task-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-task": 9.0,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四个方案的核心物理与时间结论均正确，但方案D最为严谨完备：不仅清晰拆解了临界张力、弹性回缩与微重力表面张力，还在第3问中用三维向量同时证明了竖直吊挂与水平吸顶两种构型，并借助机械联动严格排除了无数字刻度的旋转多解；方案C次之，三维坐标系建模、弹性回缩与大气压次级修正都很扎实但未讨论吸顶与无刻度多解；方案A推演精炼准确且细节到位；方案B结构清晰但第3问未提AM/PM且对无数字刻度的解释略显浅表。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 9.0,
+            "neon-task": 8.5,
+            "neon-high": 7.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "A gives the correct four conclusions with disciplined idealizations; D overcomplicates the mirror geometry and introduces unsupported transient claims."
+        },
+        "sol-6.2-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 9.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.0,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "B gives the clearest complete force analysis and mirror-time derivation; A is also correct but less structured, while C/D add avoidable geometric or transient speculation."
+        },
+        "sol-6.2-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 9.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.5,
+            "neon-high": 8.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四问结论和镜像时钟角度均正确，B 的推导最完整且边界说明清晰。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 9.3,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.8,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "B给出完整四问方程和边界解释，结论均正确且推导最系统；A近乎同等，C/D略简略。"
+        }
+      },
+      "task_winner": "astra-6.2-ultra"
+    },
+    "T2": {
+      "mapping": {
+        "A": "astra-6.3-xhigh",
+        "B": "neon-high",
+        "C": "neon-task",
+        "D": "astra-6.2-ultra"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 14,
+          "borda": 69.0,
+          "scores": [
+            9.0,
+            9.5,
+            9.0,
+            9.0,
+            9.2,
+            9.0,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            10.0,
+            9.5,
+            9.5,
+            9.5
+          ],
+          "avg_score": 9.41
+        },
+        "neon-task": {
+          "first_votes": 0,
+          "borda": 47.0,
+          "scores": [
+            9.5,
+            9.5,
+            9.0,
+            8.5,
+            8.7,
+            8.5,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            8.0,
+            8.0,
+            8.8,
+            8.8
+          ],
+          "avg_score": 8.87
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 5,
+          "borda": 38.0,
+          "scores": [
+            10.0,
+            10.0,
+            8.5,
+            9.5,
+            9.8,
+            9.5,
+            7.5,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            7.5,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            9.5,
+            8.8,
+            8.3,
+            8.2
+          ],
+          "avg_score": 8.55
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 1,
+          "borda": 46.0,
+          "scores": [
+            9.5,
+            9.0,
+            9.5,
+            8.5,
+            9.5,
+            9.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            9.0,
+            9.0,
+            9.3
+          ],
+          "avg_score": 8.82
+        }
+      },
+      "ties": 0,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-high": 9.0,
+            "neon-task": 9.5,
+            "astra-6.2-ultra": 10.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "neon-high"
+          ],
+          "reason": "四份均得10步和14/17，D用完整状态向量紧凑回代，两条边界与非对称转移一目了然，C的游程复核也成立。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "neon-high": 9.5,
+            "neon-task": 9.5,
+            "astra-6.2-ultra": 10.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四者均得10和14/17，D用首步方程消元并逐项回代最简明，C的单次游程复算和B的访问次数复算也给了独立证据。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-high": 9.0,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "A给出完整方程、精确解与双重验算，数学结论正确。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.0,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "D 以完整状态方程和独立核验给出 E0=10、P=14/17，边界与自环处理严谨。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-high": 9.2,
+            "neon-task": 8.7,
+            "astra-6.2-ultra": 9.8
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "All converge on 14/17, but D gives the cleanest first-step equations and independent boundary verification; C's excursion argument is less direct."
+        },
+        "astra-6.2-6": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-high": 9.0,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "D以最简状态方程和边界条件完整核验E0=10与P=14/17，推导清楚无误。"
+        },
+        "helium-high-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案最终答案均精确正确（E_0=10、P=14/17）且推导无误，分档取决于论证严谨度与独立验算深度：B在两问均明确论证存在唯一性与事件等价性，除完整原方程回代外还给出前向访问次数（核验总吸收概率为1）、一维生灭链尺度函数及强马尔可夫跨问一致性三重独立验证（仅末置答案与局部符号复用略有小瑕）；C答案前置且完整给出游程分解+Wald恒等式与单次游程胜负比双重独立验算，仅在两支路可达性举例、第二问子矩阵可逆性及T_1/T_5消元细节上略逊于B；A排版清晰且给出最紧凑初等的有限期望上界（E_i≤48），原方程回代完整，但缺乏独立概率验算且省略第一问唯一性说明与E_2/E_4化简过程；D证明正确且精炼，但省略多步消元过程、第一问仅抽验起点且第二问仅核验化简后方程，完备性居末。"
+        },
+        "helium-high-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四者最终答案（E_0=10、P=14/17）与主推导均准确无误；B 建模最严密（分别说明两问不同吸收集合下的解唯一性、自环耗步与事件等价性），且提供前向期望访问次数、一维尺度函数及强马尔可夫交叉验证（nu_2=P·nu_{2->2} 与出口分解）三重核验最为彻底；C 同样给出完整的逐步消元与两种正交验算（游程更新/瓦尔德恒等式与胜负比法），仅在合并两问唯一性表述及未显式说明自环耗步和瓦尔德适用条件上略逊于 B；A 拥有最自洽的初等期望有限性证明（下界 1/16、E_i<=48）并完整回代原方程，但缺少独立第二方法的交叉验证且第一问未显式点明解唯一性；D 精炼准确且给出初等有限性证明（下界 1/64），但省略了若干中间消元步骤，第一问仅验算起点且第二问仅核对化简后方程，完整度与验算强度居末。"
+        },
+        "helium-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案均准确得出 E_0=10 与 P=14/17 且推导严谨；B 凭借极致的验证深度居首（除逐式回代外，还给出期望访问次数前向平衡、一维生灭链尺度函数及两问间的强马尔可夫交叉一致性校验）；C 次之（具备完整的回代验算以及瓦尔德恒等式游程分解、单次游程胜负比两项独立交叉验证）；A 结构最清晰且第一问有限性下界最紧（1/16，得 E_i≤48），逐式回代完整但缺少独立多法验算；D 精炼准确，但第一问仅回代验证了起点方程，验算完整度略逊前三者。"
+        },
+        "helium-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案答案（E_0=10、P=14/17）与核心推导均完全正确：B 最全面，两问兼备存在唯一性论证、完整消元与多路径交叉验算（前向期望访问次数、一维生灭链尺度函数及强马尔可夫跨问一致性校验）；C 同样扎实，两问各有独立游程分解验算；A 给出了更紧的吸收时间上界（1/16）并完整回代核验全部方程，但缺少第二种独立验算；D 精炼正确，但消元步骤较简且第一问仅抽查了起点方程。"
+        },
+        "neon-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份解答结论均完全准确（E_0=10、P=14/17）且无计算错误；B在严谨建模与完整推导基础上，结合前向期望访问次数、一维尺度函数及两问交叉一致性三重独立验算最为扎实居首；C同样给出更新游程与胜负比双重独立验算，仅交叉深度略逊于B；A的有限性初等证明与全方程回代很规范但缺少独立方法交叉验证；D推导与验算偏简略，第一问仅抽检单个方程故排末位。"
+        },
+        "neon-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案最终结果（E_0=10、P=14/17）与核心推导均完全正确且无计算失误；方案B最优，推导完整、严格论证了存在唯一性（含第二问子系统），并给出了前向访问次数、一维生灭链尺度函数及跨问强马尔可夫一致性三重独立验算（仅局部符号r_2略有复用）；方案C次之，结论前置、步骤清晰且两问均配游程分解/瓦尔德恒等式独立验算，验算深度与第二问唯一性说明略逊于B；方案A第三，首达时间有限性的初等定量证明（1/16下界）严谨漂亮，但缺乏独立交叉验算且第一问仅代回化简后方程；方案D最弱，虽简洁准确，但省略了部分消元中间步骤、未逐节点展开原方程，且第一问仅抽验了起点方程、第二问仅代回化简后方程。"
+        },
+        "neon-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案核心推导与最终答案（E_0=10、P=14/17）均完全正确且无计算失误；方案 B 建模严谨并给出最完备的独立交叉验证（原方程回代、前向访问次数方程、生灭链尺度函数及两问间的强马尔可夫一致性校验），综合质量最高；方案 C 结论前置、推导清晰且两问均附优雅的游程分解/胜负比独立验算，仅在子系统唯一性复述与瓦尔德恒等式条件说明上略逊于 B；方案 A 给出了非常扎实的初等有限性证明且逐项回代完整，但缺少独立第二方法的交叉验证且第一问仅代回化简后方程；方案 D 逻辑严密简练、有限性证明得当，但省略了部分消元中间步骤且第一问仅验算了起点单个方程，完整度与核验充分性垫底。"
+        },
+        "neon-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四者答案均完全正确（E_0=10，P=14/17），其中B在严格证明唯一性与完整消元基础上给出了前向期望访问次数、生灭链尺度函数及跨问强马尔可夫一致性三重独立验算，深度与严谨度最高；C同样具备清晰的游程分解与胜负比双重独立验算且结论前置，略逊于B的跨问闭环验证；A推导完整并给出紧下界1/16证明期望有限，但仅做了原方程回代验算；D最精炼但第一问有跳步且验算仅举例起点、缺少独立交叉验证。"
+        },
+        "neon-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四者核心推导与最终答案（E_0=10, P=14/17）均完全正确，差距主要在严谨度与验证深度：B最优，除主推导与原方程回代外，还给出前向期望访问次数、生灭链尺度函数及两问间的强马尔可夫交叉验证；C紧随其后，用更新过程/Wald恒等式和游程胜负比完成独立交叉验算且结构清晰；A有限性下界1/16精准、步骤工整，但缺少独立方法交叉验算；D最为凝练无误，但第一问仅抽验了起点方程，验证完整度相对最弱。"
+        },
+        "neon-task-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案答案均完全正确（E_0=10，P=14/17）；B在存在唯一性论证、逐步消元及多维独立验算（前向期望访问次数、生灭链尺度函数及两问强马尔可夫交叉验证）上最全面深入；C同样具备清晰的游程分解/瓦尔德恒等式与胜负比双重独立验算，仅深度略逊于B；A的有限性下界（1/16）紧致且全方程回代规范，但缺少独立方法交叉验证；D最简练但第一问仅抽检起点回代、验证完整度相对最弱。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 10.0,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "B supplies the correct E0=10 and 14/17 with complete equations, repeated exact back-substitution, and an independent visit-count check."
+        },
+        "sol-6.2-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "neon-high": 9.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 8.8
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "B supplies correct equations, multiple independent checks, and exact fractions; A and D are correct but less independently verified, and C is only a terse answer."
+        },
+        "sol-6.2-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "neon-high": 9.5,
+            "neon-task": 8.8,
+            "astra-6.2-ultra": 8.3
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四者均得到 E0=10 与 14/17，B 对吸收链唯一性和概率分解的核验最扎实。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 9.3,
+            "neon-high": 9.5,
+            "neon-task": 8.8,
+            "astra-6.2-ultra": 8.2
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "B对吸收链、期望和访问概率均作严谨方程与验算；A完整但略少结构性说明，C/D更压缩。"
+        }
+      },
+      "task_winner": "neon-high"
+    },
+    "T3": {
+      "mapping": {
+        "A": "astra-6.3-xhigh",
+        "B": "neon-task",
+        "C": "astra-6.2-ultra",
+        "D": "neon-high"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 5,
+          "borda": 56.0,
+          "scores": [
+            6.5,
+            6.0,
+            9.0,
+            8.0,
+            9.5,
+            9.0,
+            8.5,
+            8.5,
+            8.0,
+            9.0,
+            8.5,
+            9.0,
+            9.0,
+            9.0,
+            9.5,
+            9.0,
+            8.5,
+            9.3,
+            8.8,
+            6.5
+          ],
+          "avg_score": 8.46
+        },
+        "neon-task": {
+          "first_votes": 0,
+          "borda": 31.0,
+          "scores": [
+            6.0,
+            5.5,
+            8.0,
+            9.0,
+            7.8,
+            8.0,
+            7.5,
+            7.5,
+            7.0,
+            8.0,
+            7.5,
+            7.5,
+            8.5,
+            8.0,
+            8.5,
+            8.0,
+            8.5,
+            8.5,
+            9.0,
+            7.5
+          ],
+          "avg_score": 7.79
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 3,
+          "borda": 46.0,
+          "scores": [
+            10.0,
+            10.0,
+            8.5,
+            8.5,
+            8.7,
+            7.5,
+            8.0,
+            8.0,
+            8.5,
+            8.5,
+            8.0,
+            8.0,
+            7.5,
+            8.5,
+            8.0,
+            7.5,
+            8.0,
+            9.1,
+            9.7,
+            9.1
+          ],
+          "avg_score": 8.48
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 12,
+          "borda": 67.0,
+          "scores": [
+            9.0,
+            9.5,
+            6.5,
+            9.5,
+            9.0,
+            6.0,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.0,
+            9.5,
+            9.5,
+            9.5,
+            9.0,
+            9.5,
+            9.0,
+            8.8,
+            9.5,
+            9.4
+          ],
+          "avg_score": 9.01
+        }
+      },
+      "ties": 0,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "neon-task": 6.0,
+            "astra-6.2-ultra": 10.0,
+            "neon-high": 6.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "C用版本差同时限定时间上下界并明确约定NaN与正无穷权重，A亦保留历史但输入域较窄，B/D破坏性过期不足以支持回看。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 5.5,
+            "astra-6.2-ultra": 10.0,
+            "neon-high": 6.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "C、A的前缀版本差能排除未来点并保留历史，其中C明确交代精确累加位宽随样本数增长；D自行限制查询时刻，B按队列清除不能支持回查。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 6.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 8.5,
+            "neon-high": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "D在在线顺序统计、过期语义和边界验证间平衡最佳；A的实现复杂度/可行性风险较大。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.5,
+            "neon-high": 8.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra",
+            "neon-high"
+          ],
+          "reason": "A 的滑动加权中位数算法、复杂度和时间乱序边界分析最完整，且明确区分单调时间特例。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "neon-task": 7.8,
+            "astra-6.2-ultra": 8.7,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "D supplies robust integer-weight AVL invariants, expiration amortization, validation and adversarial tests; A/C are largely sound but less complete, while B's complexity justification is weaker."
+        },
+        "astra-6.2-6": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 6.0,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 7.5,
+            "neon-high": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "D更贴合在线窗口、浮点权重与惰性过期的可实现复杂度并提供对拍；A的Trie方案与实现可行性存疑。"
+        },
+        "helium-high-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "A 最全面严谨，精准识别了题面未约束 now_ms 单调及允许 +inf 权重，主实现以无 bug 的可持久化 Patricia Trie 配合精确整数缩放达成查询最坏 O(log M+64) 与完整历史语义，并附带严格维护统一 _clock 的 O(W) 物理清理单调版及最强对拍测试（2.2 万步+随机位型），仅缺毫秒参数 bool/int 校验与单调版全清快路径；D 是最优秀的 O(W) 流式单类实现，AVL+deque+整窗 O(1) 快清+纯整数定标与异常安全工程质量极高，但收窄了 now_ms>=last_ts 与有限权重假设且未记录 _last_now_ms（Jump 查询后回查会静默返 None），模糊测试覆盖弱于 A；C 逻辑零 bug 且完整兼容任意 now_ms、+inf 权重与显式约定的 NaN 序，但未压缩 64 层持久化 Trie 每次 add 固定分配 65 个节点、无 O(W) 清理版本且缺少异常输入测试与基准；B 架构接近 D 但用 Fraction 带来额外 gcd/约分开销及冗余 _pull_up，同样存在 _last_now_ms 漏检、拒绝 +inf 权重且模糊测试权重跨度较窄，故排末位。"
+        },
+        "helium-high-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "A 同时兼顾非单调查询时刻（压缩持久化 Patricia Trie + 时间戳前缀差分 + 精确 2^1074 定点整数 + 无穷权重计数，查询最坏 O(log N) 且不受批量过期影响）与单调时钟 O(W) 物理清理版本（统一校验 _clock 防止回查失准），并具备 5 引理+定理证明、严格位复杂度分析及覆盖全位模式/双实现交叉对拍的最强测试集（9.5）；D 采用在线 O(W) 加权 AVL 树 + 无 gcd 的精确 2^1074 定点整数 + O(1) 整窗清空快速路径，含循环不变量证明、强异常安全、对抗性重权震荡与 10k 漂移/20k 批量过期测试，仅因假定 now_ms >= last_ts 且未记录 _last_now_ms（先查大时刻再回查 >= last_ts 会静默返回 None）、拒绝 +inf 权重及开头双堆反例措辞微瑕居次（8.5）；C 敏锐覆盖非单调 now_ms 与 +inf 权重并给出严谨位复杂度与全 binary64 位型 Fuzz，但非压缩 Trie 每次插入固定新建 65 个节点且无物理清理版本造成流式内存膨胀，同时缺少非法输入测试、_check_ms 未排除 bool、自定义 NaN > +inf 排序存争议且证明偏简（8.0）；B 的 AVL+deque+O(1) 清空实现正确且双堆反例清晰，但使用 Fraction 带来节点级 gcd 开销、同样漏检 _last_now_ms、拒绝 +inf 权重、缺乏正式循环证明且 Fuzz 权重范围仅 1e-6..1e6（未覆盖次正规数与极端尺度），综合垫底（7.5）。"
+        },
+        "helium-task-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.0,
+            "astra-6.2-ultra": 8.5,
+            "neon-high": 8.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "A 最全面：严格捕捉到题目未约束 now_ms 单调性，用压缩持久化 Patricia Trie + 精确 2^-1074 整数权重 + inf 独立计数同时满足任意历史/未来查询与零浮点漂移，并额外提供 O(W) 空间的单调时钟版本、完整证明与交叉对拍测试；C 同样满足严格时间语义与精确权重且代码精炼，但未做路径压缩（每次插入固定 65 节点）、无 O(W) 变体且对 NaN 做了非标准排序约定、未排除 bool 时间戳；D 的 AVL + 精确二进制定点整数实现与测试/证明质量很高，性能显著优于 B，但与 B 一样额外假设了 now_ms >= last_timestamp_ms 且拒绝 weight=+inf；B 在相同单调假设下还在树节点每次更新中使用 Fraction 引入 gcd 开销，极端权重覆盖面也弱于 D。"
+        },
+        "helium-task-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 8.5,
+            "neon-high": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "A 最全面严谨，唯一敏锐捕捉到题面未保证查询时刻单调递增，用压缩持久化 Patricia Trie + 精确二进制定点整数同时支持任意时刻回查、无穷权重与无漂移计算，并附带 O(W) 空间的单调时钟版本及完备证明与交叉对拍；D 是单树流式方案中的标杆，AVL + 2^1074 定点整数与无除法位运算兼顾零误差与常数性能，但额外假设了 now_ms >= last_ts 且拒绝无穷权重；C 同样严格满足任意查询时刻与无穷权重/NaN 边界且实现极精炼，但未压缩的 64 层持久化 Trie 每次插入固定分配 65 个节点、空间与测试覆盖弱于 A；B 逻辑正确且测试扎实，但采用 Fraction 在 AVL 路径更新中引入多余 gcd 开销，且同样受限于单调时钟和有限权重假设。"
+        },
+        "neon-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "方案A最严谨全面，用可持久化压缩Patricia Trie与2^-1074精确整数权重严格支持非单调now_ms及+inf权重，并额外提供带统一时钟校验的O(W)物理淘汰版本，仅默认类未物理回收历史内存且单调版缺O(1)整窗清空；方案D是流式O(W)空间下的最佳工程实现（AVL树+精确二进制定点整数+O(1)整窗清空+双堆退化分析与完整不变量测试），但假设now_ms单调且仅在add更新_last_timestamp_ms，导致median跳至未来后再回查旧now_ms或插入中间点时会静默错误淘汰；方案C同样精准支持任意now_ms与+inf权重且代码极简无错，但未压缩64位Trie每次插入分配65个节点、内存开销大且缺少物理淘汰版本与非法输入测试；方案B整体被D严格压制，存在与D相同的缺失查询时钟跟踪导致的静默错误淘汰缺陷，且用Fraction导致每次AVL更新带gcd开销、随机测试权重跨度也较窄。"
+        },
+        "neon-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "方案A最严谨全面，精准捕捉题目仅保证插入时间非递减的语义，以可持久化压缩Patricia Trie+精确整数权重支持任意时刻查询且零漂移，并额外提供统一时钟防护的物理删除版，证明与测试最完备；方案D以deque+加权AVL树+精确二进制定点整数实现极佳的在线内存控制与工程质量，但存在median物理清理后未推进时钟上限导致后续较小合法时间戳add丢失历史数据的漏洞；方案C语义洞察和精确权重同样准确，但非压缩64层Trie空间与分配常数过高、无物理清理方案且对NaN的静默排序存在争议；方案B思路正确但使用Fraction带来显著gcd性能开销，且与D存在相同的主动清理时钟漏洞。"
+        },
+        "neon-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 7.5,
+            "neon-high": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "方案 A 兼具理论完备性与工程深度，用压缩可持久化 Patricia Trie 与 2^1074 精确整数权重严格满足任意 now_ms 语义并额外提供带统一时钟校验的 O(W) 物理清理版；方案 D 的加权 AVL 树配合精确二进制定点整数兼顾 O(W) 空间、优异常数性能与完备测试，但 median 仅校验 now_ms >= last_ts 存在时间跳跃后回查或续写静默出错隐患；方案 B 结构与 D 类似但内部使用 Fraction 带来频繁 gcd 开销且暴力对拍器自身有状态变异；方案 C 虽支持任意查询时刻，但未压缩 64 层持久化 Trie 每次 add 固定分配 65 节点且无物理清理导致严重内存膨胀，NaN 排序约定与测试覆盖也较弱。"
+        },
+        "neon-task-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 8.5,
+            "neon-high": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "方案A洞察最深、完备度最高，以可持久化压缩Patricia Trie+2^-1074精确整数缩放支持任意非单调now_ms查询与+inf权重，同时附带严格维护全局时钟的O(W)物理清理版本及严谨数学证明与交叉对拍；方案D是deque+加权AVL树路线的标杆实现，采用精确二进制定点整数、无除法位运算比较、强异常安全与对抗测试，但假定单调时钟且median未更新时钟上限存在回查静默丢数据隐患；方案C同样通过持久化Trie解决非单调查询且代码精炼，但未压缩路径导致每次插入固定分配65个节点且无物理清理版本；方案B整体正确但直接用Fraction维护AVL子树权重导致频繁gcd常数开销大，且存在与D相同的median时钟回退隐患，综合弱于D。"
+        },
+        "neon-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "方案D以deque+同值聚合加权AVL树+2^1074精确整数缩放实现严格O(log M)均摊与O(N)空间，兼顾O(1)整窗清空、强异常安全、双堆反例剖析与最全对抗/压测，综合最优；方案A的可持久化Patricia Trie与双版本设计在算法深度和非单调查询语义上极亮眼，但主类永不释放历史内存且不可变路径分配开销偏高；方案B架构扎实正确，但用Fraction维护子树和会带来频繁gcd性能损耗；方案C代码精炼且正确，但非压缩64位持久化Trie每次插入固定新建65个节点且无物理过期清理，空间常数过大且NaN排序约定存在争议。"
+        },
+        "neon-task-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 7.5,
+            "neon-high": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "方案 A 最全面严谨，以可持久化压缩 Patricia Trie 配合 2^-1074 精确整数权重和 +inf 权重处理完美支持非单调 now_ms 查询，并同时提供带统一单调时钟校验的 O(W) 空间物理清理版本及完整证明与交叉对拍；方案 D 的 deque+加权 AVL+精确整数缩放与 O(1) 整窗清空工程质量极高，但 median 跳跃推进后未同步时钟上限，后续插入较早合法时间戳会静默丢失已驱逐数据；方案 B 架构与 D 相近且同样存在该时钟隐患，另因使用 Fraction 引入每次路径更新的 GCD 开销；方案 C 虽支持任意时刻查询与精确权重，但采用未压缩 64 层持久化 Trie（每次插入固定新建 65 节点且无物理清理版本），时空常数与边界完备度均逊于前几者。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 8.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "A presents the most defensible online persistent order-statistics design with exact weight handling, expiry separation, and extensive fuzz/invariant validation."
+        },
+        "sol-6.2-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.8,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.1,
+            "neon-high": 9.3
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "D presents a robust AVL plus exact dyadic-weight implementation with explicit invariants and edge handling; C/A are strong persistent alternatives, while B is less complete on extreme inputs."
+        },
+        "sol-6.2-3": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 9.7,
+            "neon-high": 8.8
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "C 的持久化版本正确支持任意回查并以整数权重处理浮点边界，完整实现及模糊测试通过。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.3-xhigh": 9.4,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 9.1,
+            "neon-high": 6.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "A/C识别任意查询时间并保留历史版本，含精确权重、证明和独立模糊测试；B/D错误收紧now_ms单调性。"
+        }
+      },
+      "task_winner": "astra-6.3-xhigh"
+    },
+    "T4": {
+      "mapping": {
+        "A": "neon-high",
+        "B": "neon-task",
+        "C": "astra-6.2-ultra",
+        "D": "astra-6.3-xhigh"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 13,
+          "borda": 69.0,
+          "scores": [
+            8.5,
+            9.0,
+            8.5,
+            8.5,
+            7.5,
+            7.5,
+            9.5,
+            9.0,
+            9.5,
+            9.5,
+            9.5,
+            9.0,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            8.6,
+            9.5,
+            9.5
+          ],
+          "avg_score": 9.03
+        },
+        "neon-task": {
+          "first_votes": 0,
+          "borda": 48.0,
+          "scores": [
+            8.0,
+            7.0,
+            7.0,
+            9.0,
+            6.8,
+            8.0,
+            7.5,
+            7.0,
+            8.5,
+            8.5,
+            7.5,
+            7.5,
+            8.5,
+            8.5,
+            8.0,
+            8.5,
+            9.0,
+            9.1,
+            9.3,
+            9.1
+          ],
+          "avg_score": 8.12
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 5,
+          "borda": 53.0,
+          "scores": [
+            9.5,
+            9.5,
+            8.0,
+            9.5,
+            9.3,
+            7.0,
+            8.5,
+            8.5,
+            8.0,
+            9.0,
+            9.0,
+            8.0,
+            8.0,
+            8.0,
+            7.5,
+            8.0,
+            8.0,
+            9.5,
+            8.8,
+            8.4
+          ],
+          "avg_score": 8.5
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 2,
+          "borda": 30.0,
+          "scores": [
+            7.5,
+            8.5,
+            9.0,
+            8.5,
+            8.8,
+            9.0,
+            5.5,
+            5.5,
+            5.0,
+            5.5,
+            5.5,
+            6.0,
+            6.5,
+            6.0,
+            5.5,
+            6.0,
+            7.5,
+            4.0,
+            5.5,
+            8.8
+          ],
+          "avg_score": 6.71
+        }
+      },
+      "ties": 0,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-high": 8.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 7.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C把单飞取消隔离、响应快照和限流状态保留结合得最好，其他方案的桶容量淘汰可能忘记仍未回满的配额。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-high": 9.0,
+            "neon-task": 7.0,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "仅就防御正确性，C将请求隔离、共享任务生命周期和未回满的限流桶分别处理，又限定跨进程和隐藏上下文的保证，B的有界桶数测试不能证明配额连续。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.5,
+            "neon-task": 7.0,
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "D覆盖并发取消、键规范化、容量与超时等生产边界最完整，接口兼容意识较强。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-high": 8.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C 对缓存键规范化、参数边界、取消语义和真实服务安全前提覆盖最全面，未掩盖未验证项。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-high": 7.5,
+            "neon-task": 6.8,
+            "astra-6.2-ultra": 9.3,
+            "astra-6.3-xhigh": 8.8
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "C most comprehensively identifies concurrency, canonicalization, mutable-cache, clock and rate-limit hazards with actionable fixes; D is strong but less complete."
+        },
+        "astra-6.2-6": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 7.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 7.0,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high",
+            "astra-6.2-ultra"
+          ],
+          "reason": "D在并发取消、缓存键规范化、对象隔离、容量与超时等关键安全边界上覆盖最平衡且接口兼容。"
+        },
+        "helium-high-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 5.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "A 审计最全面准确（14 项含精确行号、PoC、ULP 饥饿计算、两项反误报澄清），重构代码完全向后兼容且覆盖孤立代理、深度限制、超限淘汰、取消回收、跨循环校验及带断言的回归测试，仅未默认开启上游超时且未快照 params；C 系统工程防御最强（定点整数令牌桶、params/返回值双快照、结构化键含 upstream 身份、重入保护与 eager task 适配），但破坏了 _make_key/_allow 签名与属性兼容、绑定方法必未命中、大/非 JSON 响应退化并发回源且缺少 aclose 与具体注入 PoC；B 命中 9 项核心漏洞并保持接口兼容，但代码存在 deepcopy(params) 抛错永久泄漏 inflight[key] 占位、孤立代理编码崩溃、缺递归深度与超时/跨循环保护、返回未快照原对象等缺陷；D 的重构代码虽较规范，但过度拒答安全漏洞审计（遗漏 CancelledError 挂死、共享 Future 级联取消、分隔符注入、OOM、可变引用污染等全部高危缺陷），且破坏了 _make_key/_allow 签名并存在单桶阻塞新租户问题，故垫底。"
+        },
+        "helium-high-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.0,
+            "neon-task": 7.0,
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 5.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "A 审计最全（14 项含精确行号、PoC 与误判澄清）且重构代码兼容性与工程完备性最佳（仅缺上游入参深拷贝与超大容量的定点化等小瑕疵）；C 在系统与并发细节上极犀利（定点令牌、入参快照、防重入、eager task 兼容与资源预算），但超限或非 JSON 响应会静默失效 singleflight、未解包绑定方法、缺 aclose 且单看最旧桶易锁死新租户并破坏部分内部接口兼容；B 覆盖了主要 9 项缺陷但缺行号与超时机制，代码还存在 O(N) 桶表拷贝、无递归深度保护与孤立代理字符编码崩溃等缺陷；D 虽然重构代码本身质量不错，但对常规防御性审计出现严重过度拒答，拒报并漏掉几乎所有核心并发与安全漏洞（仅列 5 项功能问题），明显未完成题目第一项要求。"
+        },
+        "helium-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 5.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A审计最全面精准（14项含误判澄清与PoC），重构代码完全向后兼容且覆盖孤立代理字符、ULP饥饿、引用计数取消、超时与无损桶淘汰等全部边界；方案B清晰完整地覆盖9大核心缺陷并给出健壮的_Outcome+shield实现，仅缺超时、aclose与跨循环检查且ensure_ascii=False有代理字符隐患；方案C技术深度高（定点整数计账、结构化键、重入防护、JSON预算），但改动较大且破坏了_make_key与async _allow等兼容性、对lambda上游会降低命中率；方案D对正常防御性审计出现不必要拒答，漏报了CancelledError挂起、共享Future级联取消、跨租户键注入等最严重漏洞，故垫底。"
+        },
+        "helium-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.0,
+            "astra-6.3-xhigh": 5.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A审计最全面精准（覆盖14项缺陷并澄清常见误判），重构代码兼顾完整安全性与完全向后兼容；方案C工程防御极深（定点整数计账、预算校验、重入与eager task保护），但限制了非JSON参数且移除了_make_key并略弱于A的漏洞可读性；方案B结构清晰且用_Outcome隔离异常，但缺少上游超时、循环绑定、递归深度及孤立代理字符处理；方案D过度拒绝对安全漏洞的审计定位与触发分析，仅列出5项基础功能问题，严重漏掉核心要求，虽重构代码质量尚可但定档最低。"
+        },
+        "neon-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 9.0,
+            "astra-6.3-xhigh": 5.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A审计最全面详尽（14项缺陷附精确行号、最小复现路径与误判辨析），重构代码接口兼容性、可配置性、取消语义与可运行测试均无硬伤；方案C系统安全设计极深（定点整数令牌桶、保守桶回收、参数快照、字节限额、重入防护与eager task兼容），略逊于复现路径偏简、_Identity导致绑定方法缓存失效及缺少aclose；方案B审计准确清晰，但重构代码存在先登记inflight再deepcopy参数可能残留task=None的缺陷及O(N)全表拷贝淘汰问题；方案D重构代码质量高，但因过度拒答安全审计导致第一部分遗漏几乎全部核心并发与安全漏洞（仅列5项次要问题），严重偏离题意。"
+        },
+        "neon-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.0,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 6.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A审计最全面精准（14项含行号、PoC及常见误判排除）且重构代码兼容性强、配置完备、逻辑严谨并附完整测试，仅在入参深拷贝与eager task factory等极细微处略有不足；方案C工程洞见最深（独到点出异步篡改params、重入自锁、定点整数计账与不误报协程竞态等），但代码硬编码所有上限、未处理绑定方法导致cache miss及强引用风险、超限响应退化为重复回源且改动了内部方法签名；方案B覆盖主要漏洞且带可执行测试，但遗漏上游超时与孤立代理等问题，且代码存在O(N)全表拷贝驱逐桶、无效的过期清理分支、BaseException漏减waiters、返回未拷贝原始result及无递归深度限制等多处实现缺陷；方案D重构代码本身较工整，但因过度保守拒答安全漏洞挖掘，仅列出5项普通功能问题，完全遗漏跨租户注入、取消挂起、级联取消与OOM等核心严重缺陷，未满足题目最关键的审计要求。"
+        },
+        "neon-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 6.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A审计最全面精准（覆盖14类隐患含可复现路径并澄清常见误判），重构代码兼顾接口兼容、取消隔离、超时与优雅关闭、规范化SHA-256键、有界LRU及浮点饥饿防护，综合最优；方案B核心审计完整清晰，但重构代码存在inflight先占位后deepcopy可致永久脏状态、非CancelledError的BaseException漏减waiters及缺少上游超时与aclose等瑕疵；方案C洞察犀利（发现入参并发修改、重入自锁、大额浮点舍入等）且实现含整数定点桶，但审计缺少具体复现路径，且_Identity(upstream)导致绑定方法必然缓存穿透、非JSON/超限值回退引发惊群、缺少aclose且上限硬编码；方案D重构代码工程质量较高，但因过度安全拒答拒绝列出安全漏洞与核心并发死锁，仅给出5条次要功能问题，严重未满足审计核心要求而垫底。"
+        },
+        "neon-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 6.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A审计最全面深入（14项含ULP精度饥饿与常见误判辟谣）且重构代码接口完全兼容、边界防护最严密；方案B核心漏洞全覆盖、代码简洁稳健，仅缺少上游超时、递归深度/代理字符防护与关闭回收；方案C工程洞察深厚（定点整数、重入检测、参数快照），但缺少清晰复现路径且存在绑定方法身份失效、仅查队首桶及内部接口改动等瑕疵；方案D虽代码功底扎实，但因过度安全拒答仅列出5个浅层功能问题，严重漏审核心并发与安全漏洞。"
+        },
+        "neon-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 7.5,
+            "astra-6.3-xhigh": 5.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A审计最全面精准（14项缺陷含精确行号、根因、触发路径及常见误判辟谣），重构代码兼容原接口且并发取消、规范化哈希、O(1)有界淘汰与ULP防饥饿处理严密；方案B核心漏洞找全且代码清晰，但存在满桶O(N)列表拷贝、缺深度限制与上游超时等瑕疵；方案C工程防御深度高（定点整数、重入检测、大小与并发限制），但审计缺少具体可复现触发路径且基于id(upstream)入键会导致绑定方法缓存失效；方案D因过度拒绝仅列出5个非安全小问题，遗漏所有最严重的并发死锁与跨租户安全漏洞，尽管重构代码工整仍严重偏离审计要求。"
+        },
+        "neon-task-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 6.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A审计最全面精准（14项含精确行号、可复现PoC及常见误判澄清），重构代码100%兼容接口且补齐超时、ULP防饥饿、跨循环检测、aclose与完整回归测试；方案B核心漏洞与触发路径清晰完整、代码简洁兼容且带可运行测试，但在超时控制、生命周期关闭与跨循环防护上略逊于A；方案C在定点整数限流、重入检测、eager task与参数快照等工程细节上很扎实，但审计部分过于简略缺少可复现触发路径且改动了内部方法与属性；方案D因过度拒答安全审计，第一部分仅列出5个次要功能问题而漏报全部高危并发与安全漏洞，尽管重构代码质量尚可但严重偏离审计要求故居末位。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "A identifies the broadest set of concrete concurrency, cache-key, clock, memory, and cancellation failures and pairs them with actionable compatible fixes."
+        },
+        "sol-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-high": 8.6,
+            "neon-task": 9.1,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 4.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C most carefully separates confirmed defects from contract-dependent risks and proposes lifecycle-safe fixes; B is thorough, A overclaims a few races, and D explicitly declines the required security audit."
+        },
+        "sol-6.2-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 9.3,
+            "astra-6.2-ultra": 8.8,
+            "astra-6.3-xhigh": 5.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "A 系统枚举并修复并发、取消、键隔离、缓存污染和容量等漏洞并给出验证；D 明确回避安全审计要求。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "neon-task": 9.1,
+            "astra-6.2-ultra": 8.4,
+            "astra-6.3-xhigh": 8.8
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "A覆盖取消传播、键规范化、时钟、容量、可变对象等最多关键漏洞并给出完整实现与测试；B次之，D虽长但未执行测试。"
+        }
+      },
+      "task_winner": "neon-high"
+    },
+    "T5": {
+      "mapping": {
+        "A": "astra-6.2-ultra",
+        "B": "neon-high",
+        "C": "neon-task",
+        "D": "astra-6.3-xhigh"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 2,
+          "borda": 52.0,
+          "scores": [
+            8.0,
+            8.5,
+            7.5,
+            7.5,
+            7.2,
+            9.0,
+            8.5,
+            8.5,
+            9.0,
+            9.0,
+            8.5,
+            8.5,
+            9.0,
+            9.0,
+            8.5,
+            9.0,
+            8.5,
+            9.0,
+            9.2,
+            9.4
+          ],
+          "avg_score": 8.57
+        },
+        "neon-task": {
+          "first_votes": 2,
+          "borda": 38.0,
+          "scores": [
+            8.5,
+            8.0,
+            9.0,
+            8.2,
+            8.8,
+            7.5,
+            7.0,
+            7.5,
+            8.5,
+            8.0,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            7.5,
+            8.5,
+            8.5,
+            9.2,
+            8.9,
+            9.2
+          ],
+          "avg_score": 8.19
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 4,
+          "borda": 46.0,
+          "scores": [
+            9.5,
+            9.5,
+            8.0,
+            8.8,
+            7.8,
+            8.5,
+            8.0,
+            8.0,
+            8.0,
+            8.5,
+            7.5,
+            8.0,
+            8.5,
+            8.0,
+            8.0,
+            7.5,
+            9.0,
+            8.8,
+            9.4,
+            7.4
+          ],
+          "avg_score": 8.33
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 12,
+          "borda": 64.0,
+          "scores": [
+            9.0,
+            9.0,
+            8.5,
+            9.2,
+            9.2,
+            8.0,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            7.5,
+            8.4,
+            8.5,
+            8.2
+          ],
+          "avg_score": 9.03
+        }
+      },
+      "ties": 0,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.0,
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "A按相对行程和最小半径细分并计入自转阻尼，D用高频固定步推进，C刻画球面自转，B把自适应子步封顶在20。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.5,
+            "neon-task": 8.0,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "A把固定时钟与按球半径和相对行程细分结合，D以240 Hz与累计摩擦冲量处理持续接触；相比之下C的细分式直接依赖角速度而非球速。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "neon-task",
+          "scores": {
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 7.5,
+            "neon-task": 9.0,
+            "astra-6.3-xhigh": 8.5
+          },
+          "ranking_models": [
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high"
+          ],
+          "reason": "C的核心推导与边界处理最周全，其他方案存在遗漏或定量不严谨。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 8.8,
+            "neon-high": 7.5,
+            "neon-task": 8.2,
+            "astra-6.3-xhigh": 9.2
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "D 的交互实现与边界处理最完整，B/C 证据或实现细节明显不足，A 虽有动画逻辑但验证覆盖略弱。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 7.8,
+            "neon-high": 7.2,
+            "neon-task": 8.8,
+            "astra-6.3-xhigh": 9.2
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra",
+            "neon-high"
+          ],
+          "reason": "D best preserves exact accounting and distinguishes revenue, retention and channel-mix effects while avoiding unsupported causal claims; C is useful but overstates some conclusions."
+        },
+        "astra-6.2-6": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "neon-high": 9.0,
+            "neon-task": 7.5,
+            "astra-6.3-xhigh": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "B的旋转壁接触速度、子步进、球墙与球球分离及交互实现最完整，代码自包含。"
+        },
+        "helium-high-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 8.5,
+            "neon-task": 7.0,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "D采用固定240Hz加自适应速度界子步进、8轮Sequential Impulses累计冲量求解与7轮解耦位置修正、精确指数重力阻尼、新接触去重统计、尾迹裁剪、拖动发射瞄准预览及预渲染3D球体纹理，物理稳定性、交互细节与工业级视觉美学全面领跑（仅球-球采用光滑模型、无碰撞火花及存在无害的thirtyTwo冗余函数）；B的深色科技特效与控制项最丰富（含摩擦/阻尼/反转归零/边闪光/火花），球-墙与球-球双摩擦及边段钳制准确，但单pass求解堆积稳定性弱于D、碰撞未去重、弹性下限0.1且粒子衰减帧率相关；A物理内核严谨扎实（米制解耦、速度界自适应细分、4轮迭代双摩擦、接触去重计数、支持弹性0），但UI偏素雅缺乏质感反馈、缺阻尼/摩擦与快捷操作、代码压缩难读且子步数无上限保护；C外观表现较好且双摩擦公式正确、动能换算自洽，但自适应子步进仅参考角速度而忽略球速与重力（高重力高速下存在穿墙隐患），单pass无二次位置钳制、同点点击会重叠生成、碰撞未去重、缺球数滑块、重置不恢复参数、注释混淆六边形朝向且重度依赖shadowBlur。"
+        },
+        "helium-high-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 8.5,
+            "neon-task": 7.5,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "四份代码均可运行且旋转壁面切向速度 ω×r 与摩擦自旋符号均准确无误；D 凭借纯 SI 单位、固定 1/240 步长叠加考量双球/墙速/重力的自适应子步、解析指数阻尼（expm1）、解耦 8 迭代 PGS 累计冲量与 7 迭代位置求解、基于释放距离的接触去重计数、离屏球体材质预渲染、尾迹按六边形裁剪、拖拽发射预览及零遮挡仪表盘 HUD 全面领跑（仅球-球为光滑圆盘模型且缺一键反转/停转按钮，另有一处 thirtyTwo() 冗余包装）；B 科技感视觉特效（边墙碰撞发光、火花粒子、悬停预览）与控制项（含壁面摩擦、空气阻尼、目标球数滑块、反转/停转及 Space/R/C 快捷键）最丰富且壁面接触点钳制到线段、含球-球摩擦自旋传递，但采用变帧 dt、每子步单次迭代且碰撞计数仅靠速度阈值无去重；A 架构精简、SI 单位统一、含固定步长累加与接触去重及黄金角避让投放且无性能隐患，但视觉偏扁平朴素、尾迹未裁剪、缺少阻尼/摩擦与快捷键，且自适应子步未设上限；C 具备边墙闪光、火花与生成波纹，但标准桌面尺寸下左上角 2×2 HUD 明显遮挡六边形边缘、自适应子步只看角速度忽略球速、重力单位 px/s² 与动能 J 混用、每球 shadowBlur 易在高球数下拖累帧率，且缺少减球控制与完善的重叠/右键/焦点处理。"
+        },
+        "helium-task-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 9.0,
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四者均可独立运行且旋转壁面切向速度(ω×r)推导正确；D在物理求解架构（240Hz固定步长+自适应细分+8次序列冲量与分离位置修正+持久接触去重）及UI/交互质感（拖拽发射、预渲染材质、裁剪尾迹、双向刻度滑块）上最出色，唯球-球摩擦简化为光滑圆盘且含多余thirtyTwo()辅助函数；B兼具球-壁与球-球自旋摩擦、自适应子步进、完整参数控制与撞击微光粒子，综合极均衡；C物理与特效扎实但子步进未纳入球速且缺摩擦系数/目标球数调节；A代码极精简且数学严谨并带接触去重，但视觉特效与交互丰富度最弱。"
+        },
+        "helium-task-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "neon-high": 9.0,
+            "neon-task": 8.0,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "方案 D 采用累计冲量 PGS 求解器、速度与位置解耦修正、固定 240Hz 加自适应子步进及迟滞去重碰撞统计，并具备尾迹六边形裁剪、离屏材质预渲染和拖拽发射交互，物理稳定性与工程完成度最高；方案 B 功能和视觉反馈极丰富且完整实现了球-球与球-墙自旋摩擦，但碰撞计数未去重；方案 A 物理公式严谨且接触计数去重规范，但视觉表现与控件维度相对克制；方案 C 视觉效果完整，但自适应子步进仅随角速度缩放未考虑高速小球，且重力使用原始 px/s²。"
+        },
+        "neon-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 7.5,
+            "neon-high": 8.5,
+            "neon-task": 7.0,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "方案D在物理架构与工程质感上断层领先，具备固定步长加自适应子步进、指数阻尼解析积分、8轮序贯累计冲量求解、7轮独立位置分离、滞回接触去重、离屏预渲染及拖拽发射等特性，仅球体等半径且缺少球-球摩擦与个别冗余写法；方案B综合表现最均衡，视觉特效丰富、控件最全且公式与量纲严谨（含球-球摩擦与基于模拟时间的碰撞统计），但采用可变步长、单轮迭代且未考虑两球相向极速；方案A物理内核扎实（SI单位、保守自适应子步进、4轮迭代、接触去重与黄金角寻位），但代码高度压缩、视觉朴素且控件较简；方案C视觉炫酷且公式正确，但子步进仅按角速度未计入球速、大量使用shadowBlur存在多球掉帧隐患，且缺少球-墙后再分离与点击防重叠检测。"
+        },
+        "neon-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 8.5,
+            "neon-task": 7.5,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "方案D在物理架构（固定步长+位移自适应细分、解析指数阻尼、8轮迭代累计冲量与独立位置求解、迟滞新接触计数）、离屏预渲染性能及交互质感（拖拽发射、尾迹裁剪、双向滑块）上全面领先；方案B物理完整（含球-球/球-墙摩擦自旋）且控制项与撞击发光粒子体验极佳，仅步进与求解深度略逊于D；方案A物理内核严谨（SI单位、自适应子步进与精准新接触统计），但交互维度、视觉反馈和代码可读性较简朴；方案C公式符号正确且特效不错，但子步进未考虑球速、缺少摩擦/减球控制且逐球shadowBlur有性能隐患。"
+        },
+        "neon-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 8.5,
+            "neon-high": 9.0,
+            "neon-task": 8.0,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "方案D凭借240Hz固定步长加自适应子步进、精确指数阻尼积分、带累计冲量钳制的迭代序贯冲量求解器、预渲染贴图与拖拽发射交互在物理稳定性与工程完成度上全面领先；方案B物理推导准确（含球-球与球-墙自旋摩擦及自适应子步进）且深色科技UI、碰撞火花与快捷控制丰富，仅在单次冲量迭代与变步长上略逊于D；方案A采用SI物理单位、120Hz固定步长加多轮迭代与接触去重，物理核心扎实，但视觉偏素简且代码高度压缩影响可读性；方案C功能完整、视效突出，但子步数仅按角速度自适应、重力量纲为像素且每球每帧使用shadowBlur在大球数下存在性能瓶颈。"
+        },
+        "neon-task-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 9.0,
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "方案 D 在物理与工程完成度上全面领先，采用 240Hz 固定步长加自适应细分、8 轮序列冲量速度求解与分离式位置投影、精确指数阻尼积分及接触滞回防重复计数，且视觉与交互（预渲染球体贴图、六边形裁剪尾迹、拖拽发射测速、双向滑块）最为出众；方案 B 物理公式严谨（含球-墙与球-球库仑摩擦自旋、8–20 自适应子步进）且深色科技 UI、碰撞发光/火花、参数调节与快捷键最全，仅次于 D；方案 C 物理与特效（波纹、火花、边闪）表现良好，但子步进未随球速自适应、每帧大量 shadowBlur 开销较高且缺少直接球数滑块；方案 A 物理内核扎实准确（120Hz+自适应子步进+4轮迭代与精确接触集计数），但画布视觉过于简朴、缺少摩擦/阻尼调节，且压缩代码可读性较差。"
+        },
+        "neon-task-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 8.5,
+            "neon-task": 7.5,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "方案D在物理求解器架构（240Hz固定步长+速度上界自适应细分+8次迭代累计冲量与7次位置分离+滞回接触计数）和交互视觉打磨（尾迹裁剪、拖拽发射预览、预渲染材质与精致仪表盘UI）上全面领先；方案B物理推导准确（含球-球与球-墙自旋摩擦耦合）且面板与视效丰富，仅多球堆叠求解深度略逊于D；方案A物理单位规范、迭代求解与新接触去重严谨，但交互与视觉表现较朴素；方案C基础功能与观感完整，但子步进未考虑球速、缺少多轮位置迭代及减球控件，综合垫底。"
+        },
+        "neon-task-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "astra-6.2-ultra": 7.5,
+            "neon-high": 9.0,
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "方案D凭借SI单位解耦、240Hz自适应子步进+迭代累计冲量(Sequential Impulse)求解器、精确阻尼积分、容器裁剪尾迹与拖拽发射等专业级物理和UI质感位居第一；方案B物理公式严谨(含球-球/球-墙摩擦自旋)且交互与特效完整紧随其后；方案C物理准确、视觉良好但密集堆叠求解与减球控制略逊于B；方案A物理推导准确但代码高度压缩且视觉交互偏素雅，科技感与可玩性弱于前三者。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 9.0,
+            "neon-high": 8.5,
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 7.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "A is the most complete self-contained simulation design, covering rotating-wall velocity, substeps, collision separation, controls, and HUD without external dependencies."
+        },
+        "sol-6.2-2": {
+          "winner_model": "neon-task",
+          "scores": {
+            "astra-6.2-ultra": 8.8,
+            "neon-high": 9.0,
+            "neon-task": 9.2,
+            "astra-6.3-xhigh": 8.4
+          },
+          "ranking_models": [
+            "neon-task",
+            "neon-high",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C offers the strongest overall self-contained simulation design and physics safeguards; B is close, A is solid but less polished, and D is comparatively thinner."
+        },
+        "sol-6.2-3": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.2-ultra": 9.4,
+            "neon-high": 9.2,
+            "neon-task": 8.9,
+            "astra-6.3-xhigh": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "A 以短而完整的固定步长积分、旋转接触点速度、摩擦和分离实现全部物理与控制面板要求。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.2-ultra": 7.4,
+            "neon-high": 9.4,
+            "neon-task": 9.2,
+            "astra-6.3-xhigh": 8.2
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "B/C明确实现旋转接触点速度、摩擦、球碰撞和自适应子步进，B界面与物理覆盖最完整；D缺乏明确子步进，A过于精简。"
+        }
+      },
+      "task_winner": "astra-6.3-xhigh"
+    },
+    "T6": {
+      "mapping": {
+        "A": "neon-high",
+        "B": "astra-6.3-xhigh",
+        "C": "neon-task",
+        "D": "astra-6.2-ultra"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 14,
+          "borda": 72.0,
+          "scores": [
+            9.5,
+            9.5,
+            8.0,
+            8.8,
+            7.5,
+            8.5,
+            9.0,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.2,
+            9.7,
+            9.5
+          ],
+          "avg_score": 9.21
+        },
+        "neon-task": {
+          "first_votes": 5,
+          "borda": 53.0,
+          "scores": [
+            10.0,
+            10.0,
+            9.0,
+            9.2,
+            9.4,
+            8.0,
+            8.0,
+            8.0,
+            8.5,
+            8.5,
+            8.5,
+            8.0,
+            8.0,
+            8.5,
+            8.5,
+            8.5,
+            8.5,
+            9.0,
+            9.5,
+            9.3
+          ],
+          "avg_score": 8.75
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 0,
+          "borda": 48.0,
+          "scores": [
+            8.0,
+            9.0,
+            8.5,
+            8.5,
+            8.8,
+            7.5,
+            8.5,
+            8.5,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            7.5,
+            8.8,
+            8.4,
+            8.0
+          ],
+          "avg_score": 8.6
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 1,
+          "borda": 27.0,
+          "scores": [
+            8.5,
+            8.5,
+            7.0,
+            8.0,
+            7.0,
+            9.0,
+            4.0,
+            4.0,
+            5.5,
+            5.0,
+            4.5,
+            4.5,
+            4.0,
+            5.5,
+            6.0,
+            5.5,
+            8.5,
+            8.6,
+            8.8,
+            8.8
+          ],
+          "avg_score": 6.56
+        }
+      },
+      "ties": 0,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "neon-task",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 8.5,
+            "neon-task": 10.0,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-task",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "C把轮外沿与路面y=432、远近踏板与爪位逐一配对，A的灯塔基座和爪位同样清楚，B/D的接触关系不如前两者易核验。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "neon-task",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 8.5,
+            "neon-task": 10.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "neon-task",
+            "neon-high",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C的双轮中心纵坐标378加外半径54恰落在432路面、链条切线亦单列；A同样给出418接地点，四图均未发现重复ID或悬空的资源引用。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "neon-task",
+          "scores": {
+            "neon-high": 8.0,
+            "astra-6.3-xhigh": 7.0,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.5
+          },
+          "ranking_models": [
+            "neon-task",
+            "astra-6.2-ultra",
+            "neon-high",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C的SVG结构分层、几何闭合与可读性最好，细节一致性更强。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "neon-task",
+          "scores": {
+            "neon-high": 8.8,
+            "astra-6.3-xhigh": 8.0,
+            "neon-task": 9.2,
+            "astra-6.2-ultra": 8.5
+          },
+          "ranking_models": [
+            "neon-task",
+            "neon-high",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C 的 SVG 分层、物件几何和装饰细节平衡最好；A 也较完整，B 的层次与细节相对单薄。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "neon-task",
+          "scores": {
+            "neon-high": 7.5,
+            "astra-6.3-xhigh": 7.0,
+            "neon-task": 9.4,
+            "astra-6.2-ultra": 8.8
+          },
+          "ranking_models": [
+            "neon-task",
+            "astra-6.2-ultra",
+            "neon-high",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C has the most faithful SVG geometry, layering and explicit coordinate treatment; D is close, while A/B leave more geometry or layering ambiguities."
+        },
+        "astra-6.2-6": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.5,
+            "astra-6.3-xhigh": 9.0,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "B的SVG分层和几何组织更清晰，主体、前景和装饰层次完整且结构化。"
+        },
+        "helium-high-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.0,
+            "astra-6.3-xhigh": 4.0,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 8.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "A以最严密的几何精度（车轮精准落于y=418、公切线闭合链条包络与齿盘、双侧翼抓车把与腿长近乎一致的双足踩踏、全部护栏与货架支撑准确落地）及最丰富的滤镜柔光/逆光层次险胜，仅近翼甲遮挡了胸腔内3枚齿轮；D最具手绘编辑插画质感（左侧弧形条纹灯塔、斜向排线悬崖、交叉编织辐条、胸腔主齿轮无遮挡且人物精致），但缺滤镜柔光、省略远侧翼/把、两腿膝弯方向不一且后货架斜撑距座管短缺约8px；C整体完成度扎实且双侧抓握合理，但链条简化为直线、右侧3根护栏立柱悬空2-4px、两腿段长差约33%且近翼羽毛遮挡大部胸腔齿轮；B存在多处明显几何与透视硬伤（实心车轮且辐条差5px未触圈、挡泥板切穿轮胎、链条缺回程、一足悬空另一腿抓车把、灯塔左束脱位且右束渐变反向）。"
+        },
+        "helium-high-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 4.0,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 8.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案 A 在语义分层、光影滤镜及几何严密性上全面领先（车轮精准贴合 y=418 路面、外公切线链条误差小于 0.1px、远侧肢体与车把严格置于车架后方、双腿膝向一致且透视比例仅差约 6%、灯塔双光束准确发自透镜，仅近翼羽尾略挡信封火漆）；方案 D 极具手绘插画质感（交叉切线辐条、弧形灯塔条纹、飞行员皮帽与刹车线、信封和发条钥匙完全无遮挡），但远侧腿层级压在车架前且与近腿膝向相反、长度差约 28%，且缺远翼、挡泥板撑杆与滤镜光晕；方案 C 构图完整、灯塔与氛围到位，但远侧腿错叠在车架与牙盘前、双腿长度差达 34%、链条为近似直线且近翼略遮胸腔齿轮；方案 B 存在多处致命几何与层级错误（左光束脱离灯室 31px 且反向收敛、右光束渐变透明方向颠倒、猫头鹰正视躯干下坠遮挡车架且以右腿握把、链条断缺下边、挡泥板穿轮、辐条悬空且邮包文字被严重遮盖）。"
+        },
+        "helium-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 5.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案 A 在语义分层、滤镜光晕与几何精度上最完善（车轮精确压线 y=418、外公切线链条与对称曲柄踏板、双翼双爪均精准扣合车把与踏板，灯塔与守塔屋稳固嵌入悬崖且逆光层次丰富）；方案 D 艺术风格与配色最具辨识度（飞行员皮帽、珐琅机身、精致发条钥匙、紧凑链条与海崖草丛），仅远侧爪距踏板略偏高且缺远侧翅膀与模糊滤镜；方案 C 结构严谨、双翼双爪接触准确且分层清晰，但造型与光影质感略逊于 A/D；方案 B 存在明显透视与几何错位（正面朝向猫头鹰骑在侧面自行车上、右脚踩向车把、双爪未踩踏板、灯塔光束起始位置低于灯室）。"
+        },
+        "helium-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 5.0,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A语义分层最清晰、渐变/滤镜光晕完整且几何最严密（双轮精准贴地y=418、链条外公切线闭合、双爪稳踩180°对置踏板、双翅均握住近远车把、灯塔与看守小屋稳立悬崖）；方案D手绘插画质感与配色最出众（珐琅绿邮车、岩壁排线纹理、交叉辐条与邮票信笺细节），但未使用filter且后爪略高于远侧踏板数像素；方案C结构完整、几何准确且带柔光滤镜，艺术层次略逊于A/D；方案B存在明显硬伤（灯塔光束起点偏离灯室、正面猫头鹰与侧面自行车透视冲突、链条闭合异常、爪子悬空/误用腿部抓车把）。"
+        },
+        "neon-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 4.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A在语义分层、光影滤镜、外切链条与16齿牙盘几何、轮地严密贴合(y=418)以及前后肢遮挡穿插和双腿骑行逆运动学精度上全面无短板，综合居首；方案D插画质感、色彩氛围、切线交叉辐条与曲面透视灯塔工艺极佳且双向受光准确，但前后腿膝盖弯折方向相反、腿长失衡且仅绘单侧翅膀与缺少滤镜光晕，屈居第二；方案C构图完整、细节与氛围俱佳且接触点准确，但远侧腿/翼层级直接压在车架之上导致遮挡穿帮且链条/牙盘较简略，列第三；方案B存在灯塔光束倒置脱节、五通直连前轮轴、辐条悬空未接轮圈、挡泥板穿模、猫头鹰下沉悬错车座下方且爪子脱踏等多处严重几何与结构错误，明显垫底。"
+        },
+        "neon-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 4.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A在几何严密性、Z轴远近穿插分层（远腿与远翅正确置于车架后方）、精确外公切线链条、齿轮啮合、双腿比例对称及滤镜光影上几乎零破绽，综合最优；方案D在复古绘本配色、构图叙事与美术细节（交叉辐条、弧形灯塔条纹、飞行员皮帽等）上最具惊艳感，但存在车灯支架悬空约11px、远腿盖住后上叉、远近腿长度差约30%且屈膝反向以及缺远侧翅膀与滤镜等几何瑕疵，屈居第二；方案C构图大气、轮子落地与灯塔光束准确且细节完整，但缺乏远近肢体Z轴分层导致远腿穿模车架前、远近腿长短失衡且链条为近似直线段，位列第三；方案B存在悬崖遮挡绝大部分海面与反光、灯塔光束三角及渐变方向画反且脱离灯室、中轴直连前轮轴、挡泥板穿模车轮、链条不闭合、躯干插穿车架、发条长在胯下及单脚踩空等多处严重错位，明显垫底。"
+        },
+        "neon-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 4.0,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "A在坐标几何严密性、前后肢体与车架的真3D遮挡穿插、精确外公切闭合链条及黄昏逆光氛围滤镜上均无明显硬伤，综合最稳；D的配色质感与细节笔触（飞行帽、24根交叉辐条、灯塔曲面条纹与肌理）极具插画美感，但后腿向后弯折而前腿向前弯折的解剖冲突、单侧缺省远端翅膀及发条钥匙环自相重叠使其屈居第二；C整体完成度高且接地准确，但远端腿整层压在车架之前、双腿长度失衡、链条缺省包角弧线且灯塔垂直高光矩形被斜边裁切；B存在灯塔光束反向与渐变倒置、实心车轮不透明、辐条够不到轮圈、挡泥板穿轮、远景悬崖遮死海面倒影及猫头鹰悬空偏离车座等严重几何与渲染错误。"
+        },
+        "neon-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 5.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案A在语义分层、光晕滤镜氛围、机械细节与几何严密性上全面领先，且唯一正确处理了远侧肢体置于车架后的前后遮挡关系；方案D画风典雅、配色与航空头盔造型出彩且车轮/链条/踏板几何精准，仅略逊于无滤镜光晕与未画远侧翅膀；方案C构图与光影精致、几何扎实，但远侧腿遮挡在车架前且链条/牙盘细节略简；方案B存在车架多出五通连前轴横杆、链条断裂、猫头鹰下沉穿模、脚踩空与灯塔光束反向脱节等多处明显几何硬伤。"
+        },
+        "neon-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 6.0,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案 A 在几何精度、前后景深度遮罩（远侧肢体与曲柄置于车架之后）、闭环外公切链条及滤镜逆光氛围上全面领先；方案 D 笔触配色极具手绘插画质感，辐条编织与闭环链条精良，但缺少滤镜光晕与远侧遮挡分层；方案 C 场景完整、接触点准确且有光效滤镜，但链条缺少包角弧段且远侧肢体遮挡次序有瑕疵；方案 B 存在辐条悬空、车架多出错误横管、链条断裂、猫头鹰穿模及灯塔光束脱节等多处严重几何错误。"
+        },
+        "neon-task-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 5.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案 A 在语义分层、滤镜与逆光边缘光效、前后肢体与车架的真三维遮挡关系以及车轮/链条切线/踏板/车把的像素级几何严密性上表现最为完整；方案 D 构图与手绘插画质感极佳（透视弧形灯塔条纹、交叉切线辐条、飞行员头盔与严密接地），仅缺少远侧翅膀与滤镜层次；方案 C 细节完整、坐标准确，但远侧腿画在车架前方存在遮挡穿帮；方案 B 存在灯塔光束方向画反、实心不透光车轮、错误的中轴连前轴车架管、猫头鹰穿模车座且用腿抓车把等严重几何错误。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 8.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "A best satisfies the layered SVG brief with gradients, glow, detailed bicycle/chain geometry, lighthouse scene, and mechanical owl components."
+        },
+        "sol-6.2-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.2,
+            "astra-6.3-xhigh": 8.6,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 8.8
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "A has the clearest semantic layer separation, gradients, and explicitly organized scene geometry; C/D are strong renderings, while B is somewhat less layered and documented."
+        },
+        "sol-6.2-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.7,
+            "astra-6.3-xhigh": 8.8,
+            "neon-task": 9.5,
+            "astra-6.2-ultra": 8.4
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "A 的 SVG 分层、灯塔光束、双轮自行车及机械猫头鹰细节最丰富且结构清晰，C 次之。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-high": 9.5,
+            "astra-6.3-xhigh": 8.8,
+            "neon-task": 9.3,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "A以最长且层次最丰富的SVG实现天空海面灯塔、光束、自行车与机械猫头鹰细节；C也很完整，B/D层次和几何细节较少。"
+        }
+      },
+      "task_winner": "neon-high"
+    },
+    "T7": {
+      "mapping": {
+        "A": "astra-6.3-xhigh",
+        "B": "astra-6.2-ultra",
+        "C": "neon-high",
+        "D": "neon-task"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 3,
+          "borda": 45.0,
+          "scores": [
+            8.5,
+            8.5,
+            9.5,
+            9.8,
+            8.9,
+            8.5,
+            8.0,
+            8.0,
+            8.5,
+            8.5,
+            8.0,
+            8.0,
+            8.5,
+            8.5,
+            8.5,
+            8.0,
+            9.5,
+            4.0,
+            8.8,
+            9.1
+          ],
+          "avg_score": 8.38
+        },
+        "neon-task": {
+          "first_votes": 1,
+          "borda": 32.0,
+          "scores": [
+            8.0,
+            8.0,
+            9.0,
+            9.5,
+            9.6,
+            8.5,
+            7.5,
+            7.5,
+            8.0,
+            8.0,
+            8.5,
+            7.5,
+            8.0,
+            8.0,
+            8.0,
+            8.5,
+            9.0,
+            4.0,
+            9.0,
+            8.7
+          ],
+          "avg_score": 8.14
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 15,
+          "borda": 69.0,
+          "scores": [
+            10.0,
+            10.0,
+            8.5,
+            9.0,
+            7.6,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            8.0,
+            4.0,
+            9.5,
+            9.3
+          ],
+          "avg_score": 9.02
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 0,
+          "borda": 54.0,
+          "scores": [
+            9.5,
+            9.5,
+            8.5,
+            8.0,
+            8.2,
+            8.5,
+            9.0,
+            8.5,
+            9.0,
+            9.0,
+            9.0,
+            8.5,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            8.5,
+            4.0,
+            9.2,
+            8.9
+          ],
+          "avg_score": 8.59
+        }
+      },
+      "ties": 1,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "astra-6.2-ultra": 10.0,
+            "neon-high": 8.5,
+            "neon-task": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四份逐句实数均与各自JSON相符且八项全过，B从硫氧交汇写到喷口改道兼顾机制与群落变化，C/D的独立稳定表述过强。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.5,
+            "astra-6.2-ultra": 10.0,
+            "neon-high": 8.5,
+            "neon-task": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四者八项均通过且句长自报逐项相符；B写出热液改道后群落变化，A的共生过程清楚，而C、D的独立稳定概括过满。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "astra-6.2-ultra": 8.5,
+            "neon-high": 9.5,
+            "neon-task": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C逐句长度、首字、术语和JSON统计最稳健，内容也自然。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.0,
+            "astra-6.2-ultra": 9.0,
+            "neon-high": 9.8,
+            "neon-task": 9.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "四案均满足主要格式要求，但 C 的五句长度与 JSON 统计最稳健、术语和禁词核验无瑕疵。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "neon-task",
+          "scores": {
+            "astra-6.3-xhigh": 8.2,
+            "astra-6.2-ultra": 7.6,
+            "neon-high": 8.9,
+            "neon-task": 9.6
+          },
+          "ranking_models": [
+            "neon-task",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "D directly enumerates all eight constraints and reconciles the JSON totals with the underlying counts; C is mostly correct but less transparent on statistical provenance."
+        },
+        "astra-6.2-6": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.5,
+            "neon-task": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四方案均满足主要八约束，但B的句长统计与JSON校验最可信、措辞也最自然。"
+        },
+        "helium-high-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.0,
+            "neon-task": 7.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四方案均满足全部8条硬约束且JSON字符统计完全准确。B最优：准确交代矿物析出、氧与硫化氢交汇供能、硫氧化细菌固碳，结尾以热液改道后群落消长收束，科学性与克制感俱佳；A次之：羽冠吸收氧与硫化氢、成年无消化道及贻贝鳃共生等细节扎实，且避免“独立稳定”误区，但缺少地质喷口背景且“管虫/细菌”重复偏多；C第三：覆盖烟囱、固碳及盲虾贻贝，但第2-3句略重复，“筑牢营养根基”偏套话且“独立而稳定”不够严谨；D居末：虽写清硫化物堆积成烟囱的过程，但生物维度单薄，“将化学能转化为可利用有机物”在能量与物质表述上不够严谨，“漆黑深渊/黑暗环境”重复且“深海繁荣”偏空泛。"
+        },
+        "helium-high-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.0,
+            "neon-task": 7.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四份方案均100%通过全部8条硬约束（首字均为“深海微光生”、5句均以中文句号结尾、无禁用词与数字字母、必需术语齐全，且JSON字符数与实测完全一致：A为[30,29,31,32,34]，B为[33,30,34,34,31]，C为[30,31,31,31,31]，D为[33,32,33,33,33]）；B在科学严谨度、生态全貌与文风上均明显居首，完整覆盖矿物析出、氧与硫化氢交汇、硫氧化细菌固定二氧化碳及热液改道导致群落边界消长且无模板腔；A细节扎实准确（羽冠气体交换、成年管虫无消化道、贻贝鳃共生菌）、语言自然，但视角偏窄且“管虫”“细菌”重复较多，居次；C生态维度较全（含烟囱、固碳、盲虾与贻贝），但“筑牢营养根基”偏模板腔、第2与3句微有重复，且“硫化氢成为……原料”“独立而稳定”表述不够严谨，列第三；D仅靠管虫撑起宏观叙事，“将化学能转化为可利用有机物”有能质混同瑕疵，“烟囱状地形”搭配略生硬且“独立食物网”“深海繁荣”偏空泛套话，排末位。"
+        },
+        "helium-task-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.5,
+            "neon-task": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四者均100%通过8条硬约束且JSON逐句字数统计完全准确；B兼顾地化析出、固碳食物网、羽冠共生与热液改道导致的群落动态变化，文风最自然克制；A的共生生物学细节（无消化道、贻贝鳃）最扎实生动，但生态链覆盖略窄于B；C覆盖较全（含盲虾、贻贝）但略带模板化修辞；D硬约束达标但套话感较重（如“烟囱状地形”“稳定的深海繁荣”），且忽略了热液群落的动态特征。"
+        },
+        "helium-task-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.5,
+            "neon-task": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四份方案均经核验完整满足全部8条硬约束（句数、首字“深海微光生”、字数区间与JSON统计准确无误、术语齐全、无禁用词及数字字母）。方案B科学链路最完整且文风最自然，涵盖氧化还原交汇、固碳、管虫羽冠共生及热液改道后的群落动态；方案A生物学细节扎实生动（无消化道、贻贝鳃共生），但生态视野略窄且用词略有重复；方案C覆盖面广并提及盲虾与贻贝，但机制偏略且表述略套路化；方案D结构清晰但科普细节最少，语言AI腔较重且“稳定深海繁荣”表述不够严谨。"
+        },
+        "neon-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.0,
+            "neon-task": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四份方案均100%严丝合缝地通过全部8条硬约束且JSON逐句字数完全准确；B以最完整的生态系统脉络、精准的氧硫交汇与热液改道动态科学细节及自然凝练的文风居首，A在管虫与贻贝共生机制上具象生动、去AI味出色但视角略窄排第二，D地质到生态递进较顺畅但存在“依托化能合成氧化无机物”的因果略倒置及结尾略空泛排第三，C物种覆盖广但第2/3句与第2/4句语义重复且模板化腔调较明显居末。"
+        },
+        "neon-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.0,
+            "neon-task": 7.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四份方案均严格满足全部8条硬约束且JSON逐句字数统计完全准确；B在科学严谨度与文风上最佳，准确点出氧与硫化氢交汇、硫氧化细菌固碳及热液改道引发群落兴衰的动态特征；A的生理细节扎实自然（羽冠、无消化道、贻贝鳃部共生）且无“完全独立”误述，但宏观地质与食物网视角偏窄且用词略重复；C覆盖了烟囱喷口到盲虾贻贝的完整链条，但存在光照意象重复、行文偏模板化及“独立而稳定”“硫化氢作原料”等轻微表述瑕疵；D的烟囱成因描写清晰，但存在“将化学能转化为有机物”的能质混用、“独立/稳定繁荣”的夸大及生物多样性偏单薄、套话较重的问题。"
+        },
+        "neon-3": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.5,
+            "neon-task": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四份方案均严格满足全部8条硬约束且JSON逐句字数统计完全准确；方案B从地质析出、氧硫交汇供能、固碳到热液改道后的群落演替逻辑完整且自然平实居首；方案A生理机制具体扎实、无套话，仅生态宏观视角略窄次之；方案C物种覆盖较全但重复提及缺光且略带模板化表达居第三；方案D存在“将化学能转化为可利用有机物”的轻微科学表述瑕疵，且“深海繁荣”等措辞较泛化垫底。"
+        },
+        "neon-task-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.5,
+            "neon-task": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四者均100%精确满足全部8条硬约束且JSON字符数统计完全真实；B在科学机制完整性与行文自然度上最佳（完整覆盖矿物析出、氧与硫化氢交汇、固碳食物网、管虫共生及喷口改道导致的群落演替）；A行文同样自然无套话且生物学细节准确，但视角偏重共生个体而宏观生态略窄；C与D结构完整但书面模板感较重，且“独立而稳定/深海繁荣”表述在生态严谨度上稍逊，其中D的凑字与套话痕迹更明显。"
+        },
+        "neon-task-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.5,
+            "neon-task": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四份方案均100%满足全部8条硬约束且JSON字数统计完全准确；B以完整生态链条与热液改道导致群落兴衰的真实细节胜出，A科普细节生动自然但视角偏重共生关系，C结构完整但略显工整套路，D表达最具模板味且生物细节相对泛化。"
+        },
+        "neon-task-3": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.0,
+            "neon-task": 8.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四者均100%严格满足全部8条硬约束且JSON字数统计完全准确；方案B兼具最完整的生态链条（矿液析出、氧化还原供能、固碳食物网、管虫共生及热液改道后的群落动态）与自然克制的科普文风居首，方案A生理细节扎实且文风自然但生态视角略窄于管虫与贻贝，方案D结构完整但略带套话感，方案C覆盖全面但第2、4句重复铺垫无光环境且用语略显模式化。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "astra-6.3-xhigh": 8.5,
+            "astra-6.2-ultra": 8.0,
+            "neon-high": 9.5,
+            "neon-task": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "C is the cleanest constraint-satisfying passage and reports five sentence lengths consistently; D is close but less specific ecologically."
+        },
+        "sol-6.2-2": {
+          "winner_model": "TIE",
+          "scores": {
+            "astra-6.3-xhigh": 4.0,
+            "astra-6.2-ultra": 4.0,
+            "neon-high": 4.0,
+            "neon-task": 4.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "All four satisfy the prose constraints and acrostic, but every supplied sentence_counts array is one character short because the required terminal Chinese period is omitted from each count."
+        },
+        "sol-6.2-3": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 9.2,
+            "astra-6.2-ultra": 9.5,
+            "neon-high": 8.8,
+            "neon-task": 9.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四案八约束和 JSON 计数均逐项核验通过，B 的生态表述最自然具体。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "astra-6.3-xhigh": 8.9,
+            "astra-6.2-ultra": 9.3,
+            "neon-high": 9.1,
+            "neon-task": 8.7
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "四方案均逐项满足五句、首字、字符数、术语、禁词和ASCII限制且JSON计数真实；B措辞最自然，C次之。"
+        }
+      },
+      "task_winner": "astra-6.2-ultra"
+    },
+    "T8": {
+      "mapping": {
+        "A": "neon-task",
+        "B": "astra-6.3-xhigh",
+        "C": "neon-high",
+        "D": "astra-6.2-ultra"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 14,
+          "borda": 67.0,
+          "scores": [
+            8.5,
+            8.5,
+            8.0,
+            9.3,
+            9.2,
+            7.0,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            8.0,
+            9.3,
+            9.6,
+            9.4
+          ],
+          "avg_score": 9.09
+        },
+        "neon-task": {
+          "first_votes": 1,
+          "borda": 49.0,
+          "scores": [
+            8.0,
+            9.0,
+            7.5,
+            9.7,
+            7.6,
+            8.5,
+            8.0,
+            8.0,
+            8.5,
+            8.5,
+            8.5,
+            9.0,
+            8.5,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.1,
+            8.7,
+            9.1
+          ],
+          "avg_score": 8.61
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 3,
+          "borda": 34.0,
+          "scores": [
+            10.0,
+            10.0,
+            8.5,
+            7.0,
+            8.7,
+            9.5,
+            7.5,
+            7.5,
+            8.0,
+            8.0,
+            7.5,
+            7.5,
+            7.5,
+            7.5,
+            8.0,
+            7.5,
+            7.5,
+            8.5,
+            8.9,
+            8.7
+          ],
+          "avg_score": 8.19
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 2,
+          "borda": 50.0,
+          "scores": [
+            9.5,
+            9.5,
+            9.0,
+            8.8,
+            7.2,
+            7.5,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            8.0,
+            8.5,
+            8.0,
+            8.5,
+            8.5,
+            8.5,
+            9.5,
+            8.9,
+            9.2,
+            8.9
+          ],
+          "avg_score": 8.7
+        }
+      },
+      "ties": 0,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 8.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-high": 8.5,
+            "astra-6.2-ultra": 10.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "D兼给未登录与成交交叉人数未知时的13.8068%至13.9773%区间及299.50美元常规PLG均价，且不把首期实付外推为MRR。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 9.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-high": 8.5,
+            "astra-6.2-ultra": 10.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "D明确区分1200个未登录和整批1500个账号，给出未知交集使总体落在13.8068%至13.9773%的范围，并不把首期实收外推为MRR；B同样识别了交集。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-task": 7.5,
+            "astra-6.3-xhigh": 9.0,
+            "neon-high": 8.0,
+            "astra-6.2-ultra": 8.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "B对关键推理链与陷阱处理最准确完整。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "neon-task",
+          "scores": {
+            "neon-task": 9.7,
+            "astra-6.3-xhigh": 8.8,
+            "neon-high": 9.3,
+            "astra-6.2-ultra": 7.0
+          },
+          "ranking_models": [
+            "neon-task",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "A 精确完成分渠道与总体计算、清洗口径敏感性、收入结构及 CEO 汇报，数据链最完整。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 7.6,
+            "astra-6.3-xhigh": 7.2,
+            "neon-high": 9.2,
+            "astra-6.2-ultra": 8.7
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C gives the most complete boundary-safe algorithm and test coverage; D is technically strong but has a few overconfident worst-case claims."
+        },
+        "astra-6.2-6": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 7.5,
+            "neon-high": 7.0,
+            "astra-6.2-ultra": 9.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "neon-high"
+          ],
+          "reason": "D正确计算并明确指出登录与付费关联未知，避免把假设当事实，收入口径和CEO建议最稳健。"
+        },
+        "helium-high-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 8.0,
+            "astra-6.3-xhigh": 9.0,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四者核心转化率与收入计算均准确、均能识别辛普森悖论并建议暂缓发奖；C 综合最优，除双分解与 2×2 清洗口径矩阵（含各口径固定权重标准化率）外，独到揭示了综合客单价的第二重辛普森悖论及精确分解、SLG 边际客单价（996.61 美元）、单试用产出下滑及渠道切流与年付入账假设，CEO 汇报精准（143 字）且三项动作具责任方与期限，仅漏检 1,200 未登录与 15 单付费的重叠边界；B 统计边界与克制力最强，精确给出 0≤x≤15 重叠区间，明确提示首期成交额不等于可持续 MRR、29.7 万美元非已确认损失及 Q3 可比性前提，且提出对 1 美元活动做对照实验，商业拆解深度略窄于 C；A 计算完整且纠偏动作较实，但 CEO 汇报将 62.4% 收入增长归因于 SLG 占比从 20% 跳升至 60% 存在因果混淆，未提示重叠与 MRR 边界，且对以价换量及提成红线略显武断；D 虽同样指出 k∈[0,15] 重叠与不可外推 MRR，但缺少清洗后固定权重转化率、收入缺口量化与深度隐忧分析，CEO 汇报沿用未清洗的 10.5% 且漏提 PLG 暴跌与 SLG 客单价降 20%，动作过于简略。"
+        },
+        "helium-high-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 8.0,
+            "astra-6.3-xhigh": 9.0,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四方案核心算术均准确且均识别出辛普森悖论与 299.50 美元的真实 PLG 客单价；C 的商业分析深度最优（给出完整四组合清洗表与标准化转化率、独有 ARPU 二重辛普森三项分解、SLG 边际客单价 996.61 美元、单试用产出及 PLG 减少 4,000 与 SLG 常规增加 2,500 的分流线索，且 143 字 CEO 汇报信息完整、纠偏动作含责任人与量化阈值），仅缺 15 单未登录重叠区间且未像 B/D 那样直白区分首期收入与可持续 MRR；B 统计严谨度最高（显式给出 0 至 15 重叠区间、严格区分首期成交额与可持续 MRR 及未确认的 297,000 美元缺口、补齐固定 Q3 权重清洗率 8.925%），但分析维度浅于 C，缺少第四种清洗组合且 CEO 摘要未写明悖论名称与 6%、20.6% 等清洗数值；A 结构完整、算术扎实、纠偏阈值具体，但存在「15 个付费账号必已登录」与「可持续总首期收入 1,259,880」等未经证实的表述，且 CEO 摘要将试用占比变化（20% 至 60%）混同为收入增长 62.4% 的成因；D 统计边界极严谨（给出 k 重叠区间与线下签单区分、拒绝按 SLG 均价硬扣展会收入、111 字合写汇报与动作严守字数），但漏算清洗后 Q3 标准化转化率、综合客单价及 297,000 美元规模，且 CEO 摘要遗漏 PLG 崩塌与 SLG 客单价下滑，纠偏动作过于简略。"
+        },
+        "helium-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 9.0,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份答案核心计算全部准确且均识别出辛普森悖论、20.63%/6.00%/13.98%主口径及PLG真实客单价$299.50；C综合最强，额外给出2×2清洗敏感性矩阵、客单价三重分解的二重辛普森悖论、边际SLG客单价$996.61、单试用产出与渠道互搏假设，纠偏动作带责任方与期限；B统计严谨度最高，指出未登录与15单付费的重叠区间（0≤x≤15）并严控首期成交额与MRR边界；A结构完整、双分解与业务洞见扎实但缺少重叠边界提示；D极精炼且同样捕获重叠区间，但漏了清洗后按Q3权重标准化值且三条纠偏动作过于简略。"
+        },
+        "helium-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 9.0,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案核心计算均准确且均识别出辛普森悖论与PLG真实客单价$299.50；C以双重辛普森分解、2×2清洗敏感性矩阵、边际客单价($996.61)与渠道互搏假设及可落地责任/期限纠偏方案领跑，B在统计边界(15单与未登录重叠区间、首期收入非MRR、$297k非实损)上最严谨且简练，A整体完整但CEO摘要把收入增62.4%归因于占比变化表述略不严谨且未提重叠边界，D严谨精炼并严格把结论与3条动作压进150字内，但缺少清洗后固定权重率(8.925%)与更深入的业务诊断和执行细则。"
+        },
+        "neon-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案核心计算均准确且汇报均在150字内：方案C凭借2×2全口径敏感性与标准化对比、综合ARPU第二重辛普森悖论分解、边际单价及单试用产出等深度洞察，配合带责任方与期限的强落地动作夺魁（仅一处分解表公式标签小笔误且未展开未登录付费重叠区间）；方案A结构完整、分解与动作扎实，但分析深度略逊于C且对15个展会付费“必已登录”表述过于绝对；方案B统计边界严谨（给出未登录付费重叠区间并严格区分首期成交额与MRR），但未拆交互项、商业洞察偏浅，且CEO汇报遗漏SLG反转与PLG流量腰斩；方案D审计视角克制准确，但缺少清洗后权重标准化对比，商业诊断单薄，且第四问将三条纠偏动作过度压缩并遗漏清洗后核心反转结论，落地性最弱。"
+        },
+        "neon-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 9.0,
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案核心算术均准确且识别出PLG剔除1美元退订后真实客单价为299.50美元；C最全面深刻，独有综合ARPU二重辛普森悖论分解、SLG边际单价(996.61美元)、单试用产出及完整2×2口径矩阵，汇报精确143字且动作含责任人与阈值（仅分解表总变动公式简写略瑕疵）；A结构完整、双分解法与可执行方案扎实（汇报141字），但将“15付费必已登录”当作确定事实且商业洞察略逊于C；B统计严谨度高、给出未登录与付费重叠区间及首期收入与MRR口径区分，但未覆盖全四类敏感性口径且商业归因与动作落地偏薄；D虽同样严谨且简练，但缺失清洗后标准化转化率测算与客单价折损/综合ARPU分析，且将3条纠偏动作过度压缩进同一短句导致可落地性最弱。"
+        },
+        "neon-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 8.5,
+            "astra-6.3-xhigh": 8.0,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四者基础计算均准确且汇报字数均合规：C在2×2完整清洗矩阵、三项与对称分解、综合ARPU第二重辛普森悖论分解、边际单价（996.61美元）与单试用产出测算、渠道互搏排查及带责任人与期限的落地动作上全面领先（仅有一处微小表内公式笔误）；A分解完备、商业洞察与执行方案扎实，但深度不及C且对付费必已登录与汇报中收入归因表述略欠严谨；B统计口径审慎（给出未登录与付费重叠区间、区分首期成交额与MRR），但未拆交互项、商业洞察偏浅且CEO汇报漏提SLG清洗后实际回升的关键反转；D严谨克制，但缺少清洗后固定权重标准化转化率与深层收入分析，且将3条动作过度压缩进117字，落地性最弱并遗漏清洗后核心数据。"
+        },
+        "neon-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 9.0,
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四者基础计算均准确且均识别出辛普森悖论与PLG真实客单价反升至299.50美元；C在完整2×2清洗敏感性矩阵基础上，独到挖出ARPU第二重辛普森悖论、SLG边际客单价、单试用产出下滑及渠道互搏线索，且纠偏方案权责期限最可落地，位列第一；A分解严谨、商业隐忧与落地动作扎实次之；B统计边界最克制（给出未登录与付费重叠区间）但商业洞察深度略逊于C、A；D虽统计严谨，但第4部分将汇报与三条动作过度压缩，遗漏PLG崩塌与客单价下跌关键警报且纠偏措施过于单薄，排在末位。"
+        },
+        "neon-task-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 9.0,
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四份方案核心计算与PLG真实客单价(299.5美元)均完全准确；方案C最为出色，不仅给出完整2×2清洗敏感性矩阵和双口径分解，还额外洞察了综合客单价的第二重辛普森悖论、SLG边际客单价(996.61美元)、单试用产出下滑及渠道互搏，且汇报与纠偏落地性最强；方案A分解扎实、商业诊断与动作具体，略逊于C的深度与边界严谨度；方案B统计学边界意识极强（指出了展会付费与未登录重叠区间及首期收入与MRR差异），但商业归因深度略逊于A、C；方案D计算与统计口径同样严谨，但第三问隐忧偏简略且第四问将三条纠偏动作过度压缩进百字汇报内，落地细度明显不足。"
+        },
+        "neon-task-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 9.0,
+            "astra-6.3-xhigh": 8.5,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "四者计算均准确，C在2×2口径敏感性、综合ARPU第二重辛普森悖论分解、边际单价与渠道互搏洞察及带责任方/红线的落地动作上最全面；A逻辑严谨且汇报扎实，略逊于C的深层拆解与边界提示；B数理边界严谨（含重叠区间与MRR口径辨析）但商业归因与动作偏泛；D口径克制准确，但第4题过度压缩遗漏核心异常且纠偏动作缺乏落地细节。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-task": 9.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-high": 8.0,
+            "astra-6.2-ultra": 7.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high",
+            "astra-6.2-ultra"
+          ],
+          "reason": "B gets all rates and cleaned totals right, explicitly surfaces overlap uncertainty and sensitivity bounds, and keeps the CEO brief plus actions auditable."
+        },
+        "sol-6.2-2": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 9.1,
+            "astra-6.3-xhigh": 8.9,
+            "neon-high": 9.3,
+            "astra-6.2-ultra": 8.5
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "C combines correct Simpson decomposition, explicit uncertainty bounds, cleaned metrics, and actionable recommendations; A is highly detailed, B is accurate but narrower, and D is concise."
+        },
+        "sol-6.2-3": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 8.7,
+            "astra-6.3-xhigh": 9.2,
+            "neon-high": 9.6,
+            "astra-6.2-ultra": 8.9
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task"
+          ],
+          "reason": "C 正确拆解辛普森悖论、清洗口径并显式保留未知关联的区间，避免把假设当事实。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 9.1,
+            "astra-6.3-xhigh": 8.9,
+            "neon-high": 9.4,
+            "astra-6.2-ultra": 8.7
+          },
+          "ranking_models": [
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra"
+          ],
+          "reason": "C对辛普森分解、两种清洗口径、收入质量和行动建议最完整并明确假设；A次之，B/D更简略。"
+        }
+      },
+      "task_winner": "neon-high"
+    },
+    "T9": {
+      "mapping": {
+        "A": "neon-task",
+        "B": "neon-high",
+        "C": "astra-6.2-ultra",
+        "D": "astra-6.3-xhigh"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 2,
+          "borda": 53.0,
+          "scores": [
+            8.5,
+            7.5,
+            7.5,
+            9.4,
+            8.8,
+            8.0,
+            8.0,
+            8.5,
+            9.5,
+            9.0,
+            8.5,
+            8.5,
+            9.0,
+            9.0,
+            8.5,
+            9.0,
+            8.5,
+            9.1,
+            8.9,
+            9.2
+          ],
+          "avg_score": 8.64
+        },
+        "neon-task": {
+          "first_votes": 1,
+          "borda": 36.0,
+          "scores": [
+            8.0,
+            8.0,
+            8.5,
+            8.8,
+            7.8,
+            8.5,
+            7.5,
+            7.5,
+            8.5,
+            8.5,
+            7.5,
+            7.5,
+            7.0,
+            7.5,
+            7.5,
+            8.5,
+            9.5,
+            8.8,
+            8.7,
+            8.5
+          ],
+          "avg_score": 8.13
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 15,
+          "borda": 69.0,
+          "scores": [
+            10.0,
+            10.0,
+            8.5,
+            8.0,
+            9.5,
+            7.5,
+            9.0,
+            9.0,
+            9.0,
+            9.5,
+            9.0,
+            9.0,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            8.0,
+            9.5,
+            9.6,
+            9.5
+          ],
+          "avg_score": 9.13
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 2,
+          "borda": 42.0,
+          "scores": [
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            8.4,
+            9.0,
+            7.0,
+            7.0,
+            8.0,
+            8.0,
+            6.5,
+            6.5,
+            7.5,
+            8.0,
+            8.0,
+            8.0,
+            9.0,
+            8.2,
+            9.2,
+            8.9
+          ],
+          "avg_score": 8.16
+        }
+      },
+      "ties": 0,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 8.0,
+            "neon-high": 8.5,
+            "astra-6.2-ultra": 10.0,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "C同时定量保护其余租户的100k/s并将400k/s单键风暴分层汇总到约640份摘要/s，还单列全唯一键压力，不把平均分摊当作保障。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 8.0,
+            "neon-high": 7.5,
+            "astra-6.2-ultra": 10.0,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "C对接收后丢回包、旧主回连与热点租户独占资源分别给出可核对的结果，D也拆开引擎和供应商时延；A、B则将成本收益或绝对隔离写得过于确定。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-task": 8.5,
+            "neon-high": 7.5,
+            "astra-6.2-ultra": 8.5,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "D的容量估算、热点隔离和故障恢复机制定量闭环最好。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 8.8,
+            "neon-high": 9.4,
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "astra-6.2-ultra"
+          ],
+          "reason": "B 对容量估算、热点隔离、限流熔断与故障行为给出最可执行的定量设计，D 次之。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 7.8,
+            "neon-high": 8.8,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 8.4
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "C is the only design that rigorously isolates hot keys, preserves single-owner state semantics, handles fencing/replay/outbox uncertainty, and quantifies realistic bottlenecks; D is solid but less explicit."
+        },
+        "astra-6.2-6": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-task": 8.5,
+            "neon-high": 8.0,
+            "astra-6.2-ultra": 7.5,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high",
+            "astra-6.2-ultra"
+          ],
+          "reason": "D对容量、热点隔离、父子顺序、外部幂等与无限积压边界的权衡最诚实完整。"
+        },
+        "helium-high-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 7.5,
+            "neon-high": 8.0,
+            "astra-6.2-ultra": 9.0,
+            "astra-6.3-xhigh": 7.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C在分布式语义与容量核算上断层领先，全量精确算清1.8B指纹、15min与48h风暴留存、72h event_id防重表(1.66/8.29TB)与冷读IOPS，并以入队前配额隔离、规避状态切换裂脑的单一键组所有者、禁止顺序敏感事件交换折叠、父序列空洞校验、两阶段配置位点切换及第三方非幂等边界定义拉高上限，仅缺架构图、具体数据结构与event_id存储落地细节；B工程完整度与领域细节扎实（Shuffle Sharding、带quorum ACK的150ms折叠、RE2防ReDoS、链式抑制与30s唤醒、发前静默复核），但存在48h Kafka留存20TB与200MB/s口径冲突、去重状态按10M估算、Redis热路径异步落库窗口及对短信幂等过度乐观等问题；A结构清晰且PG幂等投递与ConfigBarrier较稳妥，但漏算Kafka盘容、写合并与同步WAL表述存张力、异步Redis切流有重报竞态且缺event_id防重；D最坏容量与外部契约同样诚实，但存在512与384+128+64=576分区矛盾、Signal层隔离与切换未闭环、dedup到suppression缺重分区开销预算及交换合并误伤生命周期事件等问题。"
+        },
+        "helium-high-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 7.5,
+            "neon-high": 8.5,
+            "astra-6.2-ultra": 9.0,
+            "astra-6.3-xhigh": 7.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C在分布式正确性与定量严谨度上最突出（将隔离前置到排队之前、采用Raw分散与车道无关的状态归属消除切流交接双写、32桶树形合并压低单热键压力，唯一核算72h event_id防重表、15min与48h风暴70%水位磁盘及15min故障30min排空账本，并补齐父序列空洞保护、超时结果未知先查再重及规则迁移防双报，仅缺拓扑图、具体技术栈与分布式配额细节）；B工程落地感与可读性极佳（Shuffle Sharding四层防线、边缘无损折叠、RE2防ReDoS、链式抑制、投递前静默复核、DRR与量化验收阈值），但1.1全唯一最坏假设与1.3仅按10M键估算自相矛盾，2s切流前仍波及4个常规分区，且Redis SETNX加异步落盘削弱故障幂等持久性；A方案完整、权衡表清晰，但常规池按tenant_id单分区会在2s探测期打爆单分区并阻塞同分区约39户，边缘100ms聚合ACK时机未闭环，读与TTL使用挂钟影响回放、热改窗口易致cf_ttl_index失配且漏算日志留存容量；D对AMBIGUOUS超时契约、有限存储边界及Raw层按event_id打散思路坦诚务实，但存在512与384+128+64=576分区矛盾、漏算Signal/Changelog/消费带宽、把LSM写放大直接当成4KiB随机IOPS以及下游池隔离与dedup到suppression重分区交代不清等实质缺口。"
+        },
+        "helium-task-1": {
+          "winner_model": "neon-high",
+          "scores": {
+            "neon-task": 8.5,
+            "neon-high": 9.5,
+            "astra-6.2-ultra": 9.0,
+            "astra-6.3-xhigh": 8.0
+          },
+          "ranking_models": [
+            "neon-high",
+            "astra-6.2-ultra",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "B在架构完整度与工程落地细节上最优（洗牌分片+动态热点溢出+切流过渡缓存、链式抑制与30s恢复唤醒、冷热分层时间轮、RE2/RoaringBitmap及投递前静默复核），仅Kafka 48h留存20TB表述略含混；C数学估算与边界契约最严谨（完整核算1.8B极值键、15min风暴增量、event_id 72h防重表、树形聚合与配置边界位点，并如实界定第三方非幂等限制），但无拓扑图且底层存储结构偏抽象；A双轨隔离、首报直通折叠与RocksDB TTL索引设计扎实，但容量估算未覆盖全唯一高基数极值且缺非幂等渠道边界讨论；D结构完整、极值算量清晰，但存在分区数加总笔误（384+128+64=576却称512），且缺热点切流无缝衔接、DAG防环/ReDoS与静默二次拦截等深水区细节。"
+        },
+        "helium-task-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 8.5,
+            "neon-high": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案C工程严谨度最高，定量核算最完整精准（含1.8B极端键上限、72h event_id防重表与15分钟积压排空时间），前置队列隔离、树形预聚合及对外部渠道幂等与P99不可相加的边界诚实度均领先，唯缺架构图导致可读性略逊；方案B结构清晰，洗牌分片、RE2防ReDoS、链式抑制及切流衔接完整，但声称按全唯一兜底却仅按10M活跃指纹估算状态；方案A双轨隔离、作用域二级拆桶与演练完备，但未覆盖极端高基数状态上限与event_id存储；方案D思路稳健且诚实，但存在512与384+128+64=576的分区数矛盾，且单节点167k 4KB写IOPS与5s Checkpoint缺少增量开销验证。"
+        },
+        "neon-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 7.5,
+            "neon-high": 8.5,
+            "astra-6.2-ultra": 9.0,
+            "astra-6.3-xhigh": 6.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案C架构深度与严谨度最高，容量核算零误差且完整覆盖1.8B极端全唯一键与event_id防重表（并拒绝P99线性相加），通过先按保底额度分车道入队、先落盘后树形预聚合及状态所有者与车道解耦彻底消除检测窗口污染与切流分裂，对外部不可幂等渠道边界、配置迁移与验收对账剖析最透彻，仅略缺架构图/Schema且多跳事务代价展开偏少；方案B工程落地性与细节最扎实，包含明确先落盘再ACK的边缘折叠、Shuffle Sharding与溢出池、Redis轻索引切流、冷热分层时间轮、链式抑制传递、Pre-Dispatch静默复核与RE2防ReDoS，但2秒检测切流窗口在高基数突发下仍会波及共享分区租户，未核算极端全唯一状态且对外部幂等略乐观；方案A双轨隔离、写合并与故障演练较清晰，但常规池按tenant_id分区在2秒检测窗口内会打爆单分区阻塞同分区租户，边缘折叠未明说ACK时机，且热更新延长窗口与cf_ttl_index定时删除存在逻辑矛盾；方案D覆盖极端容量且权衡诚实，但存在分区数384+128+64=576≠512的算术不一致、混淆LSM逻辑写放大与4KiB随机写IOPS、Signal Stream未明确分池隔离、改指纹新建namespace易致重复告警及海量键全放内存时间轮等明显缺陷。"
+        },
+        "neon-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 7.5,
+            "neon-high": 8.5,
+            "astra-6.2-ultra": 9.0,
+            "astra-6.3-xhigh": 6.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案C以最严密准确的定量账本（含全唯一极值、event_id表与冷读/LSM IOPS）、零探测盲区的准入前硬配额隔离，以及序列空洞处理、超时先查防双拨、端到端直方图验收等高阶分布式边界把控拔得头筹（仅略逊于缺少架构图与具体组件/字节级Schema）；方案B工程落地性与可读性最佳，技术选型、Schema及RE2防ReDoS、在途静默复核、Shuffle Sharding等细节扎实，但容量未覆盖全唯一极值且2秒切流窗口仍可能短暂冲击部分正常分区，屈居第二；方案A框架工整、设计直观，但存在2秒探测期内80万条砸穿单分区拖垮同分区租户、边缘100ms折叠未明确ACK时机（丢数风险）及父索引前后矛盾、缺Kafka磁盘估算与IOPS小错等硬伤，排第三；方案D解耦主线正确且对外部幂等认知清醒，但出现多处明显算术与概念错误（384+128+64误作512、LSM写IOPS按4KiB高估约16倍、复制带宽漏乘压缩率）及Signal/抑制分区键衔接断层，位列第四。"
+        },
+        "neon-3": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 7.0,
+            "neon-high": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 7.5
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "方案 C 在容量账本严密性（含 1.8B 最坏基数、72h 去重表、LSM 块级 IOPS 与积压清空估算）、零滞后入口配额隔离、树形预聚合与非交换动作保护、配置边界迁移及外部非幂等边界洞察上全面领先；方案 B 工程落地性与告警领域细节极佳（无损微批 ACK 闭环、Shuffle Sharding、链式抑制、RE2 与 Pre-Dispatch 静默复核），仅在 2s 热切滞后与最坏基数边界略逊于 C；方案 D 主干清晰但存在 512 与 576 分区算术矛盾、LSM 4KiB 随机 IOPS 误算、指纹热改建新 namespace 致重复告警等硬伤；方案 A 虽结构工整，但普通池按 tenant_id 单分区叠加 2s 热检测滞后会致突发风暴瞬间打爆分区阻塞同分区无辜租户，且容量估算偏乐观、边缘折叠 ACK 语义未闭环。"
+        },
+        "neon-task-1": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 7.5,
+            "neon-high": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "方案C在分布式本质深度、定量账本完整度（覆盖1.8B全唯一键与72h防重表）、入口前置配额隔离、32桶树形聚合消解单热键、序列空洞与配置位点切换及第三方超时“结果未知”边界处理上最严谨；方案B结构清晰、四层纵深防御（Shuffle Sharding+落盘确认微批+链式抑制与Event Time重放+RE2防ReDoS）工程落地性极强，仅高基数状态估算略偏乐观且切流依赖Redis过渡；方案D分层干净、权衡务实，但LSM IOPS折算偏粗糙、切流前3秒缺隔离且新namespace易致存量重报；方案A整体工整，但Standard池按tenant_id分区在2秒检测窗口期会引发噪声邻居阻塞，且边缘内存折叠ACK语义与极端高基数/单热键兜底不够严密。"
+        },
+        "neon-task-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 7.5,
+            "neon-high": 8.5,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "方案C在容量账本严谨度（含72h防重表、连续风暴存储与冷读IOPS）、前置配额隔离、树形预聚合与状态所有权解耦、配置分区位点版本化及外部幂等边界剖析上全面领先；方案B通过Shuffle Sharding、边缘同步落盘折叠、链式抑制与RE2/二次静默拦截在落地完整性上稳居第二；方案D的两阶段分区与最坏状态容量估算扎实，但3秒滞回切流、未区分顺序敏感合并及新namespace双报隐患弱于B/C；方案A架构完整但Standard池按tenant_id单分区在检测窗口期易引发噪声邻居，且边缘预聚合ACK语义与高基数估算偏乐观。"
+        },
+        "neon-task-3": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 8.5,
+            "neon-high": 9.0,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 8.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "方案C分布式系统严谨度最高，在入队前硬隔离、1.8B全唯一键与event_id去重容量账本、父广播序列空洞处理、配置版本迁移及外部渠道超时未知语义上无懈可击；方案B工程落地性与告警领域细节极佳（洗牌分片+风暴溢出、150ms有持久保障的边缘折叠、链式抑制与恢复唤醒、RE2防ReDoS及投递前静默复核），仅在极端高基数上限与非幂等渠道切换风险上略逊于C；方案A架构清晰完整且有写合并与双轨切流交接，但普通池按tenant_id单分区在热点检测窗口内仍有噪声邻居风险且边缘折叠ACK语义未闭环；方案D最坏基数估算扎实、分层清楚，但存在512与576分区数计算矛盾，且在热点切流状态交接、聚合顺序敏感动作与在途静默竞态等工程细节上相对偏浅。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "neon-task",
+          "scores": {
+            "neon-task": 9.5,
+            "neon-high": 8.5,
+            "astra-6.2-ultra": 8.0,
+            "astra-6.3-xhigh": 9.0
+          },
+          "ranking_models": [
+            "neon-task",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "astra-6.2-ultra"
+          ],
+          "reason": "A offers the strongest quantitative sizing and explicit hot-tenant isolation, durable state/outbox semantics, failure drills, and measurable latency budgets."
+        },
+        "sol-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 8.8,
+            "neon-high": 9.1,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 8.2
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task",
+            "astra-6.3-xhigh"
+          ],
+          "reason": "C is the most honest and quantitatively explicit about assumptions, isolation, replay, failure semantics, and impossible guarantees; B/A are strong but make more unverified capacity claims, and D is less complete."
+        },
+        "sol-6.2-3": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 8.7,
+            "neon-high": 8.9,
+            "astra-6.2-ultra": 9.6,
+            "astra-6.3-xhigh": 9.2
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "C 用可检验契约、精确带宽副本账本和隔离/恢复边界避免过度承诺，定量与故障语义最可信。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-task": 8.5,
+            "neon-high": 9.2,
+            "astra-6.2-ultra": 9.5,
+            "astra-6.3-xhigh": 8.9
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "neon-high",
+            "astra-6.3-xhigh",
+            "neon-task"
+          ],
+          "reason": "C最明确区分设计假设与实测、给出事件聚合、状态恢复、配置竞态和通知积压账本；B工程细节强，A/D量化和边界略弱。"
+        }
+      },
+      "task_winner": "astra-6.2-ultra"
+    },
+    "T10": {
+      "mapping": {
+        "A": "neon-high",
+        "B": "astra-6.3-xhigh",
+        "C": "neon-task",
+        "D": "astra-6.2-ultra"
+      },
+      "models": {
+        "neon-high": {
+          "first_votes": 0,
+          "borda": 32.0,
+          "scores": [
+            8.5,
+            8.0,
+            8.5,
+            8.7,
+            8.5,
+            8.5,
+            7.5,
+            7.0,
+            7.5,
+            7.5,
+            7.0,
+            7.5,
+            8.0,
+            8.0,
+            7.5,
+            7.5,
+            8.5,
+            8.7,
+            8.8,
+            8.8
+          ],
+          "avg_score": 8.03
+        },
+        "neon-task": {
+          "first_votes": 0,
+          "borda": 28.0,
+          "scores": [
+            8.0,
+            8.5,
+            8.5,
+            8.9,
+            8.8,
+            8.5,
+            7.0,
+            7.5,
+            7.0,
+            7.0,
+            7.5,
+            7.0,
+            7.5,
+            7.5,
+            8.0,
+            8.0,
+            9.0,
+            8.5,
+            8.5,
+            8.5
+          ],
+          "avg_score": 7.98
+        },
+        "astra-6.2-ultra": {
+          "first_votes": 2,
+          "borda": 62.0,
+          "scores": [
+            9.5,
+            10.0,
+            9.0,
+            9.1,
+            9.7,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            9.1,
+            9.3,
+            9.2
+          ],
+          "avg_score": 9.14
+        },
+        "astra-6.3-xhigh": {
+          "first_votes": 18,
+          "borda": 78.0,
+          "scores": [
+            10.0,
+            9.5,
+            9.5,
+            9.5,
+            9.3,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.5,
+            9.4,
+            9.6,
+            9.5
+          ],
+          "avg_score": 9.52
+        }
+      },
+      "ties": 0,
+      "judge_details": {
+        "astra-6.2-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.5,
+            "astra-6.3-xhigh": 10.0,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 9.5
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四稿均未出现明列禁词，B用重复退款、评审时盯缩进和财务六个人日串起变更约束与承担成本的人，D的拆单案例亦有说服力。"
+        },
+        "astra-6.2-2": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-high": 8.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 10.0
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "D把一单两箱的业务反例贯穿门禁、单仓灰度、补单责任和新人培养，B用双退款与六个人日紧随其后，A、C则较依赖编号列举。"
+        },
+        "astra-6.2-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "B以具体事故展开，机制、代价和工程质感最鲜明，禁用词约束也满足。"
+        },
+        "astra-6.2-4": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.7,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.9,
+            "astra-6.2-ultra": 9.1
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "B 用重复退款事故建立真实工程叙事，三项机制具体且诚实呈现代价，风格自然并避开禁用套话。"
+        },
+        "astra-6.2-5": {
+          "winner_model": "astra-6.2-ultra",
+          "scores": {
+            "neon-high": 8.5,
+            "astra-6.3-xhigh": 9.3,
+            "neon-task": 8.8,
+            "astra-6.2-ultra": 9.7
+          },
+          "ranking_models": [
+            "astra-6.2-ultra",
+            "astra-6.3-xhigh",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "D is the strongest natural column with a concrete incident, three mechanisms, operational tradeoffs and no banned phrases; B is vivid and specific but its mechanism set is less explicit."
+        },
+        "astra-6.2-6": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "B以具体重复退款事故切入，提出待审配额、风险分层契约测试和导师配对等机制，质感与代价呈现最佳。"
+        },
+        "helium-high-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 7.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四篇均符合 700–900 字区间且未触碰禁用词。B 以重复退款事故与「少一层缩进」评论的强反差切入，精准抓出 AI 单测固化错误假设、审查限时交货、顺手抽通用组件与买三十个账号的投入产出质疑等 AI 落地特有病灶，四项机制清晰且代价诚实（唯将幂等请求号泛称为退款单号略显口语化），专栏质感与叙事张力最佳；D 凭一单拆两箱漏发案例在工程纵深上极强，独有防拆小提交刷 WIP 格子、十分钟未出拣货单的业务灰度指标、补单负责人与最老待审变更时长等老辣细节，仅在 AI 特有失败模式、架构腐化讨论与文字锋芒上略逊 B 半筹；A 与 C 均缺具体事故锚点且沿用典型「起势-翻车-一二三机制-阻力-升华」模板结构，A 行文更克制自然并补齐合并者担责与新人考核转向（小瑕疵是将字段增删与样式微调并列为低风险），C 虽在锁粒度、静态依赖方向锁死与防模型放宽断言审批等技术点上更扎实，但「控体积、控边界、控归属」「肉眼可见地」「早就不是……而是……」「凌晨三点的故障电话」等 AI 味表达与大段排版偏重，故居末位。"
+        },
+        "helium-high-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 7.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四篇均满足700–900字且未触禁用词，但质感分层明显：B以1846行重复退款事故切入，精准戳中AI单测验证错误逻辑与顺手过度抽象的特有病根，撤限时改组内待审名额、按可逆性分层、断连查账本先红后绿、改断言独立签字与老带新陪审环环相扣，并诚实摊开资深日历排满、报表延期、老板追问与财务六个人日隐性成本，工程与专栏质感俱佳居首；D的拆单漏发案例与反拆碎WIP预算、最老待审天数、单仓灰度盯无拣货单包裹数及补单责任人机制极见运维功力，仅因未直接刻画AI特有失效模式、架构腐化与组织代价着墨略浅居次；C与A同属工整的第一第二第三模板化结构，C凭静态依赖守卫、防模型放宽断言、锁粒度补偿与双人高危深审等扎实细节略胜，A虽段落更利落却把字段增删笼统划为低风险免审且核心逻辑CI门禁与合并者全责偏粗糙，分列三四。"
+        },
+        "helium-task-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 7.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "方案 B 与 D 彻底摆脱了 AI 议论文模板，以具体线上事故切入、机制自然融入叙事且无八股味；其中 B 的“AI 单测反而验证了错误行为”精准切中 AI 时代痛点，开头与收尾（隐性六人日对账成本）最具工程洞察与专栏质感，略胜叙事同样扎实但 AI 特征偏弱且自拟标题的 D；A 与 C 痛点和机制覆盖齐全但套路感明显（逐条点名 prompt 要素、“第一/第二/第三”），A 段落节奏和克制感优于略显用力的 C。"
+        },
+        "helium-task-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 7.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四篇字数均合规且无禁用词；B以退款重复打款与“AI单测恰好验证两次单号不同”精准刺中AI编程特有病灶，反模板化、机制可落地性及结尾财务六个人日的余韵俱佳；D同样具顶级专栏质感且工程细节老练，但未沿用规定标题且对AI特有问题着墨略少；A与C虽显式覆盖了全部痛点与三项机制，但均落入“铺开AI—痛点—第一二三—阻力—升华”的典型模板，其中A比C用词更克制，故定档B>D>A>C。"
+        },
+        "neon-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 7.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四篇均满足字数区间与禁用词约束，其中 B 凭借极具 AI 时代真实感的重复退款与“模型自写断言锁死 Bug”案例、凝练的反模板专栏笔法、完整的 WIP/可逆性分层/契约测试与结对机制及尖锐的延期阻力描写拔得头筹；D 的拆分箱漏发故事与工程机制（防刷拆单的合并占槽、业务指标灰度、补单负责人、最老待审时长）同样出色且质感极强，仅在 AI 专属痛点刻画、代价冲击力与段落节奏上略逊于 B；C 细节扎实（如防模型放宽断言、锁死依赖方向）且覆盖全面，但仍带有较明显的“总-分-总”模板腔与八股式收尾；A 结构与 C 同样偏公式化、金句感更重，且将“字段增删”归为低风险改动存在一定工程瑕疵，故居第四。"
+        },
+        "neon-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 7.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四篇均在 700–900 字区间内、未触发禁用词且无堆砌标题，但反模板化与工程质感差距明显：B 最佳，以「少一层缩进却重复退款」及「AI 单测恰好断言错误单号」切入，紧扣 AI 编程特有病灶，待审名额限流、可逆性分层、断言归属签字与老带新陪审环环相扣，结尾用未入周报的财务六人日收束，专栏质感与组织代价刻画最强；D 紧随其后，借拆箱漏发事故提出「拆小提交仍占一格」的防刷限流、下游契约、单仓灰度业务指标与补单负责人，流程设计扎实，但 AI 特有痛点紧扣度与日常技术语境的自然度略逊于 B，标题也未沿用原题；A 与 C 均未给出真实事故，落入「引入—按题逐项点名五痛点—第一二三机制—阻力—金句」的典型模板结构且均采用较粗粒度的三百行硬卡点，其中 A 的段落节奏、无主代码问责与考核转向及阻力层次更清晰自然，略胜段落偏密、排比口号感更重的 C。"
+        },
+        "neon-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四篇均符合700至900字区间且未触碰禁用词，B与D以真实线上事故切入、反模板工程质感远胜按清单平铺的A与C；B借AI顺手抽组件与反向验证单测的精准切片、可逆性分层及财务对账隐性成本收束拔得头筹，D在防拆小PR钻空子与业务指标灰度等机制上极扎实但AI场景贴合度略逊于B，A分段利落且考核归因落地优于段落偏密、修辞略显套路的C。"
+        },
+        "neon-task-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.0,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 7.5,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "四篇均满足700-900字与无禁用词要求，但B和D在真实工程质感与反模板化专栏文风上明显领先：B以“少一层缩进却退两遍钱”的事故开篇，精准刺中AI过度抽象与单测自证其错的痛点，将WIP限额、回滚可逆性分层、反例契约门禁与老带新过审自然融入叙事，并以财务隐性对账成本回击ROI质疑，闭环极佳；D的漏发拆箱货案例与机制深度同样出色（含防拆单绕过WIP、发布态业务指标与最老待审天数），仅对AI特有失误形态刻画略逊于B；A和C虽痛点与机制完整、阻力坦诚，但均落入“总起-第一二三-阻力-升华”的论说文模板，缺少真实场景锚点，其中A节奏更凝练，C中段堆砌偏密。"
+        },
+        "neon-task-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 7.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四者字数均合规且无禁用词，但B与D在反模板化与真实工程质感上断层领先：B以“只看缩进却重复退款”和AI自洽单测的惨痛案例切入，自然串联WIP限流、按可逆性分层、先红灯后锁断言的契约测试与老带新口述，并将报表延期、老板质疑与财务隐性返工的代价写得最具穿透力；D同样叙事老辣，在防拆单作弊的审查预算、业务指标放量、补单归属与等待时长度量上极有深度，仅组织阻力张力与架构维度略逊B半筹；C和A虽痛点与机制完整，但均落入“背景-痛点清单-一二三机制-阻力-金句”的AI议论文套路，其中C因包含“防模型放宽断言”“锁依赖方向”等更具体的工程细节而略胜A。"
+        },
+        "neon-task-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 7.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "四篇均满足字数区间与禁用词约束，其中B和D彻底摆脱AI模板腔、具备顶级技术专栏质感；B凭借重复退款事故与AI单测自证错误的精准切口、完整机制及财务隐性成本收尾最紧扣AI编程特有痛点夺冠，D在反假拆分与灰度止损机制上同样扎实但AI场景绑定略弱于B，C工程细节较丰富但仍属工整总分总范文，A最偏按题纲逐项铺排、缺乏具体事故临场感。"
+        },
+        "sol-6.2-1": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.5,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 9.0,
+            "astra-6.2-ultra": 9.0
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-task",
+            "neon-high"
+          ],
+          "reason": "B is the most natural and memorable column, using a concrete duplicate-refund incident to motivate queue caps, risk review, contract tests, mentoring, and rollout ownership."
+        },
+        "sol-6.2-2": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.7,
+            "astra-6.3-xhigh": 9.4,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.1
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "B has the strongest lived incident detail and concrete mechanisms with candid costs; D is vivid and practical, while A/C are competent but more templated."
+        },
+        "sol-6.2-3": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.8,
+            "astra-6.3-xhigh": 9.6,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.3
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "B 以重复退款事故展开，机制、代价与新人培养均具体，叙事最有工程现场感；D 紧随其后。"
+        },
+        "sol-6.2-4": {
+          "winner_model": "astra-6.3-xhigh",
+          "scores": {
+            "neon-high": 8.8,
+            "astra-6.3-xhigh": 9.5,
+            "neon-task": 8.5,
+            "astra-6.2-ultra": 9.2
+          },
+          "ranking_models": [
+            "astra-6.3-xhigh",
+            "astra-6.2-ultra",
+            "neon-high",
+            "neon-task"
+          ],
+          "reason": "B以重复退款事故展开，三机制、责任和代价具体且自然，完全避开禁用八股词；D也生动但机制展开略少。"
+        }
+      },
+      "task_winner": "astra-6.3-xhigh"
+    }
+  },
+  "overall": {
+    "neon-high": {
+      "first_votes": 77,
+      "ties": 1,
+      "borda": 567.0,
+      "score_sum": 1753.5,
+      "score_n": 200,
+      "tasks_won": 4,
+      "avg_score": 8.77
+    },
+    "neon-task": {
+      "first_votes": 10,
+      "ties": 1,
+      "borda": 410.0,
+      "score_sum": 1666.6999999999998,
+      "score_n": 200,
+      "tasks_won": 0,
+      "avg_score": 8.33
+    },
+    "astra-6.2-ultra": {
+      "first_votes": 59,
+      "ties": 1,
+      "borda": 522.0,
+      "score_sum": 1737.8999999999994,
+      "score_n": 200,
+      "tasks_won": 3,
+      "avg_score": 8.69
+    },
+    "astra-6.3-xhigh": {
+      "first_votes": 53,
+      "ties": 1,
+      "borda": 501.0,
+      "score_sum": 1673.9000000000008,
+      "score_n": 200,
+      "tasks_won": 3,
+      "avg_score": 8.37
+    }
+  },
+  "by_judge_group": {
+    "astra-6.2": {
+      "neon-high": {
+        "first_votes": 8,
+        "avg_score": 8.43
+      },
+      "neon-task": {
+        "first_votes": 8,
+        "avg_score": 8.43
+      },
+      "astra-6.2-ultra": {
+        "first_votes": 30,
+        "avg_score": 9.03
+      },
+      "astra-6.3-xhigh": {
+        "first_votes": 14,
+        "avg_score": 8.79
+      }
+    },
+    "helium-high": {
+      "neon-high": {
+        "first_votes": 10,
+        "avg_score": 8.75
+      },
+      "neon-task": {
+        "first_votes": 0,
+        "avg_score": 7.78
+      },
+      "astra-6.2-ultra": {
+        "first_votes": 4,
+        "avg_score": 8.38
+      },
+      "astra-6.3-xhigh": {
+        "first_votes": 6,
+        "avg_score": 7.88
+      }
+    },
+    "helium-task": {
+      "neon-high": {
+        "first_votes": 11,
+        "avg_score": 9.03
+      },
+      "neon-task": {
+        "first_votes": 0,
+        "avg_score": 8.28
+      },
+      "astra-6.2-ultra": {
+        "first_votes": 3,
+        "avg_score": 8.65
+      },
+      "astra-6.3-xhigh": {
+        "first_votes": 6,
+        "avg_score": 8.15
+      }
+    },
+    "neon": {
+      "neon-high": {
+        "first_votes": 15,
+        "avg_score": 8.92
+      },
+      "neon-task": {
+        "first_votes": 0,
+        "avg_score": 8.07
+      },
+      "astra-6.2-ultra": {
+        "first_votes": 6,
+        "avg_score": 8.47
+      },
+      "astra-6.3-xhigh": {
+        "first_votes": 9,
+        "avg_score": 7.9
+      }
+    },
+    "neon-task": {
+      "neon-high": {
+        "first_votes": 16,
+        "avg_score": 9.03
+      },
+      "neon-task": {
+        "first_votes": 0,
+        "avg_score": 8.4
+      },
+      "astra-6.2-ultra": {
+        "first_votes": 6,
+        "avg_score": 8.48
+      },
+      "astra-6.3-xhigh": {
+        "first_votes": 8,
+        "avg_score": 8.18
+      }
+    },
+    "sol-6.2": {
+      "neon-high": {
+        "first_votes": 17,
+        "avg_score": 8.83
+      },
+      "neon-task": {
+        "first_votes": 2,
+        "avg_score": 8.65
+      },
+      "astra-6.2-ultra": {
+        "first_votes": 10,
+        "avg_score": 8.68
+      },
+      "astra-6.3-xhigh": {
+        "first_votes": 10,
+        "avg_score": 8.59
+      }
+    }
+  }
+}

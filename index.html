@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>web端 neon high / neon task / Astra 6.2 ultra / Astra 6.3 xhigh 四方盲评测评</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182134;
+      --border: #243047;
+      --text: #e6edf7;
+      --muted: #8fa3bf;
+      --neon-high: #38bdf8;
+      --neon-high-dim: rgba(56, 189, 248, 0.14);
+      --astra-62: #a78bfa;
+      --astra-62-dim: rgba(167, 139, 250, 0.16);
+      --astra-63: #34d399;
+      --astra-63-dim: rgba(52, 211, 153, 0.15);
+      --neon-task: #f59e0b;
+      --neon-task-dim: rgba(245, 158, 11, 0.14);
+      --tie: #94a3b8;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--neon-high); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .header-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--neon-high);
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .mode-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn:hover {
+      color: var(--text);
+      border-color: #3b4f73;
+    }
+    .mode-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--neon-high);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .mode-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent, var(--neon-high));
+    }
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .kpi-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .rank-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .rank-pill.top1 {
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+    }
+    .kpi-score {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .kpi-score span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .kpi-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .kpi-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 980px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    /* Legend toggles */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s;
+    }
+    .legend-chip.off { opacity: 0.35; }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      background: rgba(24, 33, 52, 0.55);
+    }
+    td.left, th.left { text-align: left; }
+    .heat-cell {
+      border-radius: 6px;
+      padding: 5px 8px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 96px;
+      border: 1px solid transparent;
+    }
+    .heat-cell.winner {
+      border-color: var(--cell-accent);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+    .heat-score { font-weight: 700; font-size: 13.5px; }
+    .heat-fv { font-size: 11px; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    /* Bars */
+    .bar-list { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .bar-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .bar-label {
+      font-size: 12.5px;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mini-bars { display: flex; flex-direction: column; gap: 4px; }
+    .mini-bar-item {
+      display: grid;
+      grid-template-columns: 1fr 44px;
+      gap: 8px;
+      align-items: center;
+    }
+    .mini-track {
+      height: 7px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .mini-fill { height: 100%; border-radius: 4px; }
+    .mini-val { font-size: 11px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Showcase Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .demo-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .demo-head {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .demo-svg-box {
+      background: #090d14;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+    }
+    .demo-svg-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+    .demo-iframe-wrap {
+      position: relative;
+      height: 360px;
+      background: #070a10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .demo-iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #0b0f17;
+    }
+    .demo-foot {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Task Accordion */
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    details.task-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    details.task-item summary {
+      list-style: none;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.task-item summary::-webkit-details-marker { display: none; }
+    .task-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .task-id {
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .task-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .prompt-box {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      max-height: 150px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .raw-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .camp-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .camp-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .camp-pill.active {
+      border-color: var(--neon-high);
+      color: var(--text);
+      background: var(--neon-high-dim);
+    }
+    .judge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .judge-grid { grid-template-columns: 1fr; }
+    }
+    .judge-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .judge-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .judge-scores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .judge-reason {
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .err-banner {
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>四模型跨阵营匿名盲评报告</h1>
+          <p class="subtitle">web端 neon high · neon task · Astra 6.2 ultra · Astra 6.3 xhigh ｜ 10 道高难度异构题 × 20 位评委（Gemini ×10 / Astra 6.2 ×6 / Sol 6.2 ×4）</p>
+        </div>
+        <div class="header-links">
+          <a class="btn" href="https://github.com/Leonhart999/neon-astra-4way-eval" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a class="btn" href="https://leonhart999.github.io/neon-chat-task-eval/" target="_blank" rel="noopener">上代三方测评</a>
+        </div>
+      </div>
+
+      <div class="mode-bar" id="modeBar">
+        <button class="mode-btn active" data-mode="all">全部 20 评委（200 票）</button>
+        <button class="mode-btn" data-mode="equal">三阵营等权（各 1/3）</button>
+        <button class="mode-btn" data-mode="sol">独立第三方 Sol 6.2（4 评委）</button>
+        <button class="mode-btn" data-mode="gemini">Gemini 系（10 评委）</button>
+        <button class="mode-btn" data-mode="astra">Astra 6.2 系（6 评委）</button>
+      </div>
+      <div class="mode-note" id="modeNote"></div>
+    </header>
+
+    <div id="errorBox" style="display:none;" class="err-banner"></div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- Radar + Per-task bar comparison -->
+    <section class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">十维能力轮廓雷达图（T1–T10）</h2>
+          <span class="panel-sub">点击下方图例可开关模型曲线</span>
+        </div>
+        <div class="legend-row" id="radarLegend"></div>
+        <div id="radarMount" style="display:flex;justify-content:center;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">分题均分对比（T1–T10）</h2>
+          <span class="panel-sub">随顶部评委视角实时联动</span>
+        </div>
+        <div class="bar-list" id="taskBars"></div>
+      </div>
+    </section>
+
+    <!-- Heatmap Table -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">10 题得分与首票热力矩阵</h2>
+        <span class="panel-sub">高亮边框标出当前视角下的单题均分胜者</span>
+      </div>
+      <div class="table-wrap" id="heatmapMount"></div>
+    </section>
+
+    <!-- Bias & 6-Group Breakdown -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">三大评委阵营偏好与 6 组细表明细</h2>
+        <span class="panel-sub">展示各阵营盲评首票占比（按有效非并列票计）及 6 个细分组均分</span>
+      </div>
+      <div id="campBiasSvg" style="margin-bottom:18px;overflow-x:auto;"></div>
+      <div class="table-wrap" id="groupTableMount"></div>
+    </section>
+
+    <!-- T6 SVG Showcase -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">T6 作品直览：纯手写矢量插画 SVG</h2>
+        <span class="panel-sub">800×500 单文件 SVG · 黄昏灯塔海滨柴犬骑自行车</span>
+      </div>
+      <div class="grid-2" id="t6Grid"></div>
+    </section>
+
+    <!-- T5 HTML Showcase -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">T5 交互式作品：旋转正六边形多球物理引擎 HTML</h2>
+        <span class="panel-sub">点击“加载交互预览”可直接在页内运行，或点击右上角全屏新开</span>
+      </div>
+      <div class="grid-2" id="t5Grid"></div>
+    </section>
+
+    <!-- 10-Task Accordion -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">10 道测评题详单与 20 位评委逐票理由</h2>
+        <span class="panel-sub">展开任意题目查看原题、四模型完整输出链接及按阵营筛选的盲评理由</span>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <footer>
+      数据来源：<code>data/final_results_4way.json</code> &amp; <code>votes-4way/*.json</code>（20 评委 × 10 题完全解盲校验通过）
+    </footer>
+  </div>
+
+  <script>
+    const MODELS = [
+      { key: "neon-high", label: "neon high", color: "#38bdf8", dim: "rgba(56, 189, 248, 0.16)" },
+      { key: "astra-6.2-ultra", label: "Astra 6.2 ultra", color: "#a78bfa", dim: "rgba(167, 139, 250, 0.18)" },
+      { key: "astra-6.3-xhigh", label: "Astra 6.3 xhigh", color: "#34d399", dim: "rgba(52, 211, 153, 0.16)" },
+      { key: "neon-task", label: "neon task", color: "#f59e0b", dim: "rgba(245, 158, 11, 0.16)" }
+    ];
+    const MODEL_MAP = Object.fromEntries(MODELS.map(m => [m.key, m]));
+    const SHORT_NAMES = {
+      T1: "T1 物理常识陷阱",
+      T2: "T2 竞赛组合概率",
+      T3: "T3 滑动窗口中位数",
+      T4: "T4 异步限流审计",
+      T5: "T5 物理引擎 HTML",
+      T6: "T6 手写矢量 SVG",
+      T7: "T7 八重硬约束写作",
+      T8: "T8 转化率异常诊断",
+      T9: "T9 高并发告警架构",
+      T10: "T10 反AI味工程随笔"
+    };
+    const T5_META = {
+      "astra-6.3-xhigh": { file: "demos/t5-astra-6.3-xhigh.html", size: "69.9 KB", note: "8 轮序贯冲量 + 7 轮位置分离 + 拖拽发射" },
+      "neon-high": { file: "demos/t5-neon-high.html", size: "56.6 KB", note: "视觉特效均衡、碰撞与监测面板完整" },
+      "astra-6.2-ultra": { file: "demos/t5-astra-6.2-ultra.html", size: "17.4 KB", note: "极致精简、按相对行程与最小半径细分步长" },
+      "neon-task": { file: "demos/t5-neon-task.html", size: "47.3 KB", note: "刻画球面自转与稳定碰撞防护" }
+    };
+    const T6_META = {
+      "neon-high": { file: "demos/t6-neon-high.svg", size: "59.9 KB", note: "语义分层清晰、16 齿牙盘与轮地严密贴合" },
+      "neon-task": { file: "demos/t6-neon-task.svg", size: "46.1 KB", note: "接触关系易核验、远近踏板与爪位配对准确" },
+      "astra-6.2-ultra": { file: "demos/t6-astra-6.2-ultra.svg", size: "25.1 KB", note: "切线交叉辐条与曲面透视灯塔质感出色" },
+      "astra-6.3-xhigh": { file: "demos/t6-astra-6.3-xhigh.svg", size: "19.6 KB", note: "整体结构与光影层次相对简略" }
+    };
+
+    const MODE_DESCRIPTIONS = {
+      all: "当前视角：全部 20 位评委汇总（共 200 票，含 T7 1 票并列；Borda 按 4/3/2/1 计分）。",
+      equal: "当前视角：三大阵营等权平均（Gemini ×10、Astra 6.2 ×6、Sol 6.2 ×4 各占 1/3 权重，消除评委人数不对称）。",
+      sol: "当前视角：独立第三方 Sol 6.2 阵营（4 位评委，39 有效非并列票 + T7 1 票并列，无自家模型利益冲突）。",
+      gemini: "当前视角：Gemini 系评委（neon ×3、neon-task ×3、helium-high ×2、helium-task ×2，共 10 位评委 / 100 票）。",
+      astra: "当前视角：Astra 6.2 评委（astra-6.2-1 至 astra-6.2-6，共 6 位评委 / 60 票）。"
+    };
+
+    let DATA = null;
+    let TASKS = [];
+    let currentMode = "all";
+    const visibleModels = new Set(MODELS.map(m => m.key));
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function campOf(jid) {
+      if (jid.startsWith("astra")) return "astra";
+      if (jid.startsWith("sol")) return "sol";
+      return "gemini";
+    }
+
+    function campLabel(c) {
+      if (c === "sol") return "Sol 6.2";
+      if (c === "astra") return "Astra 6.2";
+      return "Gemini 系";
+    }
+
+    function computeView(mode) {
+      const tids = TASKS.map(t => t.id);
+      const perTask = {};
+      const overall = {};
+      MODELS.forEach(m => {
+        overall[m.key] = { avg: 0, first: 0, firstRate: 0, borda: 0, tasksWon: 0, totalVotes: 0 };
+      });
+
+      if (mode === "equal") {
+        const subViews = ["gemini", "astra", "sol"].map(c => computeView(c));
+        tids.forEach(tid => {
+          perTask[tid] = { models: {}, winner: "" };
+          let bestM = "", bestS = -1;
+          MODELS.forEach(m => {
+            const avg = subViews.reduce((acc, v) => acc + v.perTask[tid].models[m.key].avg, 0) / 3;
+            const rate = subViews.reduce((acc, v) => acc + v.perTask[tid].models[m.key].firstRate, 0) / 3;
+            perTask[tid].models[m.key] = { avg, first: null, firstRate: rate };
+            if (avg > bestS) { bestS = avg; bestM = m.key; }
+          });
+          perTask[tid].winner = bestM;
+          overall[bestM].tasksWon += 1;
+        });
+        MODELS.forEach(m => {
+          overall[m.key].avg = subViews.reduce((acc, v) => acc + v.overall[m.key].avg, 0) / 3;
+          overall[m.key].firstRate = subViews.reduce((acc, v) => acc + v.overall[m.key].firstRate, 0) / 3;
+          overall[m.key].borda = null;
+          overall[m.key].first = null;
+        });
+        return { perTask, overall, isEqual: true };
+      }
+
+      let nonTieTotal = 0;
+      tids.forEach(tid => {
+        const jdMap = DATA.per_task[tid].judge_details;
+        const sums = {}, cnts = {}, fvs = {};
+        MODELS.forEach(m => { sums[m.key] = 0; cnts[m.key] = 0; fvs[m.key] = 0; });
+        let taskNonTie = 0;
+
+        Object.entries(jdMap).forEach(([jid, jd]) => {
+          const c = campOf(jid);
+          if (mode !== "all" && c !== mode) return;
+          MODELS.forEach(m => {
+            sums[m.key] += jd.scores[m.key];
+            cnts[m.key] += 1;
+          });
+          if (jd.winner_model && fvs[jd.winner_model] !== undefined) {
+            fvs[jd.winner_model] += 1;
+            taskNonTie += 1;
+            nonTieTotal += 1;
+          }
+          // Borda from scores (handles ties fairly)
+          const sorted = MODELS.map(m => ({ k: m.key, s: jd.scores[m.key] })).sort((a, b) => b.s - a.s);
+          const pts = [4, 3, 2, 1];
+          let i = 0;
+          while (i < sorted.length) {
+            let j = i;
+            while (j + 1 < sorted.length && sorted[j + 1].s === sorted[i].s) j++;
+            const avgPt = pts.slice(i, j + 1).reduce((a, b) => a + b, 0) / (j - i + 1);
+            for (let k = i; k <= j; k++) overall[sorted[k].k].borda += avgPt;
+            i = j + 1;
+          }
+        });
+
+        perTask[tid] = { models: {}, winner: "" };
+        let bestM = "", bestS = -1;
+        MODELS.forEach(m => {
+          const avg = cnts[m.key] ? sums[m.key] / cnts[m.key] : 0;
+          const rate = taskNonTie ? (fvs[m.key] / taskNonTie) * 100 : 0;
+          perTask[tid].models[m.key] = { avg, first: fvs[m.key], firstRate: rate };
+          overall[m.key].avg += sums[m.key];
+          overall[m.key].totalVotes += cnts[m.key];
+          overall[m.key].first += fvs[m.key];
+          if (avg > bestS) { bestS = avg; bestM = m.key; }
+        });
+        perTask[tid].winner = bestM;
+        overall[bestM].tasksWon += 1;
+      });
+
+      MODELS.forEach(m => {
+        overall[m.key].avg = overall[m.key].totalVotes ? overall[m.key].avg / overall[m.key].totalVotes : 0;
+        overall[m.key].firstRate = nonTieTotal ? (overall[m.key].first / nonTieTotal) * 100 : 0;
+      });
+
+      return { perTask, overall, isEqual: false, nonTieTotal };
+    }
+
+    function renderKPI(view) {
+      const sorted = [...MODELS].sort((a, b) => view.overall[b.key].avg - view.overall[a.key].avg);
+      const html = sorted.map((m, idx) => {
+        const st = view.overall[m.key];
+        const fvText = view.isEqual
+          ? `<strong>${st.firstRate.toFixed(1)}%</strong>`
+          : `<strong>${st.first} 票</strong> (${st.firstRate.toFixed(1)}%)`;
+        const bordaText = view.isEqual ? "等权口径" : `<strong>${st.borda.toFixed(0)}</strong>`;
+        return `
+          <div class="kpi-card" style="--accent:${m.color}">
+            <div class="kpi-head">
+              <span class="kpi-name" style="color:${m.color}">${esc(m.label)}</span>
+              <span class="rank-pill ${idx === 0 ? "top1" : ""}">#${idx + 1}</span>
+            </div>
+            <div class="kpi-score">${st.avg.toFixed(2)}<span>/ 10</span></div>
+            <div class="kpi-meta">
+              <div>首票：${fvText}</div>
+              <div>夺冠：<strong>${st.tasksWon} / 10 题</strong></div>
+              <div>Borda：${bordaText}</div>
+              <div>阵营：${m.key.startsWith("neon") ? "Gemini 系" : "Astra 系"}</div>
+            </div>
+          </div>`;
+      }).join("");
+      document.getElementById("kpiGrid").innerHTML = html;
+    }
+
+    function renderRadar(view) {
+      const w = 500, h = 420, cx = 250, cy = 212, rMax = 150;
+      const tids = TASKS.map(t => t.id);
+      const minS = 6.0, maxS = 10.0;
+      const pt = (i, s) => {
+        const ang = -Math.PI / 2 + (2 * Math.PI * i / tids.length);
+        const r = Math.max(0, Math.min(1, (s - minS) / (maxS - minS))) * rMax;
+        return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+      };
+      const parts = [
+        `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;height:auto;">`
+      ];
+      [7, 8, 9, 10].forEach(ring => {
+        const pts = tids.map((_, i) => pt(i, ring).map(v => v.toFixed(1)).join(",")).join(" ");
+        parts.push(`<polygon points="${pts}" fill="none" stroke="#243047" stroke-width="${ring === 10 ? 1.3 : 0.8}"/>`);
+        const [lx, ly] = pt(0, ring);
+        parts.push(`<text x="${lx + 5}" y="${ly + 4}" fill="#8fa3bf" font-size="10">${ring}</text>`);
+      });
+      tids.forEach((tid, i) => {
+        const [ex, ey] = pt(i, 10);
+        parts.push(`<line x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#243047" stroke-width="0.8"/>`);
+        const ang = -Math.PI / 2 + (2 * Math.PI * i / tids.length);
+        const lx = cx + (rMax + 24) * Math.cos(ang);
+        const ly = cy + (rMax + 18) * Math.sin(ang) + 4;
+        const anc = Math.cos(ang) > 0.25 ? "start" : (Math.cos(ang) < -0.25 ? "end" : "middle");
+        parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#e6edf7" font-size="11" font-weight="600" text-anchor="${anc}">${esc(tid)}</text>`);
+      });
+
+      ["neon-task", "astra-6.3-xhigh", "astra-6.2-ultra", "neon-high"].forEach(mkey => {
+        if (!visibleModels.has(mkey)) return;
+        const m = MODEL_MAP[mkey];
+        const coords = tids.map((tid, i) => pt(i, view.perTask[tid].models[mkey].avg));
+        const pts = coords.map(c => c.map(v => v.toFixed(1)).join(",")).join(" ");
+        parts.push(`<polygon points="${pts}" fill="${m.color}" fill-opacity="0.12" stroke="${m.color}" stroke-width="2.2"/>`);
+        coords.forEach(([x, y]) => {
+          parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${m.color}"/>`);
+        });
+      });
+      parts.push("</svg>");
+      document.getElementById("radarMount").innerHTML = parts.join("");
+    }
+
+    function renderRadarLegend(view) {
+      const mount = document.getElementById("radarLegend");
+      mount.innerHTML = MODELS.map(m => {
+        const off = !visibleModels.has(m.key);
+        return `<span class="legend-chip ${off ? "off" : ""}" data-model="${m.key}"><span class="dot" style="background:${m.color}"></span>${esc(m.label)}</span>`;
+      }).join("");
+      mount.querySelectorAll(".legend-chip").forEach(el => {
+        el.addEventListener("click", () => {
+          const mk = el.dataset.model;
+          if (visibleModels.has(mk)) {
+            if (visibleModels.size > 1) visibleModels.delete(mk);
+          } else {
+            visibleModels.add(mk);
+          }
+          renderRadarLegend(view);
+          renderRadar(view);
+        });
+      });
+    }
+
+    function renderTaskBars(view) {
+      const html = TASKS.map(t => {
+        const pt = view.perTask[t.id];
+        const bars = MODELS.map(m => {
+          const avg = pt.models[m.key].avg;
+          const pct = Math.max(4, Math.min(100, ((avg - 5.5) / 4.5) * 100));
+          return `
+            <div class="mini-bar-item">
+              <div class="mini-track"><div class="mini-fill" style="width:${pct.toFixed(1)}%;background:${m.color};"></div></div>
+              <div class="mini-val" style="color:${pt.winner === m.key ? m.color : ""};font-weight:${pt.winner === m.key ? 700 : 400}">${avg.toFixed(2)}</div>
+            </div>`;
+        }).join("");
+        return `
+          <div class="bar-row">
+            <div class="bar-label" title="${esc(t.title)}">${esc(SHORT_NAMES[t.id] || t.id)}</div>
+            <div class="mini-bars">${bars}</div>
+          </div>`;
+      }).join("");
+      document.getElementById("taskBars").innerHTML = html;
+    }
+
+    function renderHeatmap(view) {
+      const rows = TASKS.map(t => {
+        const pt = view.perTask[t.id];
+        const winM = MODEL_MAP[pt.winner];
+        const cells = MODELS.map(m => {
+          const d = pt.models[m.key];
+          const intensity = Math.max(0, Math.min(1, (d.avg - 6.5) / 3.1));
+          const alpha = (0.06 + intensity * 0.24).toFixed(2);
+          const isWin = pt.winner === m.key;
+          const sub = view.isEqual ? `${d.firstRate.toFixed(1)}%` : `${d.first} 首票`;
+          return `
+            <td>
+              <div class="heat-cell ${isWin ? "winner" : ""}" style="--cell-accent:${m.color};background:color-mix(in srgb, ${m.color} ${Math.round(alpha * 100)}%, #121826);">
+                <span class="heat-score">${d.avg.toFixed(2)}</span>
+                <span class="heat-fv">${sub}</span>
+              </div>
+            </td>`;
+        }).join("");
+        return `
+          <tr>
+            <td class="left"><strong>${esc(t.id)}</strong> · ${esc(t.title)}</td>
+            ${cells}
+            <td><span class="badge" style="color:${winM.color};background:${winM.dim};border-color:${winM.color}">${esc(winM.label)}</span></td>
+          </tr>`;
+      }).join("");
+
+      document.getElementById("heatmapMount").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th class="left">题目</th>
+              ${MODELS.map(m => `<th style="color:${m.color}">${esc(m.label)}</th>`).join("")}
+              <th>单题胜者</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function renderBiasAndGroups() {
+      // Static SVG embed for the 3-camp bias chart + live 6-group table
+      document.getElementById("campBiasSvg").innerHTML = `<img src="charts/judge-camp-bias.svg" alt="三大评委阵营偏好与独立第三方交叉验证" style="width:100%;max-width:960px;height:auto;display:block;margin:0 auto;border-radius:10px;" />`;
+
+      const groupOrder = [
+        ["neon", "neon（3 评委 · Gemini 系）"],
+        ["neon-task", "neon-task（3 评委 · Gemini 系）"],
+        ["helium-high", "helium-high（2 评委 · Gemini 系）"],
+        ["helium-task", "helium-task（2 评委 · Gemini 系）"],
+        ["astra-6.2", "astra-6.2（6 评委 · Astra 系）"],
+        ["sol-6.2", "sol-6.2（4 评委 · 独立第三方）"]
+      ];
+      const rows = groupOrder.map(([gk, glabel]) => {
+        const g = DATA.by_judge_group[gk];
+        const bestAvg = Math.max(...MODELS.map(m => g[m.key].avg_score));
+        const cells = MODELS.map(m => {
+          const item = g[m.key];
+          const bold = item.avg_score === bestAvg ? `style="color:${m.color};font-weight:700"` : "";
+          return `<td ${bold}>${item.first_votes} 票 (${item.avg_score.toFixed(2)})</td>`;
+        }).join("");
+        return `<tr><td class="left">${esc(glabel)}</td>${cells}</tr>`;
+      }).join("");
+
+      document.getElementById("groupTableMount").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th class="left">评委细分组</th>
+              ${MODELS.map(m => `<th style="color:${m.color}">${esc(m.label)}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function renderShowcases() {
+      const t6Data = DATA.per_task.T6.models;
+      document.getElementById("t6Grid").innerHTML = Object.entries(T6_META).map(([mkey, meta]) => {
+        const m = MODEL_MAP[mkey];
+        const st = t6Data[mkey];
+        return `
+          <div class="demo-card">
+            <div class="demo-head">
+              <strong style="color:${m.color}">${esc(m.label)}</strong>
+              <span>${st.avg_score.toFixed(2)} 分 · ${st.first_votes} 首票</span>
+            </div>
+            <div class="demo-svg-box">
+              <img src="${meta.file}" alt="T6 ${esc(m.label)}" loading="lazy" />
+            </div>
+            <div class="demo-foot">
+              <span>${meta.size} · ${esc(meta.note)}</span>
+              <a href="${meta.file}" target="_blank" rel="noopener">原图新开</a>
+            </div>
+          </div>`;
+      }).join("");
+
+      const t5Data = DATA.per_task.T5.models;
+      document.getElementById("t5Grid").innerHTML = Object.entries(T5_META).map(([mkey, meta]) => {
+        const m = MODEL_MAP[mkey];
+        const st = t5Data[mkey];
+        return `
+          <div class="demo-card">
+            <div class="demo-head">
+              <strong style="color:${m.color}">${esc(m.label)}</strong>
+              <span>${st.avg_score.toFixed(2)} 分 · ${st.first_votes} 首票</span>
+            </div>
+            <div class="demo-iframe-wrap" data-src="${meta.file}">
+              <button class="btn load-iframe-btn">▶ 点击加载交互式物理引擎预览</button>
+            </div>
+            <div class="demo-foot">
+              <span>${meta.size} · ${esc(meta.note)}</span>
+              <a href="${meta.file}" target="_blank" rel="noopener">全屏运行</a>
+            </div>
+          </div>`;
+      }).join("");
+
+      document.querySelectorAll(".load-iframe-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const wrap = btn.parentElement;
+          const src = wrap.dataset.src;
+          wrap.innerHTML = `<iframe src="${src}" title="T5 Physics Engine"></iframe>`;
+        });
+      });
+    }
+
+    function renderTaskAccordion() {
+      const mount = document.getElementById("taskList");
+      mount.innerHTML = TASKS.map(t => {
+        const td = DATA.per_task[t.id];
+        const winM = MODEL_MAP[td.task_winner];
+        const scoreSummary = MODELS.map(m => {
+          const s = td.models[m.key];
+          return `<span style="color:${m.color};font-size:12px;">${esc(m.label)}: <strong>${s.avg_score.toFixed(2)}</strong> (${s.first_votes}票)</span>`;
+        }).join(" &nbsp;|&nbsp; ");
+
+        const rawLinks = MODELS.map(m =>
+          `<a class="btn" href="outputs/${m.key}/${t.id}.md" target="_blank" rel="noopener">${esc(m.label)} 原始输出</a>`
+        ).join("");
+
+        return `
+          <details class="task-item" data-tid="${t.id}">
+            <summary>
+              <div class="task-title-group">
+                <span class="task-id">${esc(t.id)}</span>
+                <strong>${esc(t.title)}</strong>
+                <span style="font-size:12px;color:var(--muted);">${esc(t.category)}</span>
+              </div>
+              <span class="badge" style="color:${winM.color};background:${winM.dim};border-color:${winM.color}">全量胜者：${esc(winM.label)}</span>
+            </summary>
+            <div class="task-body">
+              <div style="margin-top:10px;line-height:1.9;">${scoreSummary}</div>
+              <div class="prompt-box">${esc(t.prompt)}</div>
+              <div class="raw-links">${rawLinks}</div>
+              <div class="camp-filter-row" data-tid="${t.id}">
+                <button class="camp-pill active" data-camp="all">全部 20 评委</button>
+                <button class="camp-pill" data-camp="sol">独立第三方 Sol 6.2 (4)</button>
+                <button class="camp-pill" data-camp="astra">Astra 6.2 (6)</button>
+                <button class="camp-pill" data-camp="gemini">Gemini 系 (10)</button>
+              </div>
+              <div class="judge-grid" id="judges-${t.id}"></div>
+            </div>
+          </details>`;
+      }).join("");
+
+      TASKS.forEach(t => renderJudgeCards(t.id, "all"));
+
+      mount.querySelectorAll(".camp-filter-row").forEach(row => {
+        const tid = row.dataset.tid;
+        row.querySelectorAll(".camp-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            row.querySelectorAll(".camp-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderJudgeCards(tid, btn.dataset.camp);
+          });
+        });
+      });
+    }
+
+    function renderJudgeCards(tid, campFilter) {
+      const jdMap = DATA.per_task[tid].judge_details;
+      const entries = Object.entries(jdMap)
+        .filter(([jid]) => campFilter === "all" || campOf(jid) === campFilter)
+        .sort(([a], [b]) => a.localeCompare(b));
+
+      document.getElementById(`judges-${tid}`).innerHTML = entries.map(([jid, jd]) => {
+        const wm = MODEL_MAP[jd.winner_model];
+        const wBadge = wm
+          ? `<span class="badge" style="color:${wm.color};background:${wm.dim};border-color:${wm.color}">${esc(wm.label)}</span>`
+          : `<span class="badge" style="color:var(--tie);border-color:var(--tie)">并列</span>`;
+        const scoreItems = MODELS.map(m =>
+          `<span><span class="dot" style="background:${m.color};width:7px;height:7px;margin-right:4px;"></span>${jd.scores[m.key].toFixed(1)}</span>`
+        ).join("");
+        return `
+          <div class="judge-card">
+            <div class="judge-card-head">
+              <strong>${esc(jid)} <span style="font-weight:400;color:var(--muted);font-size:11px;">(${campLabel(campOf(jid))})</span></strong>
+              ${wBadge}
+            </div>
+            <div class="judge-scores">${scoreItems}</div>
+            <div class="judge-reason">${esc(jd.reason || "")}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderAll() {
+      document.getElementById("modeNote").textContent = MODE_DESCRIPTIONS[currentMode];
+      const view = computeView(currentMode);
+      renderKPI(view);
+      renderRadarLegend(view);
+      renderRadar(view);
+      renderTaskBars(view);
+      renderHeatmap(view);
+    }
+
+    async function init() {
+      try {
+        const [tasksRes, dataRes] = await Promise.all([
+          fetch("./tasks.json"),
+          fetch("./data/final_results_4way.json")
+        ]);
+        if (!tasksRes.ok || !dataRes.ok) throw new Error("无法加载数据文件，请通过 HTTP 服务器或 GitHub Pages 访问。");
+        TASKS = await tasksRes.json();
+        DATA = await dataRes.json();
+
+        document.querySelectorAll(".mode-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentMode = btn.dataset.mode;
+            renderAll();
+          });
+        });
+
+        renderAll();
+        renderBiasAndGroups();
+        renderShowcases();
+        renderTaskAccordion();
+      } catch (err) {
+        const box = document.getElementById("errorBox");
+        box.style.display = "block";
+        box.textContent = "加载失败：" + err.message;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

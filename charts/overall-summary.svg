@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="四模型 20 评委盲评总览">
+  <title>四模型 20 评委盲评总览</title>
+  <defs>
+    <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }</style>
+  </defs>
+  <rect width="960" height="440" rx="14" fill="#0b0f17" stroke="#243047" stroke-width="1"/>
+  <text x="32" y="42" fill="#e6edf7" font-size="20" font-weight="700">四模型综合战绩总览（20 评委 × 10 题 = 200 票）</text>
+  <text x="32" y="65" fill="#8fa3bf" font-size="12.5">四选一匿名盲评 · 3 大阵营（Gemini ×10 / Astra 6.2 ×6 / Sol 6.2 ×4） · T7 含 1 票并列</text>
+  <rect x="520" y="28" width="10" height="10" rx="2" fill="#38bdf8"/>
+  <text x="535" y="37" fill="#e6edf7" font-size="11.5">neon high</text>
+  <rect x="630" y="28" width="10" height="10" rx="2" fill="#a78bfa"/>
+  <text x="645" y="37" fill="#e6edf7" font-size="11.5">Astra 6.2 ultra</text>
+  <rect x="740" y="28" width="10" height="10" rx="2" fill="#34d399"/>
+  <text x="755" y="37" fill="#e6edf7" font-size="11.5">Astra 6.3 xhigh</text>
+  <rect x="850" y="28" width="10" height="10" rx="2" fill="#f59e0b"/>
+  <text x="865" y="37" fill="#e6edf7" font-size="11.5">neon task</text>
+  <rect x="32" y="88" width="440" height="152" rx="10" fill="#121826" stroke="#243047" stroke-width="1"/>
+  <text x="50" y="115" fill="#e6edf7" font-size="13.5" font-weight="600">综合均分（满分 10）</text>
+  <text x="50" y="147" fill="#e6edf7" font-size="12" font-weight="600">neon high</text>
+  <rect x="164" y="136" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="164" y="136" width="146" height="14" rx="4" fill="#38bdf8" fill-opacity="0.95"/>
+  <text x="369" y="147" fill="#e6edf7" font-size="11.5" font-weight="700">8.77</text>
+  <text x="50" y="172" fill="#8fa3bf" font-size="12" font-weight="400">Astra 6.2 ultra</text>
+  <rect x="164" y="161" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="164" y="161" width="136" height="14" rx="4" fill="#a78bfa" fill-opacity="0.75"/>
+  <text x="369" y="172" fill="#8fa3bf" font-size="11.5" font-weight="500">8.69</text>
+  <text x="50" y="197" fill="#8fa3bf" font-size="12" font-weight="400">Astra 6.3 xhigh</text>
+  <rect x="164" y="186" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="164" y="186" width="100" height="14" rx="4" fill="#34d399" fill-opacity="0.75"/>
+  <text x="369" y="197" fill="#8fa3bf" font-size="11.5" font-weight="500">8.37</text>
+  <text x="50" y="222" fill="#8fa3bf" font-size="12" font-weight="400">neon task</text>
+  <rect x="164" y="211" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="164" y="211" width="95" height="14" rx="4" fill="#f59e0b" fill-opacity="0.75"/>
+  <text x="369" y="222" fill="#8fa3bf" font-size="11.5" font-weight="500">8.33</text>
+  <rect x="488" y="88" width="440" height="152" rx="10" fill="#121826" stroke="#243047" stroke-width="1"/>
+  <text x="506" y="115" fill="#e6edf7" font-size="13.5" font-weight="600">盲评首票数（共 200 票）</text>
+  <text x="506" y="147" fill="#e6edf7" font-size="12" font-weight="600">neon high</text>
+  <rect x="620" y="136" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="620" y="136" width="167" height="14" rx="4" fill="#38bdf8" fill-opacity="0.95"/>
+  <text x="825" y="147" fill="#e6edf7" font-size="11.5" font-weight="700">77 票 (38.5%)</text>
+  <text x="506" y="172" fill="#8fa3bf" font-size="12" font-weight="400">Astra 6.2 ultra</text>
+  <rect x="620" y="161" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="620" y="161" width="128" height="14" rx="4" fill="#a78bfa" fill-opacity="0.75"/>
+  <text x="825" y="172" fill="#8fa3bf" font-size="11.5" font-weight="500">59 票 (29.5%)</text>
+  <text x="506" y="197" fill="#8fa3bf" font-size="12" font-weight="400">Astra 6.3 xhigh</text>
+  <rect x="620" y="186" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="620" y="186" width="115" height="14" rx="4" fill="#34d399" fill-opacity="0.75"/>
+  <text x="825" y="197" fill="#8fa3bf" font-size="11.5" font-weight="500">53 票 (26.5%)</text>
+  <text x="506" y="222" fill="#8fa3bf" font-size="12" font-weight="400">neon task</text>
+  <rect x="620" y="211" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="620" y="211" width="22" height="14" rx="4" fill="#f59e0b" fill-opacity="0.75"/>
+  <text x="825" y="222" fill="#8fa3bf" font-size="11.5" font-weight="500">10 票 (5.0%)</text>
+  <rect x="32" y="260" width="440" height="152" rx="10" fill="#121826" stroke="#243047" stroke-width="1"/>
+  <text x="50" y="287" fill="#e6edf7" font-size="13.5" font-weight="600">Borda 排位总分（4/3/2/1 分制）</text>
+  <text x="50" y="319" fill="#e6edf7" font-size="12" font-weight="600">neon high</text>
+  <rect x="164" y="308" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="164" y="308" width="169" height="14" rx="4" fill="#38bdf8" fill-opacity="0.95"/>
+  <text x="369" y="319" fill="#e6edf7" font-size="11.5" font-weight="700">567 分</text>
+  <text x="50" y="344" fill="#8fa3bf" font-size="12" font-weight="400">Astra 6.2 ultra</text>
+  <rect x="164" y="333" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="164" y="333" width="134" height="14" rx="4" fill="#a78bfa" fill-opacity="0.75"/>
+  <text x="369" y="344" fill="#8fa3bf" font-size="11.5" font-weight="500">522 分</text>
+  <text x="50" y="369" fill="#8fa3bf" font-size="12" font-weight="400">Astra 6.3 xhigh</text>
+  <rect x="164" y="358" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="164" y="358" width="118" height="14" rx="4" fill="#34d399" fill-opacity="0.75"/>
+  <text x="369" y="369" fill="#8fa3bf" font-size="11.5" font-weight="500">501 分</text>
+  <text x="50" y="394" fill="#8fa3bf" font-size="12" font-weight="400">neon task</text>
+  <rect x="164" y="383" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="164" y="383" width="47" height="14" rx="4" fill="#f59e0b" fill-opacity="0.75"/>
+  <text x="369" y="394" fill="#8fa3bf" font-size="11.5" font-weight="500">410 分</text>
+  <rect x="488" y="260" width="440" height="152" rx="10" fill="#121826" stroke="#243047" stroke-width="1"/>
+  <text x="506" y="287" fill="#e6edf7" font-size="13.5" font-weight="600">单题夺冠数（共 10 题）</text>
+  <text x="506" y="319" fill="#e6edf7" font-size="12" font-weight="600">neon high</text>
+  <rect x="620" y="308" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="620" y="308" width="156" height="14" rx="4" fill="#38bdf8" fill-opacity="0.95"/>
+  <text x="825" y="319" fill="#e6edf7" font-size="11.5" font-weight="700">4 / 10 题</text>
+  <text x="506" y="344" fill="#8fa3bf" font-size="12" font-weight="400">Astra 6.2 ultra</text>
+  <rect x="620" y="333" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="620" y="333" width="117" height="14" rx="4" fill="#a78bfa" fill-opacity="0.75"/>
+  <text x="825" y="344" fill="#8fa3bf" font-size="11.5" font-weight="500">3 / 10 题</text>
+  <text x="506" y="369" fill="#8fa3bf" font-size="12" font-weight="400">Astra 6.3 xhigh</text>
+  <rect x="620" y="358" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="620" y="358" width="117" height="14" rx="4" fill="#34d399" fill-opacity="0.75"/>
+  <text x="825" y="369" fill="#8fa3bf" font-size="11.5" font-weight="500">3 / 10 题</text>
+  <text x="506" y="394" fill="#8fa3bf" font-size="12" font-weight="400">neon task</text>
+  <rect x="620" y="383" width="195" height="14" rx="4" fill="#182134"/>
+  <rect x="620" y="383" width="6" height="14" rx="4" fill="#f59e0b" fill-opacity="0.75"/>
+  <text x="825" y="394" fill="#8fa3bf" font-size="11.5" font-weight="500">0 / 10 题</text>
+</svg>

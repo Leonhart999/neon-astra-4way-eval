@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="四模型十维能力雷达图">
+  <title>四模型十维能力雷达图</title>
+  <defs>
+    <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }</style>
+  </defs>
+  <rect width="960" height="560" rx="14" fill="#0b0f17" stroke="#243047" stroke-width="1"/>
+  <text x="32" y="40" fill="#e6edf7" font-size="20" font-weight="700">四模型十维能力轮廓雷达图（T1–T10 均分）</text>
+  <text x="32" y="62" fill="#8fa3bf" font-size="12.5">径向刻度 6.0 → 10.0 分 · 直观呈现“六边形均衡（neon high / Astra 6.2）”与“极致偏科（Astra 6.3）”的形态差异</text>
+  <polygon points="295.0,291.9 308.6,296.3 317.0,307.9 317.0,322.1 308.6,333.7 295.0,338.1 281.4,333.7 273.0,322.1 273.0,307.9 281.4,296.3" fill="none" stroke="#243047" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <polygon points="295.0,268.8 322.2,277.6 339.0,300.7 339.0,329.3 322.2,352.4 295.0,361.2 267.8,352.4 251.0,329.3 251.0,300.7 267.8,277.6" fill="none" stroke="#243047" stroke-width="1.2" stroke-dasharray="none"/>
+  <text x="301.0" y="272.8" fill="#8fa3bf" font-size="10">7</text>
+  <polygon points="295.0,245.6 335.8,258.9 361.0,293.6 361.0,336.4 335.8,371.1 295.0,384.4 254.2,371.1 229.0,336.4 229.0,293.6 254.2,258.9" fill="none" stroke="#243047" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <polygon points="295.0,222.5 349.4,240.2 383.0,286.4 383.0,343.6 349.4,389.8 295.0,407.5 240.6,389.8 207.0,343.6 207.0,286.4 240.6,240.2" fill="none" stroke="#243047" stroke-width="1.2" stroke-dasharray="none"/>
+  <text x="301.0" y="226.5" fill="#8fa3bf" font-size="10">8</text>
+  <polygon points="295.0,199.4 363.0,221.5 405.0,279.3 405.0,350.7 363.0,408.5 295.0,430.6 227.0,408.5 185.0,350.7 185.0,279.3 227.0,221.5" fill="none" stroke="#243047" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <polygon points="295.0,176.2 376.6,202.7 427.0,272.1 427.0,357.9 376.6,427.3 295.0,453.8 213.4,427.3 163.0,357.9 163.0,272.1 213.4,202.7" fill="none" stroke="#243047" stroke-width="1.2" stroke-dasharray="none"/>
+  <text x="301.0" y="180.2" fill="#8fa3bf" font-size="10">9</text>
+  <polygon points="295.0,153.1 390.1,184.0 449.0,265.0 449.0,365.0 390.1,446.0 295.0,476.9 199.9,446.0 141.0,365.0 141.0,265.0 199.9,184.0" fill="none" stroke="#243047" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <polygon points="295.0,130.0 403.7,165.3 470.9,257.8 470.9,372.2 403.7,464.7 295.0,500.0 186.3,464.7 119.1,372.2 119.1,257.8 186.3,165.3" fill="none" stroke="#243047" stroke-width="1.2" stroke-dasharray="none"/>
+  <text x="301.0" y="134.0" fill="#8fa3bf" font-size="10">10</text>
+  <line x1="295" y1="315" x2="295.0" y2="130.0" stroke="#243047" stroke-width="0.9"/>
+  <text x="295.0" y="114.0" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="middle">T1 物理常识陷阱</text>
+  <line x1="295" y1="315" x2="403.7" y2="165.3" stroke="#243047" stroke-width="0.9"/>
+  <text x="419.0" y="153.2" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="start">T2 竞赛组合概率</text>
+  <line x1="295" y1="315" x2="470.9" y2="257.8" stroke="#243047" stroke-width="0.9"/>
+  <text x="495.7" y="255.7" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="start">T3 滑动窗口中位数</text>
+  <line x1="295" y1="315" x2="470.9" y2="372.2" stroke="#243047" stroke-width="0.9"/>
+  <text x="495.7" y="382.3" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="start">T4 异步限流审计</text>
+  <line x1="295" y1="315" x2="403.7" y2="464.7" stroke="#243047" stroke-width="0.9"/>
+  <text x="419.0" y="484.8" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="start">T5 物理引擎 HTML</text>
+  <line x1="295" y1="315" x2="295.0" y2="500.0" stroke="#243047" stroke-width="0.9"/>
+  <text x="295.0" y="524.0" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="middle">T6 手写矢量 SVG</text>
+  <line x1="295" y1="315" x2="186.3" y2="464.7" stroke="#243047" stroke-width="0.9"/>
+  <text x="171.0" y="484.8" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="end">T7 八重硬约束写作</text>
+  <line x1="295" y1="315" x2="119.1" y2="372.2" stroke="#243047" stroke-width="0.9"/>
+  <text x="94.3" y="382.3" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="end">T8 转化率异常诊断</text>
+  <line x1="295" y1="315" x2="119.1" y2="257.8" stroke="#243047" stroke-width="0.9"/>
+  <text x="94.3" y="255.7" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="end">T9 高并发告警架构</text>
+  <line x1="295" y1="315" x2="186.3" y2="165.3" stroke="#243047" stroke-width="0.9"/>
+  <text x="171.0" y="153.2" fill="#e6edf7" font-size="11.5" font-weight="600" text-anchor="end">T10 反AI味工程随笔</text>
+  <polygon points="295.0,186.9 373.0,207.6 373.7,289.4 388.3,345.3 354.5,396.9 295.0,442.2 236.8,395.1 180.2,352.3 201.3,284.6 241.2,240.9" fill="#f59e0b" fill-opacity="0.11" stroke="#f59e0b" stroke-width="2.2"/>
+  <circle cx="295.0" cy="186.9" r="3.2" fill="#f59e0b"/>
+  <circle cx="373.0" cy="207.6" r="3.2" fill="#f59e0b"/>
+  <circle cx="373.7" cy="289.4" r="3.2" fill="#f59e0b"/>
+  <circle cx="388.3" cy="345.3" r="3.2" fill="#f59e0b"/>
+  <circle cx="354.5" cy="396.9" r="3.2" fill="#f59e0b"/>
+  <circle cx="295.0" cy="442.2" r="3.2" fill="#f59e0b"/>
+  <circle cx="236.8" cy="395.1" r="3.2" fill="#f59e0b"/>
+  <circle cx="180.2" cy="352.3" r="3.2" fill="#f59e0b"/>
+  <circle cx="201.3" cy="284.6" r="3.2" fill="#f59e0b"/>
+  <circle cx="241.2" cy="240.9" r="3.2" fill="#f59e0b"/>
+  <polygon points="295.0,193.8 371.7,209.5 427.4,272.0 326.2,325.1 377.4,428.4 295.0,340.9 224.6,411.9 176.2,353.6 200.0,284.1 199.3,183.3" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-width="2.2"/>
+  <circle cx="295.0" cy="193.8" r="3.2" fill="#34d399"/>
+  <circle cx="371.7" cy="209.5" r="3.2" fill="#34d399"/>
+  <circle cx="427.4" cy="272.0" r="3.2" fill="#34d399"/>
+  <circle cx="326.2" cy="325.1" r="3.2" fill="#34d399"/>
+  <circle cx="377.4" cy="428.4" r="3.2" fill="#34d399"/>
+  <circle cx="295.0" cy="340.9" r="3.2" fill="#34d399"/>
+  <circle cx="224.6" cy="411.9" r="3.2" fill="#34d399"/>
+  <circle cx="176.2" cy="353.6" r="3.2" fill="#34d399"/>
+  <circle cx="200.0" cy="284.1" r="3.2" fill="#34d399"/>
+  <circle cx="199.3" cy="183.3" r="3.2" fill="#34d399"/>
+  <polygon points="295.0,179.0 364.3,219.6 404.1,279.6 405.0,350.7 358.3,402.2 295.0,435.2 212.9,428.0 198.7,346.3 157.3,270.3 209.6,197.5" fill="#a78bfa" fill-opacity="0.11" stroke="#a78bfa" stroke-width="2.2"/>
+  <circle cx="295.0" cy="179.0" r="3.2" fill="#a78bfa"/>
+  <circle cx="364.3" cy="219.6" r="3.2" fill="#a78bfa"/>
+  <circle cx="404.1" cy="279.6" r="3.2" fill="#a78bfa"/>
+  <circle cx="405.0" cy="350.7" r="3.2" fill="#a78bfa"/>
+  <circle cx="358.3" cy="402.2" r="3.2" fill="#a78bfa"/>
+  <circle cx="295.0" cy="435.2" r="3.2" fill="#a78bfa"/>
+  <circle cx="212.9" cy="428.0" r="3.2" fill="#a78bfa"/>
+  <circle cx="198.7" cy="346.3" r="3.2" fill="#a78bfa"/>
+  <circle cx="157.3" cy="270.3" r="3.2" fill="#a78bfa"/>
+  <circle cx="209.6" cy="197.5" r="3.2" fill="#a78bfa"/>
+  <polygon points="295.0,182.3 387.7,187.4 403.2,279.8 428.3,358.3 364.9,411.2 295.0,463.5 230.3,404.1 159.1,359.2 178.9,277.3 239.8,239.0" fill="#38bdf8" fill-opacity="0.11" stroke="#38bdf8" stroke-width="2.2"/>
+  <circle cx="295.0" cy="182.3" r="3.2" fill="#38bdf8"/>
+  <circle cx="387.7" cy="187.4" r="3.2" fill="#38bdf8"/>
+  <circle cx="403.2" cy="279.8" r="3.2" fill="#38bdf8"/>
+  <circle cx="428.3" cy="358.3" r="3.2" fill="#38bdf8"/>
+  <circle cx="364.9" cy="411.2" r="3.2" fill="#38bdf8"/>
+  <circle cx="295.0" cy="463.5" r="3.2" fill="#38bdf8"/>
+  <circle cx="230.3" cy="404.1" r="3.2" fill="#38bdf8"/>
+  <circle cx="159.1" cy="359.2" r="3.2" fill="#38bdf8"/>
+  <circle cx="178.9" cy="277.3" r="3.2" fill="#38bdf8"/>
+  <circle cx="239.8" cy="239.0" r="3.2" fill="#38bdf8"/>
+  <rect x="570" y="96" width="358" height="102" rx="10" fill="#121826" stroke="#243047" stroke-width="1"/>
+  <rect x="570" y="96" width="4" height="102" rx="2" fill="#38bdf8"/>
+  <text x="586" y="120" fill="#e6edf7" font-size="14" font-weight="700">neon high</text>
+  <text x="914" y="120" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="end">均分 8.77 · 极差 1.38</text>
+  <text x="586" y="146" fill="#8fa3bf" font-size="11.5">最强项：<tspan fill="#e6edf7">T2 竞赛组合概率 (9.41) / T6 手写矢量 SVG (9.21)</tspan></text>
+  <text x="586" y="168" fill="#8fa3bf" font-size="11.5">最弱项：<tspan fill="#e6edf7">T10 反AI味工程随笔 (8.03)</tspan></text>
+  <text x="586" y="187" fill="#8fa3bf" font-size="11">首票 77 票 · Borda 567 · 夺冠 4 题</text>
+  <rect x="570" y="210" width="358" height="102" rx="10" fill="#121826" stroke="#243047" stroke-width="1"/>
+  <rect x="570" y="210" width="4" height="102" rx="2" fill="#a78bfa"/>
+  <text x="586" y="234" fill="#e6edf7" font-size="14" font-weight="700">Astra 6.2 ultra</text>
+  <text x="914" y="234" fill="#a78bfa" font-size="13" font-weight="700" text-anchor="end">均分 8.69 · 极差 0.95</text>
+  <text x="586" y="260" fill="#8fa3bf" font-size="11.5">最强项：<tspan fill="#e6edf7">T10 反AI味工程随笔 (9.14) / T9 高并发告警架构 (9.13)</tspan></text>
+  <text x="586" y="282" fill="#8fa3bf" font-size="11.5">最弱项：<tspan fill="#e6edf7">T8 转化率异常诊断 (8.19)</tspan></text>
+  <text x="586" y="301" fill="#8fa3bf" font-size="11">首票 59 票 · Borda 522 · 夺冠 3 题</text>
+  <rect x="570" y="324" width="358" height="102" rx="10" fill="#121826" stroke="#243047" stroke-width="1"/>
+  <rect x="570" y="324" width="4" height="102" rx="2" fill="#34d399"/>
+  <text x="586" y="348" fill="#e6edf7" font-size="14" font-weight="700">Astra 6.3 xhigh</text>
+  <text x="914" y="348" fill="#34d399" font-size="13" font-weight="700" text-anchor="end">均分 8.37 · 极差 2.96</text>
+  <text x="586" y="374" fill="#8fa3bf" font-size="11.5">最强项：<tspan fill="#e6edf7">T10 反AI味工程随笔 (9.52) / T5 物理引擎 HTML (9.03)</tspan></text>
+  <text x="586" y="396" fill="#8fa3bf" font-size="11.5">最弱项：<tspan fill="#e6edf7">T6 手写矢量 SVG (6.56)</tspan></text>
+  <text x="586" y="415" fill="#8fa3bf" font-size="11">首票 53 票 · Borda 501 · 夺冠 3 题</text>
+  <rect x="570" y="438" width="358" height="102" rx="10" fill="#121826" stroke="#243047" stroke-width="1"/>
+  <rect x="570" y="438" width="4" height="102" rx="2" fill="#f59e0b"/>
+  <text x="586" y="462" fill="#e6edf7" font-size="14" font-weight="700">neon task</text>
+  <text x="914" y="462" fill="#f59e0b" font-size="13" font-weight="700" text-anchor="end">均分 8.33 · 极差 1.08</text>
+  <text x="586" y="488" fill="#8fa3bf" font-size="11.5">最强项：<tspan fill="#e6edf7">T2 竞赛组合概率 (8.87) / T1 物理常识陷阱 (8.77)</tspan></text>
+  <text x="586" y="510" fill="#8fa3bf" font-size="11.5">最弱项：<tspan fill="#e6edf7">T3 滑动窗口中位数 (7.79)</tspan></text>
+  <text x="586" y="529" fill="#8fa3bf" font-size="11">首票 10 票 · Borda 410 · 夺冠 0 题</text>
+</svg>

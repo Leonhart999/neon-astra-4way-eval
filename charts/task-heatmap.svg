@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="10 道题四模型得分与首票热力矩阵">
+  <title>10 道题四模型得分与首票热力矩阵</title>
+  <defs>
+    <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }</style>
+  </defs>
+  <rect width="960" height="560" rx="14" fill="#0b0f17" stroke="#243047" stroke-width="1"/>
+  <text x="32" y="40" fill="#e6edf7" font-size="20" font-weight="700">10 题分项得分与首票热力矩阵（T1–T10）</text>
+  <text x="32" y="62" fill="#8fa3bf" font-size="12.5">每格显示 20 位评委均分与盲评首票数 · 高亮边框标注单题均分胜者（共 10 题：neon high 4 胜 / Astra 6.2 3 胜 / Astra 6.3 3 胜）</text>
+  <text x="32" y="104" fill="#8fa3bf" font-size="12" font-weight="600">题目维度</text>
+  <circle cx="226" cy="100" r="4.5" fill="#38bdf8"/>
+  <text x="283.5" y="104" fill="#e6edf7" font-size="12.5" font-weight="600" text-anchor="middle">neon high</text>
+  <circle cx="371" cy="100" r="4.5" fill="#a78bfa"/>
+  <text x="428.5" y="104" fill="#e6edf7" font-size="12.5" font-weight="600" text-anchor="middle">Astra 6.2 ultra</text>
+  <circle cx="516" cy="100" r="4.5" fill="#34d399"/>
+  <text x="573.5" y="104" fill="#e6edf7" font-size="12.5" font-weight="600" text-anchor="middle">Astra 6.3 xhigh</text>
+  <circle cx="661" cy="100" r="4.5" fill="#f59e0b"/>
+  <text x="718.5" y="104" fill="#e6edf7" font-size="12.5" font-weight="600" text-anchor="middle">neon task</text>
+  <text x="860" y="104" fill="#8fa3bf" font-size="12" font-weight="600" text-anchor="middle">单题胜者</text>
+  <text x="32" y="137" fill="#e6edf7" font-size="12.5" font-weight="500">T1 物理常识陷阱</text>
+  <rect x="210" y="116" width="135" height="35" rx="6" fill="#1e4b67" stroke="#243047" stroke-width="1"/>
+  <text x="254" y="138" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.87</text>
+  <text x="314" y="138" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">10 首票</text>
+  <rect x="355" y="116" width="135" height="35" rx="6" fill="#413c69" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="399" y="138" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">8.94</text>
+  <text x="459" y="138" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">7 首票</text>
+  <rect x="500" y="116" width="135" height="35" rx="6" fill="#1c4d47" stroke="#243047" stroke-width="1"/>
+  <text x="544" y="138" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.62</text>
+  <text x="604" y="138" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">3 首票</text>
+  <rect x="645" y="116" width="135" height="35" rx="6" fill="#56401e" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="138" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.77</text>
+  <text x="749" y="138" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">0 首票</text>
+  <rect x="795" y="120" width="132" height="27" rx="12" fill="#333155" stroke="#a78bfa" stroke-width="1"/>
+  <text x="861" y="137" fill="#a78bfa" font-size="11.5" font-weight="700" text-anchor="middle">Astra 6.2 ultra</text>
+  <text x="32" y="178" fill="#e6edf7" font-size="12.5" font-weight="500">T2 竞赛组合概率</text>
+  <rect x="210" y="157" width="135" height="35" rx="6" fill="#205472" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="254" y="179" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">9.41</text>
+  <text x="314" y="179" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">14 首票</text>
+  <rect x="355" y="157" width="135" height="35" rx="6" fill="#3b3861" stroke="#243047" stroke-width="1"/>
+  <text x="399" y="179" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.55</text>
+  <text x="459" y="179" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">5 首票</text>
+  <rect x="500" y="157" width="135" height="35" rx="6" fill="#1c5149" stroke="#243047" stroke-width="1"/>
+  <text x="544" y="179" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.82</text>
+  <text x="604" y="179" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">1 首票</text>
+  <rect x="645" y="157" width="135" height="35" rx="6" fill="#58411e" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="179" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.87</text>
+  <text x="749" y="179" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">0 首票</text>
+  <rect x="795" y="161" width="132" height="27" rx="12" fill="#1a3c54" stroke="#38bdf8" stroke-width="1"/>
+  <text x="861" y="178" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">neon high</text>
+  <text x="32" y="219" fill="#e6edf7" font-size="12.5" font-weight="500">T3 滑动窗口中位数</text>
+  <rect x="210" y="198" width="135" height="35" rx="6" fill="#1c445f" stroke="#243047" stroke-width="1"/>
+  <text x="254" y="220" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.46</text>
+  <text x="314" y="220" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">5 首票</text>
+  <rect x="355" y="198" width="135" height="35" rx="6" fill="#3a3760" stroke="#243047" stroke-width="1"/>
+  <text x="399" y="220" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.48</text>
+  <text x="459" y="220" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">3 首票</text>
+  <rect x="500" y="198" width="135" height="35" rx="6" fill="#1d544b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="544" y="220" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">9.01</text>
+  <text x="604" y="220" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">12 首票</text>
+  <rect x="645" y="198" width="135" height="35" rx="6" fill="#403320" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="220" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">7.79</text>
+  <text x="749" y="220" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">0 首票</text>
+  <rect x="795" y="202" width="132" height="27" rx="12" fill="#19413f" stroke="#34d399" stroke-width="1"/>
+  <text x="861" y="219" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">Astra 6.3 xhigh</text>
+  <text x="32" y="260" fill="#e6edf7" font-size="12.5" font-weight="500">T4 异步限流审计</text>
+  <rect x="210" y="239" width="135" height="35" rx="6" fill="#1e4e6a" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="254" y="261" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">9.03</text>
+  <text x="314" y="261" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">13 首票</text>
+  <rect x="355" y="239" width="135" height="35" rx="6" fill="#3b3760" stroke="#243047" stroke-width="1"/>
+  <text x="399" y="261" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.50</text>
+  <text x="459" y="261" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">5 首票</text>
+  <rect x="500" y="239" width="135" height="35" rx="6" fill="#152b32" stroke="#243047" stroke-width="1"/>
+  <text x="544" y="261" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">6.71</text>
+  <text x="604" y="261" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">2 首票</text>
+  <rect x="645" y="239" width="135" height="35" rx="6" fill="#483820" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="261" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.12</text>
+  <text x="749" y="261" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">0 首票</text>
+  <rect x="795" y="243" width="132" height="27" rx="12" fill="#1a3c54" stroke="#38bdf8" stroke-width="1"/>
+  <text x="861" y="260" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">neon high</text>
+  <text x="32" y="301" fill="#e6edf7" font-size="12.5" font-weight="500">T5 物理引擎 HTML</text>
+  <rect x="210" y="280" width="135" height="35" rx="6" fill="#1d4661" stroke="#243047" stroke-width="1"/>
+  <text x="254" y="302" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.57</text>
+  <text x="314" y="302" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">2 首票</text>
+  <rect x="355" y="280" width="135" height="35" rx="6" fill="#38365d" stroke="#243047" stroke-width="1"/>
+  <text x="399" y="302" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.33</text>
+  <text x="459" y="302" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">4 首票</text>
+  <rect x="500" y="280" width="135" height="35" rx="6" fill="#1d554b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="544" y="302" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">9.03</text>
+  <text x="604" y="302" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">12 首票</text>
+  <rect x="645" y="280" width="135" height="35" rx="6" fill="#49391f" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="302" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.19</text>
+  <text x="749" y="302" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">2 首票</text>
+  <rect x="795" y="284" width="132" height="27" rx="12" fill="#19413f" stroke="#34d399" stroke-width="1"/>
+  <text x="861" y="301" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">Astra 6.3 xhigh</text>
+  <text x="32" y="342" fill="#e6edf7" font-size="12.5" font-weight="500">T6 手写矢量 SVG</text>
+  <rect x="210" y="321" width="135" height="35" rx="6" fill="#1f506e" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="254" y="343" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">9.21</text>
+  <text x="314" y="343" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">14 首票</text>
+  <rect x="355" y="321" width="135" height="35" rx="6" fill="#3c3962" stroke="#243047" stroke-width="1"/>
+  <text x="399" y="343" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.60</text>
+  <text x="459" y="343" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">0 首票</text>
+  <rect x="500" y="321" width="135" height="35" rx="6" fill="#152830" stroke="#243047" stroke-width="1"/>
+  <text x="544" y="343" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">6.56</text>
+  <text x="604" y="343" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">1 首票</text>
+  <rect x="645" y="321" width="135" height="35" rx="6" fill="#56401e" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="343" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.75</text>
+  <text x="749" y="343" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">5 首票</text>
+  <rect x="795" y="325" width="132" height="27" rx="12" fill="#1a3c54" stroke="#38bdf8" stroke-width="1"/>
+  <text x="861" y="342" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">neon high</text>
+  <text x="32" y="383" fill="#e6edf7" font-size="12.5" font-weight="500">T7 八重硬约束写作</text>
+  <rect x="210" y="362" width="135" height="35" rx="6" fill="#1c435d" stroke="#243047" stroke-width="1"/>
+  <text x="254" y="384" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.38</text>
+  <text x="314" y="384" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">3 首票</text>
+  <rect x="355" y="362" width="135" height="35" rx="6" fill="#423d6b" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="399" y="384" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">9.02</text>
+  <text x="459" y="384" fill="#a78bfa" font-size="11.5" font-weight="700" text-anchor="middle">15 首票</text>
+  <rect x="500" y="362" width="135" height="35" rx="6" fill="#1c4d46" stroke="#243047" stroke-width="1"/>
+  <text x="544" y="384" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.59</text>
+  <text x="604" y="384" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">0 首票</text>
+  <rect x="645" y="362" width="135" height="35" rx="6" fill="#483820" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="384" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.14</text>
+  <text x="749" y="384" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">1 首票</text>
+  <rect x="795" y="366" width="132" height="27" rx="12" fill="#333155" stroke="#a78bfa" stroke-width="1"/>
+  <text x="861" y="383" fill="#a78bfa" font-size="11.5" font-weight="700" text-anchor="middle">Astra 6.2 ultra</text>
+  <text x="32" y="424" fill="#e6edf7" font-size="12.5" font-weight="500">T8 转化率异常诊断</text>
+  <rect x="210" y="403" width="135" height="35" rx="6" fill="#1f4f6b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="254" y="425" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">9.09</text>
+  <text x="314" y="425" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">14 首票</text>
+  <rect x="355" y="403" width="135" height="35" rx="6" fill="#36345a" stroke="#243047" stroke-width="1"/>
+  <text x="399" y="425" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.19</text>
+  <text x="459" y="425" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">3 首票</text>
+  <rect x="500" y="403" width="135" height="35" rx="6" fill="#1c4f48" stroke="#243047" stroke-width="1"/>
+  <text x="544" y="425" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.70</text>
+  <text x="604" y="425" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">2 首票</text>
+  <rect x="645" y="403" width="135" height="35" rx="6" fill="#533e1e" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="425" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.61</text>
+  <text x="749" y="425" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">1 首票</text>
+  <rect x="795" y="407" width="132" height="27" rx="12" fill="#1a3c54" stroke="#38bdf8" stroke-width="1"/>
+  <text x="861" y="424" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">neon high</text>
+  <text x="32" y="465" fill="#e6edf7" font-size="12.5" font-weight="500">T9 高并发告警架构</text>
+  <rect x="210" y="444" width="135" height="35" rx="6" fill="#1d4762" stroke="#243047" stroke-width="1"/>
+  <text x="254" y="466" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.64</text>
+  <text x="314" y="466" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">2 首票</text>
+  <rect x="355" y="444" width="135" height="35" rx="6" fill="#443e6d" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="399" y="466" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">9.13</text>
+  <text x="459" y="466" fill="#a78bfa" font-size="11.5" font-weight="700" text-anchor="middle">15 首票</text>
+  <rect x="500" y="444" width="135" height="35" rx="6" fill="#1a4542" stroke="#243047" stroke-width="1"/>
+  <text x="544" y="466" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.16</text>
+  <text x="604" y="466" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">2 首票</text>
+  <rect x="645" y="444" width="135" height="35" rx="6" fill="#483820" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="466" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.13</text>
+  <text x="749" y="466" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">1 首票</text>
+  <rect x="795" y="448" width="132" height="27" rx="12" fill="#333155" stroke="#a78bfa" stroke-width="1"/>
+  <text x="861" y="465" fill="#a78bfa" font-size="11.5" font-weight="700" text-anchor="middle">Astra 6.2 ultra</text>
+  <text x="32" y="506" fill="#e6edf7" font-size="12.5" font-weight="500">T10 反AI味工程随笔</text>
+  <rect x="210" y="485" width="135" height="35" rx="6" fill="#1b3e56" stroke="#243047" stroke-width="1"/>
+  <text x="254" y="507" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">8.03</text>
+  <text x="314" y="507" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">0 首票</text>
+  <rect x="355" y="485" width="135" height="35" rx="6" fill="#443f6d" stroke="#243047" stroke-width="1"/>
+  <text x="399" y="507" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">9.14</text>
+  <text x="459" y="507" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">2 首票</text>
+  <rect x="500" y="485" width="135" height="35" rx="6" fill="#1f5e51" stroke="#34d399" stroke-width="1.8"/>
+  <text x="544" y="507" fill="#e6edf7" font-size="13.5" font-weight="700" text-anchor="middle">9.52</text>
+  <text x="604" y="507" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">18 首票</text>
+  <rect x="645" y="485" width="135" height="35" rx="6" fill="#453620" stroke="#243047" stroke-width="1"/>
+  <text x="689" y="507" fill="#e6edf7" font-size="13.5" font-weight="600" text-anchor="middle">7.98</text>
+  <text x="749" y="507" fill="#8fa3bf" font-size="11.5" font-weight="400" text-anchor="middle">0 首票</text>
+  <rect x="795" y="489" width="132" height="27" rx="12" fill="#19413f" stroke="#34d399" stroke-width="1"/>
+  <text x="861" y="506" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">Astra 6.3 xhigh</text>
+  <text x="32" y="544" fill="#8fa3bf" font-size="11.5">注：颜色深浅对应均分高低（6.5–9.6 区间）；T7 含 1 票并列（sol-6.2-2 评委给出并列）；完整数据见 data/final_results_4way.json。</text>
+</svg>

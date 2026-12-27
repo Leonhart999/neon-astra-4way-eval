@@ -1,0 +1,145 @@
+{
+  "judge_id": "sol-6.2-4",
+  "votes": {
+    "T1": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "score_A": 9.3,
+      "score_B": 9.5,
+      "score_C": 8.8,
+      "score_D": 8.5,
+      "reason": "B给出完整四问方程和边界解释，结论均正确且推导最系统；A近乎同等，C/D略简略。"
+    },
+    "T2": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "score_A": 9.3,
+      "score_B": 9.5,
+      "score_C": 8.8,
+      "score_D": 8.2,
+      "reason": "B对吸收链、期望和访问概率均作严谨方程与验算；A完整但略少结构性说明，C/D更压缩。"
+    },
+    "T3": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "score_A": 9.4,
+      "score_B": 7.5,
+      "score_C": 9.1,
+      "score_D": 6.5,
+      "reason": "A/C识别任意查询时间并保留历史版本，含精确权重、证明和独立模糊测试；B/D错误收紧now_ms单调性。"
+    },
+    "T4": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "score_A": 9.5,
+      "score_B": 9.1,
+      "score_C": 8.4,
+      "score_D": 8.8,
+      "reason": "A覆盖取消传播、键规范化、时钟、容量、可变对象等最多关键漏洞并给出完整实现与测试；B次之，D虽长但未执行测试。"
+    },
+    "T5": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "C",
+        "D",
+        "A"
+      ],
+      "score_A": 7.4,
+      "score_B": 9.4,
+      "score_C": 9.2,
+      "score_D": 8.2,
+      "reason": "B/C明确实现旋转接触点速度、摩擦、球碰撞和自适应子步进，B界面与物理覆盖最完整；D缺乏明确子步进，A过于精简。"
+    },
+    "T6": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 8.8,
+      "score_C": 9.3,
+      "score_D": 8,
+      "reason": "A以最长且层次最丰富的SVG实现天空海面灯塔、光束、自行车与机械猫头鹰细节；C也很完整，B/D层次和几何细节较少。"
+    },
+    "T7": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "score_A": 8.9,
+      "score_B": 9.3,
+      "score_C": 9.1,
+      "score_D": 8.7,
+      "reason": "四方案均逐项满足五句、首字、字符数、术语、禁词和ASCII限制且JSON计数真实；B措辞最自然，C次之。"
+    },
+    "T8": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "score_A": 9.1,
+      "score_B": 8.9,
+      "score_C": 9.4,
+      "score_D": 8.7,
+      "reason": "C对辛普森分解、两种清洗口径、收入质量和行动建议最完整并明确假设；A次之，B/D更简略。"
+    },
+    "T9": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "B",
+        "D",
+        "A"
+      ],
+      "score_A": 8.5,
+      "score_B": 9.2,
+      "score_C": 9.5,
+      "score_D": 8.9,
+      "reason": "C最明确区分设计假设与实测、给出事件聚合、状态恢复、配置竞态和通知积压账本；B工程细节强，A/D量化和边界略弱。"
+    },
+    "T10": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "D",
+        "A",
+        "C"
+      ],
+      "score_A": 8.8,
+      "score_B": 9.5,
+      "score_C": 8.5,
+      "score_D": 9.2,
+      "reason": "B以重复退款事故展开，三机制、责任和代价具体且自然，完全避开禁用八股词；D也生动但机制展开略少。"
+    }
+  }
+}

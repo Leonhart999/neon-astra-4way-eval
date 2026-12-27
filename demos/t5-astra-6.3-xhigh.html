@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080e18">
+    <title>旋转六边形 · 二维刚体物理实验室</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #080e18;
+            --panel: #101a29;
+            --border: #233246;
+            --text: #e5edf8;
+            --muted: #8496ad;
+            --accent: #52e6cd;
+            --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 12% 0%, #102b354d, transparent 48%),
+                radial-gradient(ellipse at 95% 95%, #19214155, transparent 45%),
+                var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                "Microsoft YaHei", "PingFang SC", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 16px;
+            border: 1px solid #2b3c52;
+            border-radius: 9px;
+            background: #152234;
+            color: #c9d6e7;
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background .16s, border-color .16s,
+                color .16s, transform .12s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #20334a;
+            border-color: #405a77;
+            color: white;
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(.96);
+        }
+
+        button:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        svg {
+            display: block;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .app {
+            width: min(1480px, calc(100% - 56px));
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        header,
+        .brand,
+        .actions,
+        .status,
+        .row,
+        .hint,
+        .shortcut,
+        .section-title {
+            display: flex;
+            align-items: center;
+        }
+
+        header {
+            height: 44px;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            gap: 13px;
+        }
+
+        .logo {
+            width: 41px;
+            height: 41px;
+            color: var(--accent);
+            filter: drop-shadow(0 0 8px #52e6cd30);
+        }
+
+        h1,
+        h2,
+        p {
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 23px;
+            font-weight: 650;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            padding-left: 16px;
+            margin-left: 3px;
+            border-left: 1px solid #324155;
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .actions {
+            gap: 10px;
+        }
+
+        .status {
+            gap: 8px;
+            margin-right: 12px;
+            color: var(--accent);
+            font-size: 13px;
+        }
+
+        .status::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 9px currentColor;
+        }
+
+        body.paused .status {
+            color: #ffbd68;
+        }
+
+        #pause {
+            min-width: 100px;
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #082521;
+            font-weight: 650;
+        }
+
+        #pause:hover {
+            background: #80f5df;
+            border-color: #80f5df;
+            color: #05231e;
+        }
+
+        #playIcon,
+        body.paused #pauseIcon {
+            display: none;
+        }
+
+        body.paused #playIcon {
+            display: block;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) clamp(290px, 24vw, 350px);
+            gap: 18px;
+            min-height: clamp(600px, calc(100vh - 104px), 950px);
+            min-height: clamp(600px, calc(100dvh - 104px), 950px);
+        }
+
+        .panel {
+            overflow: hidden;
+            background: linear-gradient(145deg, #111d2d, #0e1725);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: 0 12px 40px #00000020;
+        }
+
+        .simulation {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            min-width: 0;
+        }
+
+        .hud {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            padding: 19px 0;
+            border-bottom: 1px solid var(--border);
+            background: #101b2a;
+        }
+
+        .metric {
+            min-width: 0;
+            padding: 0 clamp(15px, 2vw, 34px);
+        }
+
+        .metric + .metric {
+            border-left: 1px solid #27374b;
+        }
+
+        .metric-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #96a8be;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .metric-label svg {
+            width: 16px;
+            height: 16px;
+            color: var(--color);
+        }
+
+        .metric-value {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: 7px;
+            font: 600 clamp(23px, 2.05vw, 31px)/1.1 var(--mono);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -.7px;
+            color: #f0f6ff;
+            white-space: nowrap;
+        }
+
+        .metric-value small {
+            color: var(--muted);
+            font: 12px var(--mono);
+            letter-spacing: 0;
+        }
+
+        .stage {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: 0;
+            background-color: #090f1b;
+            background-image:
+                radial-gradient(circle, #48678032 1px, transparent 1.2px),
+                radial-gradient(ellipse at center, #11323c55, transparent 68%);
+            background-size: 24px 24px, 100% 100%;
+            background-position: center;
+        }
+
+        canvas {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .corner {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: solid #3d6077;
+            border-width: 1px 0 0 1px;
+            opacity: .65;
+            pointer-events: none;
+        }
+
+        .tl { top: 20px; left: 20px; }
+        .tr { top: 20px; right: 20px; transform: rotate(90deg); }
+        .br { bottom: 20px; right: 20px; transform: rotate(180deg); }
+        .bl { bottom: 20px; left: 20px; transform: rotate(270deg); }
+
+        #toast {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translate(-50%, -8px);
+            padding: 9px 16px;
+            border: 1px solid #385268;
+            border-radius: 9px;
+            background: #142439ed;
+            color: #d3e8f8;
+            font-size: 13px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .18s, transform .18s;
+        }
+
+        #toast.visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .stage-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 22px;
+            border-top: 1px solid var(--border);
+            color: #8d9fb6;
+            font-size: 12px;
+        }
+
+        .hint,
+        .shortcut {
+            gap: 8px;
+        }
+
+        .hint svg {
+            color: var(--accent);
+            width: 16px;
+            height: 16px;
+        }
+
+        .dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #52677e;
+        }
+
+        kbd {
+            padding: 3px 7px;
+            color: #b8c9dc;
+            border: 1px solid #31445c;
+            border-bottom-width: 2px;
+            border-radius: 5px;
+            background: #172537;
+            font: 11px var(--mono);
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            padding: 23px 24px;
+        }
+
+        .section-title {
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: .4px;
+        }
+
+        .section-title svg {
+            color: var(--accent);
+        }
+
+        #parameters {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            margin: 23px 0;
+        }
+
+        .row {
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .parameter label,
+        .count-title,
+        .switch-row {
+            color: #cbd7e7;
+            font-size: 14px;
+        }
+
+        .parameter output {
+            color: var(--accent);
+            font: 600 15px var(--mono);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .unit {
+            margin-left: 5px;
+            color: #7f96ae;
+            font: 11px var(--mono);
+        }
+
+        .parameter input[type="range"] {
+            --left: 0%;
+            --right: 50%;
+            --track: linear-gradient(
+                to right,
+                #2a3c51 0%,
+                #2a3c51 var(--left),
+                #4cdcc5 var(--left),
+                #4cdcc5 var(--right),
+                #2a3c51 var(--right),
+                #2a3c51 100%
+            );
+            appearance: none;
+            -webkit-appearance: none;
+            display: block;
+            width: 100%;
+            height: 23px;
+            margin: 5px 0 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 4px;
+            border-radius: 10px;
+            background: var(--track);
+        }
+
+        input[type="range"]::-moz-range-track {
+            height: 4px;
+            border-radius: 10px;
+            background: var(--track);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            margin-top: -5px;
+            border: 2px solid #b1fff1;
+            border-radius: 50%;
+            background: #46dfc5;
+            box-shadow: 0 0 0 4px #49e6ca15;
+            transition: box-shadow .15s;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 10px;
+            height: 10px;
+            border: 2px solid #b1fff1;
+            border-radius: 50%;
+            background: #46dfc5;
+            box-shadow: 0 0 0 4px #49e6ca15;
+        }
+
+        input[type="range"]:hover::-webkit-slider-thumb {
+            box-shadow: 0 0 0 6px #49e6ca25;
+        }
+
+        .scale {
+            display: flex;
+            justify-content: space-between;
+            color: #7389a2;
+            font-size: 11px;
+            line-height: 15px;
+            user-select: none;
+        }
+
+        .scale span:nth-child(2) {
+            text-align: center;
+        }
+
+        .objects {
+            border-top: 1px solid var(--border);
+            padding-top: 19px;
+        }
+
+        .limit {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .count-controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 13px;
+        }
+
+        .stepper {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #2c4057;
+            border-radius: 9px;
+            background: #0a1422;
+        }
+
+        .stepper button {
+            width: 42px;
+            height: 38px;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            font: 22px var(--mono);
+        }
+
+        #quantity {
+            flex: 1;
+            min-width: 0;
+            width: 50px;
+            padding: 0;
+            border: none;
+            appearance: textfield;
+            -moz-appearance: textfield;
+            background: transparent;
+            color: #eaf5ff;
+            text-align: center;
+            font: 600 17px var(--mono);
+        }
+
+        #quantity:focus-visible {
+            outline-offset: -2px;
+        }
+
+        #quantity::-webkit-inner-spin-button,
+        #quantity::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        #clear {
+            color: #ef9daa;
+            background: #ee77800b;
+            border-color: #80404f80;
+        }
+
+        #clear:hover:not(:disabled) {
+            color: #ffb2bc;
+            background: #ee77801c;
+            border-color: #ad5366;
+        }
+
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 22px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .switch-label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .switch-label svg {
+            color: #91a7c1;
+        }
+
+        .switch {
+            position: relative;
+            width: 42px;
+            height: 24px;
+        }
+
+        .switch input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .switch-track {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            background: #34465d;
+            transition: background .2s;
+            pointer-events: none;
+        }
+
+        .switch-track::after {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #c4d3e5;
+            transition: transform .2s, background .2s;
+        }
+
+        .switch input:checked + .switch-track {
+            background: #43d9bf;
+        }
+
+        .switch input:checked + .switch-track::after {
+            transform: translateX(18px);
+            background: #062e29;
+        }
+
+        .switch input:focus-visible + .switch-track {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 940px) {
+            .app {
+                width: calc(100% - 32px);
+                padding: 16px 0;
+            }
+
+            main {
+                grid-template-columns: 1fr;
+                min-height: 0;
+                gap: 16px;
+            }
+
+            .stage {
+                height: clamp(320px, 80vw, 610px);
+            }
+
+            #parameters {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 22px 35px;
+            }
+
+            .subtitle {
+                display: none;
+            }
+
+            .objects {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                column-gap: 35px;
+            }
+
+            .switch-row {
+                grid-column: 2;
+                grid-row: 1 / 3;
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .app {
+                width: calc(100% - 22px);
+                padding: 13px 0;
+            }
+
+            header {
+                height: 38px;
+                margin-bottom: 14px;
+            }
+
+            .brand {
+                gap: 8px;
+            }
+
+            .logo {
+                width: 32px;
+                height: 32px;
+            }
+
+            h1 {
+                font-size: 17px;
+            }
+
+            .actions {
+                gap: 7px;
+            }
+
+            .status,
+            #reset span,
+            .shortcut {
+                display: none;
+            }
+
+            button {
+                height: 36px;
+                padding: 0 12px;
+                font-size: 13px;
+            }
+
+            #pause {
+                min-width: 80px;
+            }
+
+            .panel {
+                border-radius: 13px;
+            }
+
+            .hud {
+                padding: 15px 0;
+            }
+
+            .metric {
+                padding: 0 3px;
+                text-align: center;
+            }
+
+            .metric-label,
+            .metric-value {
+                justify-content: center;
+            }
+
+            .metric-label {
+                font-size: 11px;
+            }
+
+            .metric-label svg {
+                display: none;
+            }
+
+            .metric-value {
+                gap: 3px;
+                margin-top: 6px;
+                font-size: clamp(15px, 4vw, 21px);
+            }
+
+            .metric-value small {
+                font-size: 10px;
+            }
+
+            .stage {
+                height: clamp(300px, 96vw, 510px);
+            }
+
+            .stage-footer {
+                justify-content: center;
+                padding: 13px 6px;
+                font-size: 11px;
+            }
+
+            .corner {
+                width: 11px;
+                height: 11px;
+            }
+
+            .tl { top: 13px; left: 13px; }
+            .tr { top: 13px; right: 13px; }
+            .br { bottom: 13px; right: 13px; }
+            .bl { bottom: 13px; left: 13px; }
+
+            .controls {
+                padding: 20px;
+            }
+
+            #parameters {
+                display: flex;
+                gap: 19px;
+            }
+
+            .objects {
+                display: block;
+            }
+
+            .switch-row {
+                margin-top: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+    <header>
+        <div class="brand">
+            <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M22 2 39.3 12v20L22 42 4.7 32V12Z"
+                      stroke-width="1.8" fill="#52e6cd0b"/>
+                <path d="m13 15 9-5.2 9 5.2v10.5l-9 5.2"
+                      opacity=".5" stroke-width="1.4"/>
+                <circle cx="16" cy="26" r="4.3"
+                        fill="#52e6cd" stroke="none"/>
+                <circle cx="25.5" cy="18" r="3.3"
+                        fill="#7caaff" stroke="none"/>
+                <circle cx="29" cy="29" r="2.6"
+                        fill="#b39aff" stroke="none"/>
+            </svg>
+            <h1>旋转六边形</h1>
+            <span class="subtitle">二维刚体物理实验室</span>
+        </div>
+
+        <div class="actions">
+            <span class="status" id="status">运行中</span>
+
+            <button id="reset" type="button" title="恢复默认参数与初始小球"
+                    aria-label="重置模拟">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 11a9 9 0 1 1 2.4 7"/>
+                    <path d="M3 4v7h7"/>
+                </svg>
+                <span>重置</span>
+            </button>
+
+            <button id="pause" type="button" aria-pressed="false">
+                <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="4" width="5" height="16" rx="1"
+                          fill="currentColor" stroke="none"/>
+                    <rect x="14" y="4" width="5" height="16" rx="1"
+                          fill="currentColor" stroke="none"/>
+                </svg>
+                <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 4 20 12 6 20Z" fill="currentColor"/>
+                </svg>
+                <span id="pauseLabel">暂停</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="panel simulation" aria-label="物理模拟画布">
+            <div class="hud">
+                <div class="metric" style="--color:#52e6cd">
+                    <div class="metric-label">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12h5l3-8 4 16 3-8h5"/>
+                        </svg>
+                        实时帧率
+                    </div>
+                    <div class="metric-value">
+                        <span id="fps">--</span><small>FPS</small>
+                    </div>
+                </div>
+
+                <div class="metric" style="--color:#79acff">
+                    <div class="metric-label">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="6" r="4"/>
+                            <circle cx="6" cy="17" r="4"/>
+                            <circle cx="18" cy="17" r="4"/>
+                        </svg>
+                        小球总数
+                    </div>
+                    <div class="metric-value">
+                        <span id="ballCount">6</span><small>个</small>
+                    </div>
+                </div>
+
+                <div class="metric" style="--color:#ffbd68">
+                    <div class="metric-label">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M13 2 4 14h7l-1 8 10-13h-8Z"/>
+                        </svg>
+                        总动能
+                    </div>
+                    <div class="metric-value">
+                        <span id="energy">0.0</span>
+                        <small id="energyUnit">J</small>
+                    </div>
+                </div>
+
+                <div class="metric" style="--color:#b99aff">
+                    <div class="metric-label">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12h7m-4-4 4 4-4 4M22 12h-7m4-4-4 4 4 4"/>
+                            <path d="M12 3v4m0 10v4M6 4l2 2m10-2-2 2M6 20l2-2m10 2-2-2"/>
+                        </svg>
+                        碰撞频率
+                    </div>
+                    <div class="metric-value">
+                        <span id="collisionRate">0</span><small>次/s</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage">
+                <canvas id="canvas"
+                        aria-label="旋转六边形。点击内部添加小球，按住并拖动可以发射小球。">
+                    当前浏览器不支持 Canvas，请使用现代浏览器。
+                </canvas>
+                <i class="corner tl"></i>
+                <i class="corner tr"></i>
+                <i class="corner br"></i>
+                <i class="corner bl"></i>
+                <div id="toast" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="stage-footer">
+                <div class="hint">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 3 20 13l-7 1.5L9 21Z"/>
+                        <path d="m13 14.5 5 6"/>
+                    </svg>
+                    点击内部添加小球
+                    <span class="dot"></span>
+                    拖动发射
+                </div>
+                <div class="shortcut">
+                    <kbd>Space</kbd>
+                    暂停 / 继续
+                </div>
+            </div>
+        </section>
+
+        <aside class="panel controls" aria-label="模拟参数控制">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h6m4 0h8"/>
+                    <circle cx="9" cy="6" r="2"/>
+                    <circle cx="15" cy="12" r="2"/>
+                    <circle cx="11" cy="18" r="2"/>
+                </svg>
+                物理参数
+            </h2>
+
+            <div id="parameters"></div>
+
+            <div class="objects">
+                <div class="row">
+                    <label class="count-title" for="quantity">小球数量</label>
+                    <span class="limit">上限 64 个</span>
+                </div>
+
+                <div class="count-controls">
+                    <div class="stepper">
+                        <button id="minus" type="button" aria-label="减少一个小球">−</button>
+                        <input id="quantity" type="number" min="0" max="64"
+                               step="1" value="6" inputmode="numeric">
+                        <button id="plus" type="button" aria-label="增加一个小球">+</button>
+                    </div>
+
+                    <button id="clear" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
+                        </svg>
+                        清空
+                    </button>
+                </div>
+
+                <label class="switch-row" for="trails">
+                    <span class="switch-label">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="17" cy="7" r="4"/>
+                            <path d="M3 8h7M3 13h10M3 18h6m4 0h3"/>
+                        </svg>
+                        运动尾迹
+                    </span>
+
+                    <span class="switch">
+                        <input id="trails" type="checkbox" checked>
+                        <span class="switch-track"></span>
+                    </span>
+                </label>
+            </div>
+        </aside>
+    </main>
+</div>
+
+<script>
+(() => {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    const canvas = $("canvas");
+    const ctx = canvas.getContext("2d");
+    const trails = $("trails");
+
+    const TAU = Math.PI * 2;
+    const HEX_STEP = Math.PI / 3;
+
+    // 物理世界使用米、秒、千克，不受画布分辨率影响。
+    const HEX_RADIUS = 4;
+    const APOTHEM = HEX_RADIUS * Math.cos(Math.PI / 6);
+    const RADIUS = 0.235;
+    const DIAMETER = RADIUS * 2;
+    const MASS = 1;
+    const INERTIA = 0.5 * MASS * RADIUS * RADIUS;
+    const INNER_LIMIT = APOTHEM - RADIUS;
+    const MAX_BALLS = 64;
+
+    // 固定时间步进，加上高速情况下的自适应细分。
+    const FIXED_DT = 1 / 240;
+    const MAX_TRAVEL = RADIUS * 0.28;
+    const VELOCITY_ITERATIONS = 8;
+    const POSITION_ITERATIONS = 7;
+    const CONTACT_EPSILON = 0.00001;
+    const RELEASE_DISTANCE = 0.002;
+    const TRAIL_LENGTH =  thirtyTwo();
+
+    function thirtyTwo() {
+        return 32;
+    }
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+    const config = {};
+    const balls = [];
+    const contacts = [];
+    const walls = Array.from({ length: 6 }, () => ({ nx: 0, ny: 0 }));
+    const parameterResetters = [];
+
+    let angle = 0;
+    let paused = false;
+    let accumulator = 0;
+    let simulationTicks = 0;
+    let lastTime = null;
+    let colorIndex = 0;
+
+    let cssWidth = 1;
+    let cssHeight = 1;
+    let scale = 1;
+    let pixelRatio = 1;
+
+    let frameHits = 0;
+    let rollingHits = 0;
+    const hitHistory = [];
+
+    let fpsTime = 0;
+    let fpsFrames = 0;
+    let toastTimer = 0;
+    let aim = null;
+
+    // ─────────────────────────────────────────────
+    // 控制面板
+    // ─────────────────────────────────────────────
+
+    const parameterSpecs = [
+        {
+            key: "omega",
+            label: "旋转角速度",
+            min: -3,
+            max: 3,
+            step: 0.05,
+            value: 0.85,
+            digits: 2,
+            unit: "rad/s",
+            left: "−3 逆时针",
+            center: "0",
+            right: "顺时针 +3"
+        },
+        {
+            key: "gravity",
+            label: "重力加速度",
+            min: 0,
+            max: 30,
+            step: 0.01,
+            value: 9.81,
+            digits: 2,
+            unit: "m/s²",
+            left: "0",
+            right: "30"
+        },
+        {
+            key: "restitution",
+            label: "碰撞弹性系数",
+            min: 0,
+            max: 1,
+            step: 0.01,
+            value: 0.92,
+            digits: 2,
+            unit: "",
+            left: "0 无回弹",
+            right: "完全弹性 1"
+        },
+        {
+            key: "friction",
+            label: "壁面摩擦系数",
+            min: 0,
+            max: 1,
+            step: 0.01,
+            value: 0.34,
+            digits: 2,
+            unit: "",
+            left: "0 光滑",
+            right: "粗糙 1"
+        },
+        {
+            key: "air",
+            label: "空气阻尼",
+            min: 0,
+            max: 1,
+            step: 0.01,
+            value: 0.05,
+            digits: 2,
+            unit: "s⁻¹",
+            left: "0 无阻尼",
+            right: "强阻尼 1"
+        }
+    ];
+
+    for (const spec of parameterSpecs) {
+        const item = document.createElement("div");
+        item.className = "parameter";
+
+        item.innerHTML = `
+            <div class="row">
+                <label for="${spec.key}">${spec.label}</label>
+                <div>
+                    <output for="${spec.key}"></output>
+                    ${spec.unit ? `<span class="unit">${spec.unit}</span>` : ""}
+                </div>
+            </div>
+            <input type="range" id="${spec.key}"
+                   min="${spec.min}" max="${spec.max}"
+                   step="${spec.step}" value="${spec.value}">
+            <div class="scale">
+                <span>${spec.left}</span>
+                <span>${spec.center || ""}</span>
+                <span>${spec.right}</span>
+            </div>
+        `;
+
+        $("parameters").appendChild(item);
+
+        const input = item.querySelector("input");
+        const output = item.querySelector("output");
+
+        function updateParameter() {
+            const value = Number(input.value);
+            config[spec.key] = value;
+
+            const sign = spec.key === "omega" && value > 0 ? "+" : "";
+            output.textContent = sign + value.toFixed(spec.digits);
+
+            const span = spec.max - spec.min;
+            const position = (value - spec.min) / span * 100;
+            const origin = spec.min < 0 ? -spec.min / span * 100 : 0;
+
+            input.style.setProperty("--left", Math.min(origin, position) + "%");
+            input.style.setProperty("--right", Math.max(origin, position) + "%");
+        }
+
+        input.addEventListener("input", updateParameter);
+
+        parameterResetters.push(() => {
+            input.value = spec.value;
+            updateParameter();
+        });
+
+        updateParameter();
+    }
+
+    function showToast(text) {
+        const toast = $("toast");
+
+        clearTimeout(toastTimer);
+        toast.textContent = text;
+        toast.classList.add("visible");
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove("visible");
+        }, 1800);
+    }
+
+    function syncCount() {
+        const count = balls.length;
+
+        $("quantity").value = count;
+        $("ballCount").textContent = count;
+        $("minus").disabled = count === 0;
+        $("plus").disabled = count >= MAX_BALLS;
+        $("clear").disabled = count === 0;
+    }
+
+    function setPaused(value) {
+        paused = value;
+        accumulator = 0;
+        lastTime = null;
+
+        document.body.classList.toggle("paused", paused);
+        $("status").textContent = paused ? "已暂停" : "运行中";
+        $("pauseLabel").textContent = paused ? "继续" : "暂停";
+        $("pause").setAttribute("aria-pressed", String(paused));
+    }
+
+    function clearCollisionStats() {
+        frameHits = 0;
+        rollingHits = 0;
+        hitHistory.length = 0;
+        $("collisionRate").textContent = "0";
+    }
+
+    // ─────────────────────────────────────────────
+    // 小球材质：预渲染渐变与辉光，减少每帧绘制成本。
+    // ─────────────────────────────────────────────
+
+    const palette = [
+        ["#46e8d3", "#08766f"],
+        ["#ffbd58", "#b65a14"],
+        ["#ae8aff", "#5531ac"],
+        ["#ff7195", "#ad234c"],
+        ["#65b2ff", "#235cbd"],
+        ["#a6eb63", "#4a9129"],
+        ["#ff8960", "#b63e23"],
+        ["#ef84ec", "#943c9d"],
+        ["#62e1ff", "#167caa"],
+        ["#ffe66e", "#b28d19"]
+    ];
+
+    function createMaterial(light, dark) {
+        const image = document.createElement("canvas");
+        image.width = 192;
+        image.height = 192;
+
+        const g = image.getContext("2d");
+
+        g.translate(96, 96);
+        g.scale(48, 48);
+
+        const glow = g.createRadialGradient(0, 0, 0.55, 0, 0, 2);
+
+        glow.addColorStop(0, light + "55");
+        glow.addColorStop(0.4, light + "28");
+        glow.addColorStop(1, light + "00");
+
+        g.fillStyle = glow;
+        g.fillRect(-2, -2, 4, 4);
+
+        const surface = g.createRadialGradient(
+            -0.35, -0.4, 0.02,
+            -0.13, -0.19, 1.25
+        );
+
+        surface.addColorStop(0, "#ffffff");
+        surface.addColorStop(0.12, light);
+        surface.addColorStop(0.55, light);
+        surface.addColorStop(1, dark);
+
+        g.beginPath();
+        g.arc(0, 0, 1, 0, TAU);
+        g.fillStyle = surface;
+        g.fill();
+
+        g.lineWidth = 0.038;
+        g.strokeStyle = "#ffffff75";
+        g.stroke();
+
+        g.beginPath();
+        g.ellipse(-0.28, -0.43, 0.24, 0.12, -0.55, 0, TAU);
+        g.fillStyle = "#ffffff65";
+        g.fill();
+
+        return { color: light, image };
+    }
+
+    const materials = palette.map(([light, dark]) => createMaterial(light, dark));
+
+    // ─────────────────────────────────────────────
+    // 六边形几何与小球生成
+    // ─────────────────────────────────────────────
+
+    function updateWalls() {
+        for (let i = 0; i < 6; i++) {
+            const a = angle + (i + 0.5) * HEX_STEP;
+
+            walls[i].nx = Math.cos(a);
+            walls[i].ny = Math.sin(a);
+        }
+    }
+
+    // 六条外法向量定义六个半平面，交集即为六边形。
+    function maxProjection(x, y) {
+        let result = -Infinity;
+
+        for (const wall of walls) {
+            result = Math.max(result, x * wall.nx + y * wall.ny);
+        }
+
+        return result;
+    }
+
+    function isFree(x, y) {
+        if (maxProjection(x, y) > INNER_LIMIT - 0.0001) {
+            return false;
+        }
+
+        const minDistance = DIAMETER + 0.002;
+
+        for (const ball of balls) {
+            const dx = x - ball.x;
+            const dy = y - ball.y;
+
+            if (dx * dx + dy * dy < minDistance * minDistance) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // 点击靠近墙壁或已有小球时，在附近寻找可安全放置的位置。
+    function findSpawnPosition(x, y) {
+        const projection = maxProjection(x, y);
+
+        if (projection > INNER_LIMIT - 0.001) {
+            const ratio = (INNER_LIMIT - 0.001) / projection;
+            x *= ratio;
+            y *= ratio;
+        }
+
+        if (isFree(x, y)) {
+            return { x, y };
+        }
+
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+        for (let i = 1; i <= 4800; i++) {
+            const distance = 0.115 * Math.sqrt(i);
+            const a = i * goldenAngle;
+            const px = x + Math.cos(a) * distance;
+            const py = y + Math.sin(a) * distance;
+
+            if (isFree(px, py)) {
+                return { x: px, y: py };
+            }
+        }
+
+        return null;
+    }
+
+    function addBall(x, y, vx = 0, vy = 0) {
+        if (balls.length >= MAX_BALLS) {
+            showToast(`小球数量已达上限 ${MAX_BALLS}`);
+            return false;
+        }
+
+        const position = findSpawnPosition(x, y);
+
+        if (!position) {
+            showToast("没有足够的放置空间");
+            return false;
+        }
+
+        balls.push({
+            x: position.x,
+            y: position.y,
+            vx,
+            vy,
+            spin: 0,
+            phase: Math.random() * TAU,
+            material: materials[colorIndex++ % materials.length],
+            trail: [],
+
+            // 记录持续接触，防止静止接触被重复计为碰撞。
+            touching: new Uint8Array(MAX_BALLS + 6)
+        });
+
+        return true;
+    }
+
+    function addRandomBall() {
+        const a = Math.random() * TAU;
+        const distance = Math.sqrt(Math.random()) * (INNER_LIMIT - 0.1);
+
+        return addBall(
+            Math.cos(a) * distance,
+            Math.sin(a) * distance,
+            (Math.random() - 0.5) * 3.6,
+            (Math.random() - 0.5) * 3.6
+        );
+    }
+
+    function setBallCount(value) {
+        const target = clamp(Math.round(value), 0, MAX_BALLS);
+
+        if (target < balls.length) {
+            balls.length = target;
+        }
+
+        while (balls.length < target) {
+            if (!addRandomBall()) break;
+        }
+
+        if (balls.length === 0) {
+            clearCollisionStats();
+        }
+
+        syncCount();
+    }
+
+    function resetSimulation() {
+        for (const reset of parameterResetters) {
+            reset();
+        }
+
+        balls.length = 0;
+        contacts.length = 0;
+        angle = -0.18;
+        simulationTicks = 0;
+        colorIndex = 0;
+        aim = null;
+
+        trails.checked = true;
+        $("toast").classList.remove("visible");
+
+        updateWalls();
+        clearCollisionStats();
+
+        const initialBalls = [
+            [-1.95, -1.10,  1.75, -0.85],
+            [-0.32, -2.18,  0.78,  0.55],
+            [ 1.73, -1.18, -1.35, -0.65],
+            [-0.85,  0.25,  1.32, -1.15],
+            [ 1.48,  0.78, -1.05, -1.95],
+            [-1.42,  1.82, -0.72, -2.45]
+        ];
+
+        for (const data of initialBalls) {
+            addBall(...data);
+        }
+
+        syncCount();
+        setPaused(false);
+    }
+
+    // ─────────────────────────────────────────────
+    // 碰撞检测
+    //
+    // 接触法线 n 从小球 A 指向小球 B 或墙壁外侧。
+    // 相对法向速度大于零表示双方正在接近。
+    // ─────────────────────────────────────────────
+
+    function createContact(a, b, key, nx, ny, wallVX, wallVY, threshold) {
+        const relativeVX = a.vx - (b ? b.vx : wallVX);
+        const relativeVY = a.vy - (b ? b.vy : wallVY);
+        const closingSpeed = relativeVX * nx + relativeVY * ny;
+
+        // 低速静止接触不施加回弹，避免重力引起持续微振。
+        const rebound = closingSpeed > threshold
+            ? config.restitution * closingSpeed
+            : 0;
+
+        contacts.push({
+            a,
+            b,
+            key,
+            nx,
+            ny,
+            wallVX,
+            wallVY,
+            rebound,
+            normalImpulse: 0,
+            tangentImpulse: 0
+        });
+    }
+
+    function detectContacts(dt) {
+        contacts.length = 0;
+
+        const omega = config.omega;
+
+        const threshold = Math.max(
+            0.025,
+            2 * dt * (config.gravity + omega * omega * HEX_RADIUS)
+        );
+
+        const contactDistance = DIAMETER + CONTACT_EPSILON;
+        const releaseDistance = DIAMETER + RELEASE_DISTANCE;
+
+        for (let i = 0; i < balls.length; i++) {
+            const a = balls[i];
+
+            // 球与旋转墙壁。
+            for (let k = 0; k < 6; k++) {
+                const { nx, ny } = walls[k];
+                const key = MAX_BALLS + k;
+
+                const projection = a.x * nx + a.y * ny;
+                const distanceToWall = APOTHEM - projection;
+                const gap = distanceToWall - RADIUS;
+
+                if (gap > CONTACT_EPSILON) {
+                    if (gap > RELEASE_DISTANCE) {
+                        a.touching[key] = 0;
+                    }
+                    continue;
+                }
+
+                // 将球心正交投影到墙面，得到实际壁面接触点 q。
+                const qx = a.x + nx * distanceToWall;
+                const qy = a.y + ny * distanceToWall;
+
+                // 旋转刚体接触点线速度：
+                // v_wall = ω × q = (-ω qy, ω qx)。
+                const wallVX = -omega * qy;
+                const wallVY =  omega * qx;
+
+                createContact(
+                    a, null, key, nx, ny,
+                    wallVX, wallVY, threshold
+                );
+            }
+
+            // 每一对小球只检测一次。
+            for (let j = 0; j < i; j++) {
+                const b = balls[j];
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const distanceSq = dx * dx + dy * dy;
+
+                if (distanceSq > contactDistance * contactDistance) {
+                    if (distanceSq > releaseDistance * releaseDistance) {
+                        a.touching[j] = 0;
+                    }
+                    continue;
+                }
+
+                const distance = Math.sqrt(distanceSq);
+
+                const nx = distance > 1e-10 ? dx / distance : 1;
+                const ny = distance > 1e-10 ? dy / distance : 0;
+
+                createContact(a, b, j, nx, ny, 0, 0, threshold);
+            }
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // 速度约束求解
+    //
+    // 使用迭代累计冲量，处理多球同时碰撞和角落接触。
+    // 球与球采用光滑圆盘模型，球与墙采用库仑摩擦模型。
+    // ─────────────────────────────────────────────
+
+    function solveVelocities() {
+        if (contacts.length === 0) return;
+
+        const inverseMass = 1 / MASS;
+
+        // 切向冲量同时改变圆盘平移速度和自转速度。
+        const inverseTangentMass =
+            inverseMass + RADIUS * RADIUS / INERTIA;
+
+        for (let pass = 0; pass < VELOCITY_ITERATIONS; pass++) {
+            for (const contact of contacts) {
+                const { a, b, nx, ny } = contact;
+
+                const rvx = a.vx - (b ? b.vx : contact.wallVX);
+                const rvy = a.vy - (b ? b.vy : contact.wallVY);
+
+                const normalSpeed = rvx * nx + rvy * ny;
+                const inverseNormalMass = b
+                    ? 2 * inverseMass
+                    : inverseMass;
+
+                const oldNormal = contact.normalImpulse;
+
+                contact.normalImpulse = Math.max(
+                    0,
+                    oldNormal +
+                    (normalSpeed + contact.rebound) / inverseNormalMass
+                );
+
+                const jn = contact.normalImpulse - oldNormal;
+
+                let jt = 0;
+
+                if (!b) {
+                    // 墙面切向单位向量 t = (-ny, nx)。
+                    // 球面接触点的切向速度还需要加上 ω_ball × r。
+                    const tangentSpeed =
+                        -rvx * ny + rvy * nx + a.spin * RADIUS;
+
+                    // 库仑摩擦约束：|Jt| ≤ μ Jn。
+                    const frictionLimit =
+                        config.friction * contact.normalImpulse;
+
+                    const oldTangent = contact.tangentImpulse;
+
+                    contact.tangentImpulse = clamp(
+                        oldTangent + tangentSpeed / inverseTangentMass,
+                        -frictionLimit,
+                        frictionLimit
+                    );
+
+                    jt = contact.tangentImpulse - oldTangent;
+
+                    // 摩擦冲量对球心产生力矩。
+                    a.spin -= RADIUS * jt / INERTIA;
+                }
+
+                const impulseX = jn * nx - jt * ny;
+                const impulseY = jn * ny + jt * nx;
+
+                a.vx -= impulseX * inverseMass;
+                a.vy -= impulseY * inverseMass;
+
+                if (b) {
+                    b.vx += impulseX * inverseMass;
+                    b.vy += impulseY * inverseMass;
+                }
+            }
+        }
+
+        // 仅统计新产生且确实传递了法向冲量的接触事件。
+        for (const contact of contacts) {
+            const { a, key } = contact;
+
+            if (contact.normalImpulse > 1e-7 && !a.touching[key]) {
+                a.touching[key] = 1;
+                frameHits++;
+            }
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // 位置约束求解
+    //
+    // 位置修正与速度求解分离，不将穿透量转换为额外动能。
+    // ─────────────────────────────────────────────
+
+    function solvePositions() {
+        for (let pass = 0; pass < POSITION_ITERATIONS; pass++) {
+            let maxPenetration = 0;
+
+            // 等质量圆盘各自承担一半的位置修正。
+            for (let i = 0; i < balls.length; i++) {
+                const a = balls[i];
+
+                for (let j = 0; j < i; j++) {
+                    const b = balls[j];
+                    const dx = b.x - a.x;
+                    const dy = b.y - a.y;
+                    const distanceSq = dx * dx + dy * dy;
+
+                    if (distanceSq >= DIAMETER * DIAMETER) continue;
+
+                    const distance = Math.sqrt(distanceSq);
+                    const overlap = DIAMETER - distance;
+
+                    const nx = distance > 1e-10 ? dx / distance : 1;
+                    const ny = distance > 1e-10 ? dy / distance : 0;
+
+                    const correction = overlap * 0.5;
+
+                    a.x -= nx * correction;
+                    a.y -= ny * correction;
+
+                    b.x += nx * correction;
+                    b.y += ny * correction;
+
+                    maxPenetration = Math.max(maxPenetration, overlap);
+                }
+            }
+
+            // 圆盘完整位于六边形内，当且仅当其球心满足全部内缩半平面。
+            for (const ball of balls) {
+                for (const wall of walls) {
+                    const penetration =
+                        ball.x * wall.nx +
+                        ball.y * wall.ny -
+                        INNER_LIMIT;
+
+                    if (penetration <= 0) continue;
+
+                    ball.x -= penetration * wall.nx;
+                    ball.y -= penetration * wall.ny;
+
+                    maxPenetration = Math.max(maxPenetration, penetration);
+                }
+            }
+
+            if (maxPenetration < 0.00001) break;
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // 积分与自适应子步进
+    // ─────────────────────────────────────────────
+
+    function integrate(dt) {
+        angle = (angle + config.omega * dt) % TAU;
+        updateWalls();
+
+        // 指数阻尼保证不同步长下具有一致的衰减规律。
+        const damping = Math.exp(-config.air * dt);
+
+        const gravityDelta = config.air > 0
+            ? config.gravity * (-Math.expm1(-config.air * dt)) / config.air
+            : config.gravity * dt;
+
+        for (const ball of balls) {
+            ball.vx *= damping;
+            ball.vy = ball.vy * damping + gravityDelta;
+            ball.spin *= damping;
+
+            ball.x += ball.vx * dt;
+            ball.y += ball.vy * dt;
+            ball.phase = (ball.phase + ball.spin * dt) % TAU;
+        }
+
+        detectContacts(dt);
+        solveVelocities();
+        solvePositions();
+    }
+
+    function physicsTick() {
+        let remaining = FIXED_DT;
+
+        while (remaining > 1e-10) {
+            let maxSpeedSq = 0;
+
+            for (const ball of balls) {
+                const speedSq = ball.vx * ball.vx + ball.vy * ball.vy;
+                maxSpeedSq = Math.max(maxSpeedSq, speedSq);
+            }
+
+            const maxBallSpeed = Math.sqrt(maxSpeedSq);
+            const maxWallSpeed = Math.abs(config.omega) * HEX_RADIUS;
+
+            // 同时考虑两球相向运动、墙面扫过和重力加速。
+            const speedBound = Math.max(
+                1,
+                2 * maxBallSpeed + 2 * config.gravity * remaining,
+                maxBallSpeed + maxWallSpeed + config.gravity * remaining
+            );
+
+            const dt = Math.min(remaining, MAX_TRAVEL / speedBound);
+
+            integrate(dt);
+            remaining -= dt;
+        }
+
+        simulationTicks++;
+
+        // 每秒采样 60 次，尾迹持续时间不依赖显示器刷新率。
+        if (trails.checked && simulationTicks % 4 === 0) {
+            for (const ball of balls) {
+                ball.trail.push({ x: ball.x, y: ball.y });
+
+                if (ball.trail.length > TRAIL_LENGTH) {
+                    ball.trail.shift();
+                }
+            }
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // 自适应画布
+    // ─────────────────────────────────────────────
+
+    function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+
+        cssWidth = Math.max(1, rect.width);
+        cssHeight = Math.max(1, rect.height);
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
+
+        canvas.width = Math.round(cssWidth * pixelRatio);
+        canvas.height = Math.round(cssHeight * pixelRatio);
+
+        // 世界坐标原点永远位于画布中心。
+        scale = Math.min(cssWidth, cssHeight) * 0.439 / HEX_RADIUS;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(resizeCanvas);
+        observer.observe(canvas);
+    }
+
+    // ─────────────────────────────────────────────
+    // 绘制仪表盘背景与容器
+    // ─────────────────────────────────────────────
+
+    function drawReferenceGrid() {
+        const px = 1 / scale;
+        const ringRadius = HEX_RADIUS * 1.075;
+
+        ctx.save();
+
+        ctx.lineWidth = px;
+        ctx.strokeStyle = "#45647e35";
+        ctx.setLineDash([4 * px, 7 * px]);
+
+        ctx.beginPath();
+        ctx.moveTo(-cssWidth / (2 * scale), 0);
+        ctx.lineTo(cssWidth / (2 * scale), 0);
+        ctx.moveTo(0, -cssHeight / (2 * scale));
+        ctx.lineTo(0, cssHeight / (2 * scale));
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, ringRadius, 0, TAU);
+        ctx.lineWidth = px;
+        ctx.strokeStyle = "#36516860";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, HEX_RADIUS * 0.5, 0, TAU);
+        ctx.strokeStyle = "#36516830";
+        ctx.setLineDash([3 * px, 8 * px]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 固定刻度与旋转容器形成参照。
+        for (let i = 0; i < 120; i++) {
+            const a = TAU * i / 120;
+            const major = i % 10 === 0;
+            const medium = i % 5 === 0;
+            const length = major ? 10 : medium ? 6 : 3;
+
+            const c = Math.cos(a);
+            const s = Math.sin(a);
+
+            ctx.beginPath();
+            ctx.moveTo(c * ringRadius, s * ringRadius);
+            ctx.lineTo(
+                c * (ringRadius + length * px),
+                s * (ringRadius + length * px)
+            );
+
+            ctx.strokeStyle = major
+                ? "#6491ab90"
+                : medium ? "#53788e65" : "#42627c50";
+
+            ctx.lineWidth = (major ? 1.5 : 1) * px;
+            ctx.stroke();
+        }
+
+        ctx.strokeStyle = "#6a9fb570";
+        ctx.lineWidth = px;
+
+        ctx.beginPath();
+        ctx.moveTo(-7 * px, 0);
+        ctx.lineTo(7 * px, 0);
+        ctx.moveTo(0, -7 * px);
+        ctx.lineTo(0, 7 * px);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.5 * px, 0, TAU);
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
+    function buildHexagonPath() {
+        const path = new Path2D();
+
+        for (let i = 0; i < 6; i++) {
+            const a = angle + i * HEX_STEP;
+            const x = Math.cos(a) * HEX_RADIUS;
+            const y = Math.sin(a) * HEX_RADIUS;
+
+            if (i === 0) {
+                path.moveTo(x, y);
+            } else {
+                path.lineTo(x, y);
+            }
+        }
+
+        path.closePath();
+        return path;
+    }
+
+    function drawHexagonFill(path) {
+        const fill = ctx.createLinearGradient(
+            -HEX_RADIUS, -HEX_RADIUS,
+            HEX_RADIUS, HEX_RADIUS
+        );
+
+        fill.addColorStop(0, "#34e5d00d");
+        fill.addColorStop(0.5, "#2b8bc907");
+        fill.addColorStop(1, "#8b80ff11");
+
+        ctx.fillStyle = fill;
+        ctx.fill(path);
+    }
+
+    function drawHexagonBorder(path) {
+        const px = 1 / scale;
+
+        const gradient = ctx.createLinearGradient(
+            -HEX_RADIUS, -HEX_RADIUS,
+            HEX_RADIUS, HEX_RADIUS
+        );
+
+        gradient.addColorStop(0, "#86fff0");
+        gradient.addColorStop(0.32, "#45e6cc");
+        gradient.addColorStop(0.68, "#5bc8f7");
+        gradient.addColorStop(1, "#948aff");
+
+        ctx.save();
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.strokeStyle = gradient;
+
+        ctx.globalAlpha = 0.085;
+        ctx.lineWidth = 12 * px;
+        ctx.stroke(path);
+
+        ctx.globalAlpha = 0.18;
+        ctx.lineWidth = 6 * px;
+        ctx.stroke(path);
+
+        ctx.globalAlpha = 1;
+        ctx.shadowColor = "#4fe4d875";
+        ctx.shadowBlur = 11 * pixelRatio;
+        ctx.lineWidth = 2.3 * px;
+        ctx.stroke(path);
+
+        ctx.shadowBlur = 0;
+
+        // 顶点连接节点。
+        for (let i = 0; i < 6; i++) {
+            const a = angle + i * HEX_STEP;
+            const x = Math.cos(a) * HEX_RADIUS;
+            const y = Math.sin(a) * HEX_RADIUS;
+
+            ctx.beginPath();
+            ctx.arc(x, y, 4.1 * px, 0, TAU);
+            ctx.fillStyle = "#0b2331";
+            ctx.fill();
+
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = 1.6 * px;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(x, y, 1.55 * px, 0, TAU);
+            ctx.fillStyle = "#cbfff7";
+            ctx.fill();
+        }
+
+        // 每面墙上的短刻线随容器一同旋转。
+        for (const wall of walls) {
+            const tx = -wall.ny;
+            const ty = wall.nx;
+            const cx = wall.nx * (APOTHEM + 5 * px);
+            const cy = wall.ny * (APOTHEM + 5 * px);
+
+            ctx.beginPath();
+            ctx.moveTo(cx - tx * 11 * px, cy - ty * 11 * px);
+            ctx.lineTo(cx + tx * 11 * px, cy + ty * 11 * px);
+
+            ctx.strokeStyle = "#91e7eb70";
+            ctx.lineWidth = 1.3 * px;
+            ctx.stroke();
+        }
+
+        ctx.restore();
+    }
+
+    // ─────────────────────────────────────────────
+    // 小球、尾迹与发射预览
+    // ─────────────────────────────────────────────
+
+    function drawTrails() {
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        for (const ball of balls) {
+            const points = ball.trail;
+            const count = points.length;
+
+            if (count < 2) continue;
+
+            ctx.strokeStyle = ball.material.color;
+
+            for (let i = 0; i < count; i++) {
+                const start = points[i];
+                const end = i === count - 1 ? ball : points[i + 1];
+
+                const dx = end.x - start.x;
+                const dy = end.y - start.y;
+
+                if (dx * dx + dy * dy < 0.000002) continue;
+
+                const t = (i + 1) / count;
+
+                ctx.globalAlpha = 0.43 * t * t;
+                ctx.lineWidth = RADIUS * (0.08 + 0.73 * t);
+
+                ctx.beginPath();
+                ctx.moveTo(start.x, start.y);
+                ctx.lineTo(end.x, end.y);
+                ctx.stroke();
+            }
+        }
+
+        ctx.restore();
+    }
+
+    function drawBall(ball) {
+        const size = RADIUS * 4;
+
+        ctx.drawImage(
+            ball.material.image,
+            ball.x - size / 2,
+            ball.y - size / 2,
+            size,
+            size
+        );
+
+        // 内部短弧标记随圆盘自转，展示摩擦产生的角速度。
+        ctx.beginPath();
+        ctx.arc(
+            ball.x,
+            ball.y,
+            RADIUS * 0.7,
+            ball.phase - 0.43,
+            ball.phase + 0.43
+        );
+
+        ctx.strokeStyle = "#ffffff9a";
+        ctx.lineWidth = RADIUS * 0.085;
+        ctx.lineCap = "round";
+        ctx.stroke();
+    }
+
+    function launchVelocity() {
+        if (!aim) return { vx: 0, vy: 0 };
+
+        const dx = aim.endX - aim.x;
+        const dy = aim.endY - aim.y;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance * scale < 5) {
+            return { vx: 0, vy: 0 };
+        }
+
+        const factor = Math.min(3.6, 18 / distance);
+
+        return {
+            vx: dx * factor,
+            vy: dy * factor
+        };
+    }
+
+    function drawAim() {
+        if (!aim) return;
+
+        const position = findSpawnPosition(aim.x, aim.y);
+        if (!position) return;
+
+        const { vx, vy } = launchVelocity();
+        const speed = Math.hypot(vx, vy);
+        const px = 1 / scale;
+
+        ctx.save();
+
+        ctx.beginPath();
+        ctx.arc(position.x, position.y, RADIUS, 0, TAU);
+        ctx.fillStyle = "#52e6cd35";
+        ctx.strokeStyle = "#83ffeb";
+        ctx.lineWidth = 1.5 * px;
+        ctx.fill();
+        ctx.stroke();
+
+        if (speed > 0) {
+            const nx = vx / speed;
+            const ny = vy / speed;
+
+            const endX = position.x + vx / 3.6;
+            const endY = position.y + vy / 3.6;
+
+            ctx.setLineDash([6 * px, 5 * px]);
+            ctx.beginPath();
+            ctx.moveTo(position.x, position.y);
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+
+            ctx.beginPath();
+            ctx.moveTo(endX, endY);
+            ctx.lineTo(
+                endX - nx * 11 * px - ny * 5 * px,
+                endY - ny * 11 * px + nx * 5 * px
+            );
+            ctx.lineTo(
+                endX - nx * 11 * px + ny * 5 * px,
+                endY - ny * 11 * px - nx * 5 * px
+            );
+            ctx.closePath();
+            ctx.fillStyle = "#83ffeb";
+            ctx.fill();
+
+            ctx.font = `600 ${12 * px}px ${"monospace"}`;
+            ctx.textAlign = "center";
+            ctx.fillText(
+                speed.toFixed(1) + " m/s",
+                position.x,
+                position.y - RADIUS - 12 * px
+            );
+        }
+
+        ctx.restore();
+    }
+
+    function render() {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.setTransform(
+            scale * canvas.width / cssWidth,
+            0,
+            0,
+            scale * canvas.height / cssHeight,
+            canvas.width / 2,
+            canvas.height / 2
+        );
+
+        drawReferenceGrid();
+
+        const hexagon = buildHexagonPath();
+
+        drawHexagonFill(hexagon);
+
+        // 旋转后的容器可能扫过旧轨迹，裁剪后不显示墙外的历史尾迹。
+        ctx.save();
+        ctx.clip(hexagon);
+
+        if (trails.checked) {
+            drawTrails();
+        }
+
+        for (const ball of balls) {
+            drawBall(ball);
+        }
+
+        ctx.restore();
+
+        drawHexagonBorder(hexagon);
+        drawAim();
+    }
+
+    // ─────────────────────────────────────────────
+    // 鼠标与触摸交互
+    // ─────────────────────────────────────────────
+
+    function pointerToWorld(event) {
+        const rect = canvas.getBoundingClientRect();
+
+        return {
+            x: (event.clientX - rect.left - rect.width / 2) / scale,
+            y: (event.clientY - rect.top - rect.height / 2) / scale
+        };
+    }
+
+    canvas.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button !== 0 || aim) return;
+
+        const point = pointerToWorld(event);
+
+        if (maxProjection(point.x, point.y) > APOTHEM) {
+            showToast("请在六边形内部添加小球");
+            return;
+        }
+
+        if (balls.length >= MAX_BALLS) {
+            showToast(`小球数量已达上限 ${MAX_BALLS}`);
+            return;
+        }
+
+        event.preventDefault();
+
+        if (document.activeElement instanceof HTMLElement) {
+            document.activeElement.blur();
+        }
+
+        canvas.setPointerCapture(event.pointerId);
+
+        aim = {
+            id: event.pointerId,
+            x: point.x,
+            y: point.y,
+            endX: point.x,
+            endY: point.y
+        };
+    });
+
+    canvas.addEventListener("pointermove", event => {
+        if (!aim || event.pointerId !== aim.id) return;
+
+        const point = pointerToWorld(event);
+
+        aim.endX = point.x;
+        aim.endY = point.y;
+    });
+
+    canvas.addEventListener("pointerup", event => {
+        if (!aim || event.pointerId !== aim.id) return;
+
+        const point = pointerToWorld(event);
+
+        aim.endX = point.x;
+        aim.endY = point.y;
+
+        const { vx, vy } = launchVelocity();
+
+        addBall(aim.x, aim.y, vx, vy);
+
+        aim = null;
+        syncCount();
+    });
+
+    function cancelAim(event) {
+        if (aim && event.pointerId === aim.id) {
+            aim = null;
+        }
+    }
+
+    canvas.addEventListener("pointercancel", cancelAim);
+    canvas.addEventListener("lostpointercapture", cancelAim);
+
+    $("pause").addEventListener("click", () => {
+        setPaused(!paused);
+    });
+
+    $("reset").addEventListener("click", resetSimulation);
+
+    $("minus").addEventListener("click", () => {
+        setBallCount(balls.length - 1);
+    });
+
+    $("plus").addEventListener("click", () => {
+        setBallCount(balls.length + 1);
+    });
+
+    $("clear").addEventListener("click", () => {
+        aim = null;
+        setBallCount(0);
+    });
+
+    $("quantity").addEventListener("change", event => {
+        const value = event.target.valueAsNumber;
+
+        setBallCount(Number.isFinite(value) ? value : balls.length);
+    });
+
+    $("quantity").addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.target.blur();
+        }
+
+        if (event.key === "Escape") {
+            syncCount();
+            event.target.blur();
+        }
+    });
+
+    trails.addEventListener("change", () => {
+        for (const ball of balls) {
+            ball.trail.length = 0;
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.code !== "Space") return;
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+        // 保留表单控件自身的键盘操作。
+        if (event.target.matches("button, input[type='checkbox'], input[type='number']")) {
+            return;
+        }
+
+        event.preventDefault();
+
+        if (!event.repeat) {
+            setPaused(!paused);
+        }
+    });
+
+    // 鼠标操作按钮后释放焦点，使空格快捷键始终可用。
+    for (const button of document.querySelectorAll("button")) {
+        button.addEventListener("click", event => {
+            if (event.detail > 0) {
+                button.blur();
+            }
+        });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        lastTime = null;
+        accumulator = 0;
+        fpsTime = 0;
+        fpsFrames = 0;
+        aim = null;
+
+        if (document.hidden) {
+            clearCollisionStats();
+        }
+    });
+
+    // ─────────────────────────────────────────────
+    // HUD 统计
+    // ─────────────────────────────────────────────
+
+    function updateHUD(now, elapsed) {
+        if (elapsed > 0) {
+            fpsTime += elapsed;
+            fpsFrames++;
+        }
+
+        if (fpsTime >= 0.4) {
+            $("fps").textContent = String(Math.round(fpsFrames / fpsTime));
+            fpsTime = 0;
+            fpsFrames = 0;
+        }
+
+        // 总动能 = 平移动能 + 圆盘绕质心的转动动能。
+        let energy = 0;
+
+        for (const ball of balls) {
+            energy += 0.5 * MASS *
+                (ball.vx * ball.vx + ball.vy * ball.vy);
+
+            energy += 0.5 * INERTIA * ball.spin * ball.spin;
+        }
+
+        const useKJ = energy >= 1000;
+        const energyText = useKJ
+            ? (energy / 1000).toFixed(2)
+            : energy.toFixed(1);
+
+        if ($("energy").textContent !== energyText) {
+            $("energy").textContent = energyText;
+        }
+
+        const unit = useKJ ? "kJ" : "J";
+
+        if ($("energyUnit").textContent !== unit) {
+            $("energyUnit").textContent = unit;
+        }
+
+        // 使用实际时间最近一秒的滑动窗口，而非按帧数估算。
+        if (frameHits > 0) {
+            hitHistory.push({ time: now, count: frameHits });
+            rollingHits += frameHits;
+        }
+
+        while (hitHistory.length && hitHistory[0].time <= now - 1000) {
+            rollingHits -= hitHistory.shift().count;
+        }
+
+        const collisionText = String(rollingHits);
+
+        if ($("collisionRate").textContent !== collisionText) {
+            $("collisionRate").textContent = collisionText;
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // 主循环：渲染与物理计算解耦
+    // ─────────────────────────────────────────────
+
+    function frame(now) {
+        const elapsed = lastTime === null
+            ? 0
+            : Math.max(0, (now - lastTime) / 1000);
+
+        lastTime = now;
+        frameHits = 0;
+
+        if (!paused) {
+            // 限制单帧追赶时间，避免切换标签页后出现大量积压计算。
+            accumulator += Math.min(elapsed, 0.05);
+
+            while (accumulator >= FIXED_DT) {
+                physicsTick();
+                accumulator -= FIXED_DT;
+            }
+        }
+
+        render();
+        updateHUD(now, elapsed);
+
+        requestAnimationFrame(frame);
+    }
+
+    resizeCanvas();
+    resetSimulation();
+    requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

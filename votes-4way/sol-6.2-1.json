@@ -1,0 +1,145 @@
+{
+  "judge_id": "sol-6.2-1",
+  "votes": {
+    "T1": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 9,
+      "score_C": 8.5,
+      "score_D": 7.5,
+      "reason": "A gives the correct four conclusions with disciplined idealizations; D overcomplicates the mirror geometry and introduces unsupported transient claims."
+    },
+    "T2": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "D",
+        "A",
+        "C"
+      ],
+      "score_A": 8.5,
+      "score_B": 10,
+      "score_C": 8,
+      "score_D": 9.5,
+      "reason": "B supplies the correct E0=10 and 14/17 with complete equations, repeated exact back-substitution, and an independent visit-count check."
+    },
+    "T3": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "D",
+        "B",
+        "C"
+      ],
+      "score_A": 9,
+      "score_B": 8.5,
+      "score_C": 8,
+      "score_D": 8.5,
+      "reason": "A presents the most defensible online persistent order-statistics design with exact weight handling, expiry separation, and extensive fuzz/invariant validation."
+    },
+    "T4": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 9,
+      "score_C": 8,
+      "score_D": 7.5,
+      "reason": "A identifies the broadest set of concrete concurrency, cache-key, clock, memory, and cancellation failures and pairs them with actionable compatible fixes."
+    },
+    "T5": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "score_A": 9,
+      "score_B": 8.5,
+      "score_C": 8.5,
+      "score_D": 7.5,
+      "reason": "A is the most complete self-contained simulation design, covering rotating-wall velocity, substeps, collision separation, controls, and HUD without external dependencies."
+    },
+    "T6": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 8.5,
+      "score_C": 8.5,
+      "score_D": 7.5,
+      "reason": "A best satisfies the layered SVG brief with gradients, glow, detailed bicycle/chain geometry, lighthouse scene, and mechanical owl components."
+    },
+    "T7": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "A",
+        "B"
+      ],
+      "score_A": 8.5,
+      "score_B": 8,
+      "score_C": 9.5,
+      "score_D": 9,
+      "reason": "C is the cleanest constraint-satisfying passage and reports five sentence lengths consistently; D is close but less specific ecologically."
+    },
+    "T8": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "score_A": 9,
+      "score_B": 9.5,
+      "score_C": 8,
+      "score_D": 7.5,
+      "reason": "B gets all rates and cleaned totals right, explicitly surfaces overlap uncertainty and sensitivity bounds, and keeps the CEO brief plus actions auditable."
+    },
+    "T9": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "D",
+        "B",
+        "C"
+      ],
+      "score_A": 9.5,
+      "score_B": 8.5,
+      "score_C": 8,
+      "score_D": 9,
+      "reason": "A offers the strongest quantitative sizing and explicit hot-tenant isolation, durable state/outbox semantics, failure drills, and measurable latency budgets."
+    },
+    "T10": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "D",
+        "C",
+        "A"
+      ],
+      "score_A": 8.5,
+      "score_B": 9.5,
+      "score_C": 9,
+      "score_D": 9,
+      "reason": "B is the most natural and memorable column, using a concrete duplicate-refund incident to motivate queue caps, risk review, contract tests, mentoring, and rollout ownership."
+    }
+  }
+}

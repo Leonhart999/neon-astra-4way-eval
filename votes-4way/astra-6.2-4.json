@@ -1,0 +1,145 @@
+{
+  "judge_id": "astra-6.2-4",
+  "votes": {
+    "T1": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 9,
+      "score_C": 9,
+      "score_D": 8.5,
+      "reason": "四案结论基本一致且物理推演正确，A 对自由落体瞬态与绷直零张力边界交代最完整。"
+    },
+    "T2": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "B",
+        "A",
+        "C"
+      ],
+      "score_A": 8.5,
+      "score_B": 9,
+      "score_C": 8.5,
+      "score_D": 9.5,
+      "reason": "D 以完整状态方程和独立核验给出 E0=10、P=14/17，边界与自环处理严谨。"
+    },
+    "T3": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 9,
+      "score_C": 8.5,
+      "score_D": 8,
+      "reason": "A 的滑动加权中位数算法、复杂度和时间乱序边界分析最完整，且明确区分单调时间特例。"
+    },
+    "T4": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "B",
+        "A",
+        "D"
+      ],
+      "score_A": 8.5,
+      "score_B": 9,
+      "score_C": 9.5,
+      "score_D": 8.5,
+      "reason": "C 对缓存键规范化、参数边界、取消语义和真实服务安全前提覆盖最全面，未掩盖未验证项。"
+    },
+    "T5": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "A",
+        "C",
+        "B"
+      ],
+      "score_A": 8.8,
+      "score_B": 7.5,
+      "score_C": 8.2,
+      "score_D": 9.2,
+      "reason": "D 的交互实现与边界处理最完整，B/C 证据或实现细节明显不足，A 虽有动画逻辑但验证覆盖略弱。"
+    },
+    "T6": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "A",
+        "D",
+        "B"
+      ],
+      "score_A": 8.8,
+      "score_B": 8,
+      "score_C": 9.2,
+      "score_D": 8.5,
+      "reason": "C 的 SVG 分层、物件几何和装饰细节平衡最好；A 也较完整，B 的层次与细节相对单薄。"
+    },
+    "T7": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "B",
+        "A"
+      ],
+      "score_A": 8,
+      "score_B": 9,
+      "score_C": 9.8,
+      "score_D": 9.5,
+      "reason": "四案均满足主要格式要求，但 C 的五句长度与 JSON 统计最稳健、术语和禁词核验无瑕疵。"
+    },
+    "T8": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "score_A": 9.7,
+      "score_B": 8.8,
+      "score_C": 9.3,
+      "score_D": 7,
+      "reason": "A 精确完成分渠道与总体计算、清洗口径敏感性、收入结构及 CEO 汇报，数据链最完整。"
+    },
+    "T9": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "D",
+        "A",
+        "C"
+      ],
+      "score_A": 8.8,
+      "score_B": 9.4,
+      "score_C": 8,
+      "score_D": 9,
+      "reason": "B 对容量估算、热点隔离、限流熔断与故障行为给出最可执行的定量设计，D 次之。"
+    },
+    "T10": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "D",
+        "A",
+        "C"
+      ],
+      "score_A": 8.7,
+      "score_B": 9.5,
+      "score_C": 8.9,
+      "score_D": 9.1,
+      "reason": "B 用重复退款事故建立真实工程叙事，三项机制具体且诚实呈现代价，风格自然并避开禁用套话。"
+    }
+  }
+}

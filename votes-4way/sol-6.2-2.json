@@ -1,0 +1,145 @@
+{
+  "judge_id": "sol-6.2-2",
+  "votes": {
+    "T1": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "A",
+        "D",
+        "C"
+      ],
+      "score_A": 9,
+      "score_B": 9.5,
+      "score_C": 8,
+      "score_D": 8.5,
+      "reason": "B gives the clearest complete force analysis and mirror-time derivation; A is also correct but less structured, while C/D add avoidable geometric or transient speculation."
+    },
+    "T2": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "A",
+        "D",
+        "C"
+      ],
+      "score_A": 9,
+      "score_B": 9.5,
+      "score_C": 8,
+      "score_D": 8.8,
+      "reason": "B supplies correct equations, multiple independent checks, and exact fractions; A and D are correct but less independently verified, and C is only a terse answer."
+    },
+    "T3": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "C",
+        "A",
+        "B"
+      ],
+      "score_A": 8.8,
+      "score_B": 8.5,
+      "score_C": 9.1,
+      "score_D": 9.3,
+      "reason": "D presents a robust AVL plus exact dyadic-weight implementation with explicit invariants and edge handling; C/A are strong persistent alternatives, while B is less complete on extreme inputs."
+    },
+    "T4": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "B",
+        "A",
+        "D"
+      ],
+      "score_A": 8.6,
+      "score_B": 9.1,
+      "score_C": 9.5,
+      "score_D": 4,
+      "reason": "C most carefully separates confirmed defects from contract-dependent risks and proposes lifecycle-safe fixes; B is thorough, A overclaims a few races, and D explicitly declines the required security audit."
+    },
+    "T5": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "B",
+        "A",
+        "D"
+      ],
+      "score_A": 8.8,
+      "score_B": 9,
+      "score_C": 9.2,
+      "score_D": 8.4,
+      "reason": "C offers the strongest overall self-contained simulation design and physics safeguards; B is close, A is solid but less polished, and D is comparatively thinner."
+    },
+    "T6": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "C",
+        "D",
+        "B"
+      ],
+      "score_A": 9.2,
+      "score_B": 8.6,
+      "score_C": 9,
+      "score_D": 8.8,
+      "reason": "A has the clearest semantic layer separation, gradients, and explicitly organized scene geometry; C/D are strong renderings, while B is somewhat less layered and documented."
+    },
+    "T7": {
+      "winner": "TIE",
+      "ranking": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "score_A": 4,
+      "score_B": 4,
+      "score_C": 4,
+      "score_D": 4,
+      "reason": "All four satisfy the prose constraints and acrostic, but every supplied sentence_counts array is one character short because the required terminal Chinese period is omitted from each count."
+    },
+    "T8": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "score_A": 9.1,
+      "score_B": 8.9,
+      "score_C": 9.3,
+      "score_D": 8.5,
+      "reason": "C combines correct Simpson decomposition, explicit uncertainty bounds, cleaned metrics, and actionable recommendations; A is highly detailed, B is accurate but narrower, and D is concise."
+    },
+    "T9": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "B",
+        "A",
+        "D"
+      ],
+      "score_A": 8.8,
+      "score_B": 9.1,
+      "score_C": 9.5,
+      "score_D": 8.2,
+      "reason": "C is the most honest and quantitatively explicit about assumptions, isolation, replay, failure semantics, and impossible guarantees; B/A are strong but make more unverified capacity claims, and D is less complete."
+    },
+    "T10": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "D",
+        "A",
+        "C"
+      ],
+      "score_A": 8.7,
+      "score_B": 9.4,
+      "score_C": 8.5,
+      "score_D": 9.1,
+      "reason": "B has the strongest lived incident detail and concrete mechanisms with candid costs; D is vivid and practical, while A/C are competent but more templated."
+    }
+  }
+}

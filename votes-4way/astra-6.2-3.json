@@ -1,0 +1,145 @@
+{
+  "judge_id": "astra-6.2-3",
+  "votes": {
+    "T1": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 9.5,
+      "score_C": 9,
+      "score_D": 8.5,
+      "reason": "A/B完整严谨且结论正确，C略简，D细节与推导较少。"
+    },
+    "T2": {
+      "winner": "A",
+      "ranking": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "score_A": 9.5,
+      "score_B": 9,
+      "score_C": 9,
+      "score_D": 8.5,
+      "reason": "A给出完整方程、精确解与双重验算，数学结论正确。"
+    },
+    "T3": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "score_A": 6.5,
+      "score_B": 8,
+      "score_C": 8.5,
+      "score_D": 9,
+      "reason": "D在在线顺序统计、过期语义和边界验证间平衡最佳；A的实现复杂度/可行性风险较大。"
+    },
+    "T4": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "A",
+        "C",
+        "B"
+      ],
+      "score_A": 8.5,
+      "score_B": 7,
+      "score_C": 8,
+      "score_D": 9,
+      "reason": "D覆盖并发取消、键规范化、容量与超时等生产边界最完整，接口兼容意识较强。"
+    },
+    "T5": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "A",
+        "B"
+      ],
+      "score_A": 8,
+      "score_B": 7.5,
+      "score_C": 9,
+      "score_D": 8.5,
+      "reason": "C的核心推导与边界处理最周全，其他方案存在遗漏或定量不严谨。"
+    },
+    "T6": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "A",
+        "B"
+      ],
+      "score_A": 8,
+      "score_B": 7,
+      "score_C": 9,
+      "score_D": 8.5,
+      "reason": "C的SVG结构分层、几何闭合与可读性最好，细节一致性更强。"
+    },
+    "T7": {
+      "winner": "C",
+      "ranking": [
+        "C",
+        "D",
+        "B",
+        "A"
+      ],
+      "score_A": 8.5,
+      "score_B": 8.5,
+      "score_C": 9.5,
+      "score_D": 9,
+      "reason": "C逐句长度、首字、术语和JSON统计最稳健，内容也自然。"
+    },
+    "T8": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "D",
+        "C",
+        "A"
+      ],
+      "score_A": 7.5,
+      "score_B": 9,
+      "score_C": 8,
+      "score_D": 8.5,
+      "reason": "B对关键推理链与陷阱处理最准确完整。"
+    },
+    "T9": {
+      "winner": "D",
+      "ranking": [
+        "D",
+        "C",
+        "A",
+        "B"
+      ],
+      "score_A": 8.5,
+      "score_B": 7.5,
+      "score_C": 8.5,
+      "score_D": 9,
+      "reason": "D的容量估算、热点隔离和故障恢复机制定量闭环最好。"
+    },
+    "T10": {
+      "winner": "B",
+      "ranking": [
+        "B",
+        "D",
+        "C",
+        "A"
+      ],
+      "score_A": 8.5,
+      "score_B": 9.5,
+      "score_C": 8.5,
+      "score_D": 9,
+      "reason": "B以具体事故展开，机制、代价和工程质感最鲜明，禁用词约束也满足。"
+    }
+  }
+}
